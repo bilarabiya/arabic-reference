@@ -10,7 +10,9 @@ export GTK_IM_MODULE=xim
 
 This turns off `Ctrl+Shift+U` in GTK 3 programs, a shortcut that types a character by its number. The line does not help on Wayland.
 
-4. In Vim put this in your settings file. Backspace then removes the mark alone, and the alef alone from لا:
+4. If your desktop is Wayland, run the input method fcitx5. Its usual settings are enough. We tried it in sway, and the لا key typed two letters in Chromium, Firefox, GTK and Qt. We have not tried it in GNOME or KDE.
+
+5. In Vim put this in your settings file. Backspace then removes the mark alone, and the alef alone from لا:
 
 ```vim
 set delcombine
