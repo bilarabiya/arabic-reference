@@ -2,7 +2,15 @@
 
 1. Keep the English layout installed beside the Arabic one, and shortcuts will work while you type Arabic.
 2. In Firefox open `about:config` and set `bidi.edit.caret_movement_style` to 1. Selection then follows the arrow.
-3. In Vim put this in your settings file. Backspace then removes the mark alone, and the alef alone from لا:
+3. If your desktop is X11 with no input method such as ibus, add this line to the file that starts it, such as `~/.xinitrc` or `~/.xprofile`. The لا key then types two letters in Firefox, Chromium and GTK 3 programs:
+
+```sh
+export GTK_IM_MODULE=xim
+```
+
+This turns off `Ctrl+Shift+U` in GTK 3 programs, a shortcut that types a character by its number. The line does not help on Wayland.
+
+4. In Vim put this in your settings file. Backspace then removes the mark alone, and the alef alone from لا:
 
 ```vim
 set delcombine
