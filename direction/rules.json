@@ -1,0 +1,520 @@
+{
+  "topic": "direction",
+  "version": "2026.12",
+  "title": {
+    "ar": "الاتجاه والنص المختلط",
+    "en": "Direction and mixed text"
+  },
+  "sources": {
+    "order": {
+      "title": {
+        "ar": "خوارزمية يونيكود لترتيب النص المختلط، UAX 9",
+        "en": "Unicode Bidirectional Algorithm, UAX 9"
+      },
+      "url": "https://www.unicode.org/reports/tr9/"
+    },
+    "conform": {
+      "title": {
+        "ar": "ما يلزم البرنامج في ترتيب النص، UAX 9 الفصل 4",
+        "en": "What programs must do to conform, UAX 9 section 4"
+      },
+      "url": "https://www.unicode.org/reports/tr9/#Bidirectional_Conformance"
+    },
+    "base": {
+      "title": {
+        "ar": "اتجاه الفقرة في معيار CSS",
+        "en": "Paragraph direction in the CSS standard"
+      },
+      "url": "https://www.w3.org/TR/css-writing-modes-3/#bidi-para-direction"
+    },
+    "dir": {
+      "title": {
+        "ar": "الخاصية dir في معيار HTML",
+        "en": "The dir attribute in the HTML standard"
+      },
+      "url": "https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute"
+    },
+    "mixed": {
+      "title": {
+        "ar": "مقال W3C في النص المختلط داخل السطر",
+        "en": "W3C on mixed text inside a line"
+      },
+      "url": "https://www.w3.org/International/articles/inline-bidi-markup/"
+    },
+    "strings": {
+      "title": {
+        "ar": "الاتجاه واللغة في النصوص المحفوظة، W3C",
+        "en": "Direction and language of stored strings, W3C"
+      },
+      "url": "https://www.w3.org/TR/string-meta/#bp_and-reco"
+    },
+    "url": {
+      "title": {
+        "ar": "عرض الروابط في معيار URL",
+        "en": "Showing addresses in the URL standard"
+      },
+      "url": "https://url.spec.whatwg.org/#url-rendering-i18n"
+    },
+    "code": {
+      "title": {
+        "ar": "عرض الشفرة في يونيكود، UTS 55",
+        "en": "Displaying source code in Unicode, UTS 55"
+      },
+      "url": "https://www.unicode.org/reports/tr55/"
+    },
+    "lines": {
+      "title": {
+        "ar": "تقسيم السطر في متطلبات W3C للعربية، 7.1",
+        "en": "Line breaking in W3C's Arabic requirements, 7.1"
+      },
+      "url": "https://www.w3.org/TR/alreq/#h_line_breaking"
+    },
+    "arabic": {
+      "title": {
+        "ar": "اتجاه النص في متطلبات W3C للعربية، 3",
+        "en": "Text direction in W3C's Arabic requirements, 3"
+      },
+      "url": "https://www.w3.org/TR/alreq/#h_text_direction"
+    },
+    "align": {
+      "title": {
+        "ar": "محاذاة النص في متطلبات W3C للعربية، 7.2",
+        "en": "Text alignment in W3C's Arabic requirements, 7.2"
+      },
+      "url": "https://www.w3.org/TR/alreq/#h_alignment"
+    }
+  },
+  "rules": [
+    {
+      "name": "dir-order",
+      "level": "basic",
+      "group": "order",
+      "title": {
+        "ar": "النص يحفظ كما يقرأ",
+        "en": "Text is stored as it is read"
+      },
+      "rule": {
+        "ar": "يحفظ النص بالترتيب الذي يكتب ويقرأ به، ويرتبه البرنامج للعين وقت العرض فقط، بخوارزمية يونيكود.",
+        "en": "Text is kept in the order it is written and read. The program arranges it for the eye only when showing it, with Unicode's algorithm."
+      },
+      "why": {
+        "ar": "إن حفظ مقلوبا ليبدو سليما، انكسر البحث والنسخ والقراءة الصوتية. والترتيب المعياري يجعل الجملة نفسها في كل برنامج.",
+        "en": "Text stored backwards so that it looks right breaks searching, copying and screen readers. With one standard order, a sentence looks the same in every program."
+      },
+      "examples": [],
+      "sources": [
+        "order",
+        "conform"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-base",
+      "level": "basic",
+      "group": "order",
+      "title": {
+        "ar": "للجملة اتجاه يحدده صاحبها",
+        "en": "The writer decides the direction of a sentence"
+      },
+      "rule": {
+        "ar": "إذا حدد اتجاه الجملة التزمه البرنامج، ولو بدأت بكلمة من الاتجاه الآخر.",
+        "en": "When a sentence has a set direction, the program follows it, even if the sentence starts with a word from the other direction."
+      },
+      "why": {
+        "ar": "الجملة العربية قد تبدأ باسم إنجليزي. فإن اتبع البرنامج أول كلمة، قفزت النقطة إلى الجهة الخطأ وتبدل ترتيب الكلام.",
+        "en": "An Arabic sentence may start with an English name. If the program follows that word, the full stop jumps to the wrong side and the parts change places."
+      },
+      "examples": [],
+      "sources": [
+        "base",
+        "conform"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-numbers",
+      "level": "basic",
+      "group": "order",
+      "title": {
+        "ar": "أرقام العدد من اليسار إلى اليمين",
+        "en": "The digits of a number run left to right"
+      },
+      "rule": {
+        "ar": "يعرض العدد كما يكتب، بالأرقام 123 أو ١٢٣، ومعه فاصلته وعلامة الوقت، ولو كان وسط نص عربي.",
+        "en": "A number is shown as it is written, in 123 or ١٢٣, with its separators and the colon of a time, even inside Arabic."
+      },
+      "why": {
+        "ar": "العدد في العربية أيضا يبدأ من اليسار بأكبر منازله. فإن انعكس صار عددا آخر.",
+        "en": "In Arabic too, a number has its largest digit on the left. Reversed, it is another number."
+      },
+      "examples": [],
+      "sources": [
+        "order",
+        "arabic"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-brackets",
+      "level": "basic",
+      "group": "order",
+      "title": {
+        "ar": "القوس يتبع الاتجاه",
+        "en": "Brackets follow the direction"
+      },
+      "rule": {
+        "ar": "ينقلب شكل القوس في النص العربي، ويبقى القوسان حول ما كتب بينهما.",
+        "en": "A bracket's shape flips in Arabic text, and a pair stays around what was written inside it."
+      },
+      "why": {
+        "ar": "القوس في النص «قوس فتح» لا رسم بعينه. فإن لم ينقلب أدار ظهره للكلمة، وإن افترق القوسان ضاع المعنى.",
+        "en": "In the text a bracket means opening, not one fixed drawing. If it does not flip it turns its back on the word, and if the pair is separated the meaning is lost."
+      },
+      "examples": [],
+      "sources": [
+        "order"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-lines",
+      "level": "basic",
+      "group": "order",
+      "title": {
+        "ar": "السطر الأول لأول الكلام",
+        "en": "The first line holds the first words"
+      },
+      "rule": {
+        "ar": "إذا انقسمت الجملة على سطرين، رتب كل سطر وحده بعد القسمة، فيبقى أول الكلام في السطر الأول.",
+        "en": "When a sentence wraps, each line is arranged after the cut, so the first words stay on the first line."
+      },
+      "why": {
+        "ar": "إن رتب النص كاملا ثم قسم، نزل أول العبارة الإنجليزية إلى السطر الثاني، فقرئت من أسفل إلى أعلى.",
+        "en": "If the whole text is arranged first and then cut, the start of an English phrase drops to the second line and is read from bottom to top."
+      },
+      "examples": [],
+      "sources": [
+        "order",
+        "lines"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-paragraphs",
+      "level": "basic",
+      "group": "order",
+      "title": {
+        "ar": "كل فقرة ترتب وحدها",
+        "en": "Each paragraph is arranged alone"
+      },
+      "rule": {
+        "ar": "لا يؤثر نص فقرة في ترتيب فقرة أخرى. وإن كان الاتجاه تلقائيا فلكل فقرة اتجاهها.",
+        "en": "The text of one paragraph does not affect the order of another. If the direction is automatic, each paragraph has its own."
+      },
+      "why": {
+        "ar": "في الرسالة الواحدة سطر عربي وسطر إنجليزي. واتجاه واحد لهما يفسد أحدهما.",
+        "en": "One message may hold an Arabic line and an English line. A single direction for both spoils one of them."
+      },
+      "examples": [],
+      "sources": [
+        "order",
+        "base"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-marks",
+      "level": "forgiving",
+      "group": "order",
+      "title": {
+        "ar": "علامات الاتجاه تعمل ولا تظهر",
+        "en": "Direction marks work and are not seen"
+      },
+      "rule": {
+        "ar": "يطيع البرنامج علامات الاتجاه الخفية في يونيكود، ولا يرسم مكانها شيئا.",
+        "en": "The program obeys Unicode's hidden direction marks and draws nothing in their place."
+      },
+      "why": {
+        "ar": "هي الحل الوحيد حيث لا توجد وسوم، كالرسائل وأسماء الملفات والعناوين. فإن لم يعرفها البرنامج ظهرت مربعات.",
+        "en": "They are the only solution where there is no markup, as in messages, file names and titles. A program that does not know them shows boxes."
+      },
+      "examples": [],
+      "sources": [
+        "conform",
+        "mixed"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-auto",
+      "level": "forgiving",
+      "group": "unknown",
+      "title": {
+        "ar": "إن جهل الاتجاه فأول حرف",
+        "en": "If the direction is unknown, use the first letter"
+      },
+      "rule": {
+        "ar": "إذا لم يعرف اتجاه النص أخذ من أول حرف فيه، وتجاوز البرنامج الأرقام والرموز.",
+        "en": "If nobody has said which direction a text has, take it from its first letter, skipping digits and signs."
+      },
+      "why": {
+        "ar": "هو تخمين بسيط متفق عليه، يصيب في أكثر الرسائل. ويخطئ حين تبدأ الجملة العربية بكلمة إنجليزية، فلا تعتمد عليه إن عرفت الاتجاه.",
+        "en": "It is a simple guess that everyone agrees on, and it is right for most messages. It is wrong when an Arabic sentence starts with an English word, so do not rely on it when you know the direction."
+      },
+      "examples": [],
+      "sources": [
+        "strings",
+        "order"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-stored",
+      "level": "forgiving",
+      "group": "unknown",
+      "title": {
+        "ar": "احفظ الاتجاه مع النص",
+        "en": "Store the direction with the text"
+      },
+      "rule": {
+        "ar": "إذا اختار الكاتب الاتجاه أو عرفه البرنامج، حفظ مع النص وأرسل معه.",
+        "en": "When the writer has chosen the direction, or the program knows it, keep it with the text and send it along."
+      },
+      "why": {
+        "ar": "النص وحده لا يحمل اتجاهه. فإن ضاع في قاعدة البيانات أو في الطريق، خمن كل برنامج من جديد.",
+        "en": "Text alone does not carry its direction. If it is lost in a database or on the way, every program has to guess again."
+      },
+      "examples": [],
+      "sources": [
+        "strings"
+      ],
+      "check": "look"
+    },
+    {
+      "name": "dir-empty",
+      "level": "choice",
+      "group": "unknown",
+      "title": {
+        "ar": "ما لا حرف فيه يتبع ما حوله",
+        "en": "Text without letters follows its surroundings"
+      },
+      "rule": {
+        "ar": "إذا كان النص أرقاما أو رموزا فقط، أو كان الحقل فارغا، أخذ اتجاه الصفحة أو المحادثة.",
+        "en": "If the text is only digits or signs, or the field is empty, use the direction of the page or conversation."
+      },
+      "why": {
+        "ar": "لا حرف هنا يخمن منه. ومعيار HTML يختار اليسار، فيقفز المؤشر في الصفحة العربية قبل أن يكتب أحد شيئا.",
+        "en": "There is no letter to guess from. The HTML standard falls back to left to right, so in an Arabic page the cursor jumps to the left before anyone has typed."
+      },
+      "examples": [],
+      "sources": [
+        "conform",
+        "dir"
+      ],
+      "check": "look"
+    },
+    {
+      "name": "dir-isolate",
+      "level": "forgiving",
+      "group": "inside",
+      "title": {
+        "ar": "اعزل ما تدرجه في الجملة",
+        "en": "Isolate what you insert in a sentence"
+      },
+      "rule": {
+        "ar": "إذا أدرج البرنامج اسما أو عنوانا في جملة، عزله، فلا يغير ترتيب ما حوله ولا يتغير به.",
+        "en": "When a program inserts a name or a title in a sentence, it isolates it, so neither changes the order of the other."
+      },
+      "why": {
+        "ar": "اسم عربي بعده رقم في جملة إنجليزية يسحب الرقم إلى جهته. والعزل يمنع ذلك، ولا يضر إن لم يكن له حاجة.",
+        "en": "An Arabic name followed by a number in an English sentence pulls the number to its other side. Isolating prevents that, and does no harm where it is not needed."
+      },
+      "examples": [],
+      "sources": [
+        "mixed",
+        "dir"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-phone",
+      "level": "forgiving",
+      "group": "inside",
+      "title": {
+        "ar": "رقم الهاتف والتاريخ لا ينعكسان",
+        "en": "Phone numbers and dates do not reverse"
+      },
+      "rule": {
+        "ar": "إذا كتب رقم هاتف بمسافات، أو تاريخ بشرطات، عزل من اليسار، فتبقى أجزاؤه مرتبة.",
+        "en": "A phone number with spaces, or a date with hyphens, is isolated left to right, so its parts stay in order."
+      },
+      "why": {
+        "ar": "تعد الخوارزمية كل جزء عددا مستقلا، فترتبها من اليمين بعد كلمة عربية. فيقرأ الرقم من آخره.",
+        "en": "The algorithm sees each part as a separate number, and after an Arabic word it lays them out from the right. The number is then read from its end."
+      },
+      "examples": [],
+      "sources": [
+        "mixed",
+        "dir"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-link",
+      "level": "forgiving",
+      "group": "inside",
+      "title": {
+        "ar": "الرابط والمسار من اليسار",
+        "en": "Links and paths run from the left"
+      },
+      "rule": {
+        "ar": "يعرض الرابط والبريد ومسار الملف من اليسار، ولو كان فيها كلمات عربية.",
+        "en": "Web addresses, email addresses and file paths are shown from the left, even when they contain Arabic words."
+      },
+      "why": {
+        "ar": "ترتيب أجزاء الرابط هو معناه. فإن تبدلت ظن القارئ أنه في موقع آخر.",
+        "en": "The order of the parts is what an address means. If they change places, a reader may think it leads to another site."
+      },
+      "examples": [],
+      "sources": [
+        "url",
+        "mixed"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-code",
+      "level": "forgiving",
+      "group": "inside",
+      "title": {
+        "ar": "العربية لا تخلط الشفرة",
+        "en": "Arabic does not scramble code"
+      },
+      "rule": {
+        "ar": "يرتب محرر الشفرة كل جزء منها وحده: الاسم والنص والتعليق. فلا ينتقل رمز من مكانه بسبب كلمة عربية.",
+        "en": "A code editor arranges each part on its own: names, strings, notes. An Arabic word does not move a symbol from its place."
+      },
+      "why": {
+        "ar": "ترتيب أجزاء الشفرة من معناها. وإن عوملت كجملة، رأى المبرمج غير ما ينفذه الحاسوب.",
+        "en": "In code the order of the parts is the meaning. Treated as a sentence, it shows the programmer something other than what the computer runs."
+      },
+      "examples": [],
+      "sources": [
+        "code"
+      ],
+      "check": "look"
+    },
+    {
+      "name": "dir-hidden",
+      "level": "forgiving",
+      "group": "inside",
+      "title": {
+        "ar": "أظهر ما يغير ترتيب الشفرة",
+        "en": "Show what reorders code"
+      },
+      "rule": {
+        "ar": "ينبه محرر الشفرة وأداة المراجعة إلى علامات الاتجاه الخفية في الشفرة، أو يظهرانها.",
+        "en": "Code editors and review tools warn about hidden direction marks in code, or make them visible."
+      },
+      "why": {
+        "ar": "يمكن بها إخفاء شفرة ضارة تبدو للمراجع كأنها تعليق.",
+        "en": "They can hide harmful code that looks like a comment to a reviewer."
+      },
+      "examples": [],
+      "sources": [
+        "code"
+      ],
+      "check": "look"
+    },
+    {
+      "name": "dir-minus",
+      "level": "choice",
+      "group": "inside",
+      "title": {
+        "ar": "السالب قبل عدده",
+        "en": "The minus stays before its number"
+      },
+      "rule": {
+        "ar": "تعرض إشارة السالب أو الموجب على يسار العدد، لا على يمينه.",
+        "en": "A minus or plus sign is shown on the left of its number, not on the right."
+      },
+      "why": {
+        "ar": "تنقل الخوارزمية الإشارة إلى يمين العدد بعد كلمة عربية. وتختلف العادة بين البلاد، ونوصي باليسار لأنه ما تكتبه الآلات الحاسبة والكتب العلمية الحديثة.",
+        "en": "After an Arabic word the algorithm moves the sign to the right of the number. Habits differ between countries. We recommend the left, as calculators show it."
+      },
+      "examples": [],
+      "sources": [
+        "order",
+        "mixed"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "dir-align",
+      "level": "forgiving",
+      "group": "reading",
+      "title": {
+        "ar": "العربية تبدأ من اليمين",
+        "en": "Arabic starts from the right"
+      },
+      "rule": {
+        "ar": "يبدأ النص العربي والقائمة والجدول وحقل الكتابة من اليمين.",
+        "en": "Arabic text, lists, tables and input fields start from the right."
+      },
+      "why": {
+        "ar": "ترتيب الحروف وحده لا يكفي. فالقارئ يبحث عن أول السطر في اليمين.",
+        "en": "Ordering the letters is not enough. The reader looks for the start of the line on the right."
+      },
+      "examples": [],
+      "sources": [
+        "align",
+        "arabic"
+      ],
+      "check": "look"
+    },
+    {
+      "name": "dir-cursor",
+      "level": "choice",
+      "group": "reading",
+      "title": {
+        "ar": "السهم الأيسر يسارا",
+        "en": "The left arrow goes left"
+      },
+      "rule": {
+        "ar": "يتحرك المؤشر في جهة السهم، في الكلمة العربية والإنجليزية وعند الانتقال بينهما.",
+        "en": "The cursor moves the way the arrow points, in Arabic words, in English words, and between them."
+      },
+      "why": {
+        "ar": "على المفتاح سهم، والناس تتبع ما ترى. ومن البرامج ما يتبع ترتيب القراءة، فيتحرك المؤشر عكس السهم داخل الكلمة الإنجليزية.",
+        "en": "The key has an arrow on it, and people follow what they see. Some programs follow the reading order, so inside an English word the cursor moves against the arrow."
+      },
+      "examples": [],
+      "sources": [
+        "order"
+      ],
+      "check": "browser"
+    },
+    {
+      "name": "dir-select",
+      "level": "choice",
+      "group": "reading",
+      "title": {
+        "ar": "التحديد بترتيب القراءة",
+        "en": "Selection follows the reading order"
+      },
+      "rule": {
+        "ar": "إذا حدد القارئ من موضع إلى موضع، شمل التحديد كل ما يقرأ بينهما، ونسخ بترتيبه.",
+        "en": "Selecting from one place to another takes everything that is read between them, and copies it in that order."
+      },
+      "why": {
+        "ar": "قد يظهر التحديد في النص المختلط قطعتين متباعدتين، وهذا صحيح. فالمهم أن يخرج النص المنسوخ جملة مفهومة.",
+        "en": "In mixed text a selection may look like two separate pieces, and that is right. What matters is that the copied text reads as a sentence."
+      },
+      "examples": [],
+      "sources": [
+        "order"
+      ],
+      "check": "browser"
+    }
+  ]
+}

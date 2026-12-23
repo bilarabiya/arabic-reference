@@ -1,0 +1,330 @@
+[
+  {
+    "kind": "page",
+    "program": "Chromium",
+    "version": "159.0.8154.112",
+    "about": {
+      "ar": "صفحة HTML",
+      "en": "an HTML page"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "passed",
+      "dir-lines": "passed",
+      "dir-paragraphs": "passed",
+      "dir-marks": "passed",
+      "dir-auto": "passed",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "passed",
+      "dir-minus": "passed",
+      "dir-cursor": "failed",
+      "dir-select": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "Firefox",
+    "version": "162.0.1",
+    "about": {
+      "ar": "صفحة HTML",
+      "en": "an HTML page"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "passed",
+      "dir-lines": "passed",
+      "dir-paragraphs": "passed",
+      "dir-marks": "passed",
+      "dir-auto": "passed",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "passed",
+      "dir-minus": "passed",
+      "dir-cursor": "passed",
+      "dir-select": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "Pango",
+    "version": "1.59.0",
+    "about": {
+      "ar": "أمر pango-view، وعليها تعتمد برامج GNOME",
+      "en": "the pango-view command; GNOME programs build on it"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "passed",
+      "dir-lines": "passed",
+      "dir-paragraphs": "passed",
+      "dir-marks": "passed",
+      "dir-auto": "passed",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "passed",
+      "dir-minus": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "librsvg",
+    "version": "2.63.5",
+    "about": {
+      "ar": "ملف SVG",
+      "en": "an SVG file"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "passed",
+      "dir-marks": "passed",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "passed",
+      "dir-minus": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "WeasyPrint",
+    "version": "70.0",
+    "about": {
+      "ar": "صفحة HTML إلى PDF",
+      "en": "an HTML page to PDF"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "passed",
+      "dir-lines": "passed",
+      "dir-paragraphs": "failed",
+      "dir-marks": "partly",
+      "dir-auto": "partly",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "passed",
+      "dir-minus": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "Typst",
+    "version": "0.15.1",
+    "about": {
+      "ar": "بلغته وإعداده المعتاد",
+      "en": "from its own language, with its usual settings"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "passed",
+      "dir-lines": "passed",
+      "dir-marks": "passed",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "passed",
+      "dir-minus": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "fpdf2",
+    "version": "2.9.0",
+    "about": {
+      "ar": "مكتبة بايثون، مع تشكيل النص",
+      "en": "a Python library, with text shaping on"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "passed",
+      "dir-paragraphs": "failed",
+      "dir-marks": "passed",
+      "dir-auto": "passed",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "failed",
+      "dir-minus": "passed"
+    }
+  },
+  {
+    "kind": "picture",
+    "program": "ImageMagick",
+    "version": "7.1.2",
+    "about": {
+      "ar": "الأمر annotate",
+      "en": "the annotate command"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "passed",
+      "dir-paragraphs": "passed",
+      "dir-marks": "passed",
+      "dir-auto": "passed",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "passed",
+      "dir-minus": "passed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "Pillow",
+    "version": "13.0.0",
+    "about": {
+      "ar": "مكتبة بايثون بمحركها البسيط، وهو ما تستعمله إن لم تجد Raqm",
+      "en": "a Python library with its basic engine, which it uses when Raqm is missing"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "failed",
+      "dir-base": "failed",
+      "dir-numbers": "failed",
+      "dir-brackets": "failed",
+      "dir-paragraphs": "failed",
+      "dir-marks": "failed",
+      "dir-auto": "failed",
+      "dir-isolate": "failed",
+      "dir-phone": "failed",
+      "dir-link": "failed",
+      "dir-minus": "failed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "Pillow + Raqm",
+    "version": "0.11.0",
+    "about": {
+      "ar": "المكتبة نفسها مع Raqm",
+      "en": "the same library with Raqm"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "passed",
+      "dir-paragraphs": "passed",
+      "dir-marks": "passed",
+      "dir-auto": "passed",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "passed",
+      "dir-minus": "passed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "python-bidi",
+    "version": "0.6.12",
+    "about": {
+      "ar": "الدالة get_display التي ترتب النص لبرامج بايثون",
+      "en": "the get_display function, which orders text for Python programs"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-numbers": "passed",
+      "dir-brackets": "partly",
+      "dir-paragraphs": "passed",
+      "dir-marks": "failed",
+      "dir-auto": "partly",
+      "dir-isolate": "passed",
+      "dir-phone": "passed",
+      "dir-link": "passed",
+      "dir-minus": "passed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "Matplotlib",
+    "version": "3.11.2",
+    "about": {
+      "ar": "مكتبة الرسوم البيانية لبايثون",
+      "en": "Python's plotting library"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-paragraphs": "passed",
+      "dir-marks": "passed",
+      "dir-auto": "passed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "pygame",
+    "version": "2.5.8",
+    "about": {
+      "ar": "نسخة pygame-ce، بعد ضبط الاتجاه والكتابة",
+      "en": "pygame-ce, after setting the direction and script"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "partly",
+      "dir-base": "failed",
+      "dir-numbers": "failed",
+      "dir-brackets": "partly",
+      "dir-marks": "failed",
+      "dir-isolate": "failed",
+      "dir-phone": "failed",
+      "dir-link": "failed",
+      "dir-minus": "failed"
+    }
+  },
+  {
+    "kind": "picture",
+    "program": "libass",
+    "version": "9.1",
+    "about": {
+      "ar": "ترجمة الأفلام، من FFmpeg وبإصداره",
+      "en": "film subtitles, through FFmpeg, whose version is given"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-order": "passed",
+      "dir-base": "passed",
+      "dir-brackets": "passed",
+      "dir-paragraphs": "passed",
+      "dir-marks": "passed",
+      "dir-auto": "passed",
+      "dir-isolate": "passed"
+    }
+  },
+  {
+    "kind": "picture",
+    "program": "FFmpeg",
+    "version": "9.1",
+    "about": {
+      "ar": "مرشح drawtext",
+      "en": "the drawtext filter"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "dir-paragraphs": "failed",
+      "dir-marks": "failed",
+      "dir-auto": "partly"
+    }
+  }
+]

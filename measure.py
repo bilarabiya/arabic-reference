@@ -118,6 +118,27 @@ def joining(_):
             yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results)}
 
 
+def moving(browser):
+    done = subprocess.run(["node", "direction/cursor.mjs", browser], capture_output=True, text=True, timeout=60, cwd=HERE)
+    if done.returncode:
+        raise SystemExit(done.stderr)
+    return json.loads(done.stdout)
+
+
+def directing(_):
+    from concurrent.futures import ThreadPoolExecutor
+
+    listed = list(painters())
+    with ThreadPoolExecutor(4) as pool:
+        ran = list(pool.map(lambda p: run("direction", [PYTHON, "adapters/draw.py", p[0]]), listed))
+        moved = dict(zip(("chromium", "firefox"), pool.map(moving, ("chromium", "firefox"))))
+    for (key, kind, name, number, about), (rules, results) in zip(listed, ran):
+        if key == "reshaped":
+            name, number = "python-bidi", package("python-bidi")
+            about = {"ar": "الدالة get_display التي ترتب النص لبرامج بايثون", "en": "the get_display function, which orders text for Python programs"}
+        yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results) | moved.get(key, {})}
+
+
 def summary(rules, results):
     outcome = {}
     for name in rules:
@@ -137,7 +158,7 @@ def searching(extension):
 if __name__ == "__main__":
     topic, extra = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
     found = []
-    for result in {"search": searching, "copy": copying, "join": joining}[topic](extra):
+    for result in {"search": searching, "copy": copying, "join": joining, "direction": directing}[topic](extra):
         found.append(result)
         print(result["program"], result["version"], result.get("lines", ""), result["rules"])
     (HERE / topic / "results.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n")

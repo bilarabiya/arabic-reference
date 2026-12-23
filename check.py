@@ -95,6 +95,29 @@ def judge_picture(case, seen):
     return "passed" if good and (len(wanted) < len(case["shapes"]) or not seen["unknown"]) else "failed"
 
 
+def judge_lines(case, seen):
+    if seen is None:
+        return "skipped"
+    drawn = seen["lines"] if case["rule"] == "dir-marks" else [HIDDEN.sub("", line) for line in seen["lines"]]
+    return "passed" if drawn == case["lines"] and not seen["unknown"] else "failed"
+
+
+def draw_lines(command, todo):
+    from direction.picture import read
+
+    size = 32
+    with tempfile.TemporaryDirectory() as folder:
+        questions = []
+        for i, (case, _) in enumerate(todo):
+            question = {key: case[key] for key in ("text", "direction")}
+            if "after" in case:
+                question["width"] = int((case["after"] + 0.5) * size * 0.875)
+            font = {"font": str(HERE / "direction/font/OrderTest-Regular.ttf"), "family": "Order Test"}
+            questions.append({**question, **font, "size": size, "picture": f"{folder}/{i}.png"})
+        answers = ask(command, questions)
+        return [read(q["picture"], size) if answer else None for q, answer in zip(questions, answers)]
+
+
 def draw(command, todo):
     from join.picture import read
 
@@ -106,7 +129,7 @@ def draw(command, todo):
             question = {key: case[key] for key in ("text", "style", "part") if key in case}
             if "after" in case:
                 question["width"] = int((case["after"] + 0.5) * size * 1.6)
-            files = {"font": str(font / "ShapeTest-Regular.ttf"), "bold": str(font / "ShapeTest-Bold.ttf")}
+            files = {"font": str(font / "ShapeTest-Regular.ttf"), "bold": str(font / "ShapeTest-Bold.ttf"), "family": "Shape Test"}
             questions.append({**question, **files, "size": size, "picture": f"{folder}/{i}.png"})
         answers = ask(command, questions)
         return [read(q["picture"], size) if answer else None for q, answer in zip(questions, answers)]
@@ -125,6 +148,11 @@ def run(topic, command, levels=LEVELS, whole=False):
             {"case": case, "mode": mode, "answer": seen, "outcome": judge_picture(case, seen)}
             for (case, mode), seen in zip(todo, draw(command, todo))
         ]
+    if topic == "direction":
+        return rules, [
+            {"case": case, "mode": mode, "answer": seen, "outcome": judge_lines(case, seen)}
+            for (case, mode), seen in zip(todo, draw_lines(command, todo))
+        ]
     questions = [
         {"file": str((HERE / topic / case["file"]).resolve())}
         if "file" in case
@@ -139,7 +167,7 @@ def run(topic, command, levels=LEVELS, whole=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Run the tests of the Arabic reference against a program")
-    parser.add_argument("topic", help="search, copy or join")
+    parser.add_argument("topic", help="search, copy, join or direction")
     parser.add_argument("adapter", nargs=argparse.REMAINDER, help="the command that answers for your program")
     parser.add_argument("--level", choices=LEVELS, default="choice", help="the last level to run")
     parser.add_argument("--whole", action="store_true", help="the program only searches for whole words")
@@ -162,6 +190,11 @@ def main():
                 print(f"  text     {visible(case['text'])}")
                 print(f"  expected {words(case)}")
                 print(f"  drawn    {words(result['answer'])}")
+                continue
+            if "lines" in case:
+                print(f"  text     {visible(case['text'])}, {case['direction']}")
+                for name, shown in (("expected", case), ("drawn   ", result["answer"])):
+                    print(f"  {name} " + " | ".join(f"\u202d{line}\u202c" for line in shown["lines"]) + (" and something else" if shown.get("unknown") else ""))
                 continue
             print(f"  search   {case['query']}")
             print(f"  text     {case['text']}")

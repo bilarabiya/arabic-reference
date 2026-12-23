@@ -1,0 +1,41 @@
+{"id": "dir-order-1", "rule": "dir-order", "modes": ["draw"], "text": "مرحبا", "direction": "rtl", "lines": ["ابحرم"], "about": "Arabic only"}
+{"id": "dir-order-2", "rule": "dir-order", "modes": ["draw"], "text": "مرحبا hello", "direction": "rtl", "lines": ["helloابحرم"], "about": "an English word after an Arabic one"}
+{"id": "dir-order-3", "rule": "dir-order", "modes": ["draw"], "text": "قال John Smith مرحبا", "direction": "rtl", "lines": ["ابحرمJohnSmithلاق"], "about": "an English name inside an Arabic sentence"}
+{"id": "dir-order-4", "rule": "dir-order", "modes": ["draw"], "text": "hello مرحبا world", "direction": "ltr", "lines": ["helloابحرمworld"], "about": "an Arabic word inside an English sentence"}
+{"id": "dir-order-5", "rule": "dir-order", "modes": ["draw"], "text": "the كتاب جديد here", "direction": "ltr", "lines": ["theديدجباتكhere"], "about": "two Arabic words inside an English sentence"}
+{"id": "dir-base-1", "rule": "dir-base", "modes": ["draw"], "text": "Windows نظام جديد.", "direction": "rtl", "lines": [".ديدجماظنWindows"], "about": "an Arabic sentence that starts with an English word"}
+{"id": "dir-base-2", "rule": "dir-base", "modes": ["draw"], "text": "محمد said hello.", "direction": "ltr", "lines": ["دمحمsaidhello."], "about": "an English sentence that starts with an Arabic word"}
+{"id": "dir-base-3", "rule": "dir-base", "modes": ["draw"], "text": "هل تحب Linux؟", "direction": "rtl", "lines": ["؟Linuxبحتله"], "about": "an Arabic sentence that ends with an English word"}
+{"id": "dir-base-4", "rule": "dir-base", "modes": ["draw"], "text": "نعم!", "direction": "ltr", "lines": ["معن!"], "about": "an Arabic word in a left to right field"}
+{"id": "dir-numbers-1", "rule": "dir-numbers", "modes": ["draw"], "text": "عدد 1234 كتب", "direction": "rtl", "lines": ["بتك1234ددع"], "about": "digits 123"}
+{"id": "dir-numbers-2", "rule": "dir-numbers", "modes": ["draw"], "text": "عدد ١٢٣٤ كتب", "direction": "rtl", "lines": ["بتك١٢٣٤ددع"], "about": "digits ١٢٣"}
+{"id": "dir-numbers-3", "rule": "dir-numbers", "modes": ["draw"], "text": "عام ۱۴۰۵ جديد", "direction": "rtl", "lines": ["ديدج۱۴۰۵ماع"], "about": "Persian digits"}
+{"id": "dir-numbers-4", "rule": "dir-numbers", "modes": ["draw"], "text": "سعر 1,234.50 فقط", "direction": "rtl", "lines": ["طقف1,234.50رعس"], "about": "separators"}
+{"id": "dir-numbers-5", "rule": "dir-numbers", "modes": ["draw"], "text": "سعر ١٬٢٣٤٫٥٠ فقط", "direction": "rtl", "lines": ["طقف١٬٢٣٤٫٥٠رعس"], "about": "Arabic separators"}
+{"id": "dir-numbers-6", "rule": "dir-numbers", "modes": ["draw"], "text": "في 10:30 صباحا", "direction": "rtl", "lines": ["احابص10:30يف"], "about": "a time"}
+{"id": "dir-brackets-1", "rule": "dir-brackets", "modes": ["draw"], "text": "كتب (جديد) كثير", "direction": "rtl", "lines": ["ريثك(ديدج)بتك"], "about": "Arabic in brackets"}
+{"id": "dir-brackets-2", "rule": "dir-brackets", "modes": ["draw"], "text": "كتب (new) كثير", "direction": "rtl", "lines": ["ريثك(new)بتك"], "about": "English in brackets"}
+{"id": "dir-brackets-3", "rule": "dir-brackets", "modes": ["draw"], "text": "قال «نعم» ثم ذهب", "direction": "rtl", "lines": ["بهذمث«معن»لاق"], "about": "quotation marks"}
+{"id": "dir-brackets-4", "rule": "dir-brackets", "modes": ["draw"], "text": "نص [x] هنا", "direction": "rtl", "lines": ["انه[x]صن"], "about": "square brackets"}
+{"id": "dir-brackets-5", "rule": "dir-brackets", "modes": ["draw"], "text": "one (كتاب) two", "direction": "ltr", "lines": ["one(باتك)two"], "about": "Arabic in brackets in an English sentence"}
+{"id": "dir-brackets-6", "rule": "dir-brackets", "modes": ["draw"], "text": "كتب new (3)", "direction": "rtl", "lines": ["new(3)بتك"], "about": "a number in brackets after an English word"}
+{"id": "dir-lines-1", "rule": "dir-lines", "modes": ["draw"], "text": "قال the quick brown fox هنا", "direction": "rtl", "after": 13, "lines": ["thequickلاق", "انهbrownfox"], "about": "an English phrase cut over two lines"}
+{"id": "dir-lines-2", "rule": "dir-lines", "modes": ["draw"], "text": "he said كتاب جديد كبير", "direction": "ltr", "after": 17, "lines": ["hesaidديدجباتك", "ريبك"], "about": "an Arabic phrase cut over two lines"}
+{"id": "dir-paragraphs-1", "rule": "dir-paragraphs", "modes": ["draw"], "text": "مرحبا!\nhello!", "direction": "auto", "lines": ["!ابحرم", "hello!"], "about": "Arabic then English"}
+{"id": "dir-paragraphs-2", "rule": "dir-paragraphs", "modes": ["draw"], "text": "hello!\nمرحبا!", "direction": "auto", "lines": ["hello!", "!ابحرم"], "about": "English then Arabic"}
+{"id": "dir-marks-1", "rule": "dir-marks", "modes": ["draw"], "text": "أحب C++\u200e كثيرا", "direction": "rtl", "lines": ["اريثكC++بحأ"], "about": "a left to right mark after C++"}
+{"id": "dir-marks-2", "rule": "dir-marks", "modes": ["draw"], "text": "\u200fHello!", "direction": "auto", "lines": ["!Hello"], "about": "a right to left mark at the start"}
+{"id": "dir-marks-3", "rule": "dir-marks", "modes": ["draw"], "text": "كتب \u2066new!\u2069 كثير", "direction": "rtl", "lines": ["ريثكnew!بتك"], "about": "an isolated English phrase"}
+{"id": "dir-auto-1", "rule": "dir-auto", "modes": ["draw"], "text": "مرحبا hello!", "direction": "auto", "lines": ["!helloابحرم"], "about": "the first letter is Arabic"}
+{"id": "dir-auto-2", "rule": "dir-auto", "modes": ["draw"], "text": "hello مرحبا!", "direction": "auto", "lines": ["helloابحرم!"], "about": "the first letter is English"}
+{"id": "dir-auto-3", "rule": "dir-auto", "modes": ["draw"], "text": "123 كتاب.", "direction": "auto", "lines": [".باتك123"], "about": "digits before the first letter"}
+{"id": "dir-auto-4", "rule": "dir-auto", "modes": ["draw"], "text": "(كتاب) new.", "direction": "auto", "lines": [".new(باتك)"], "about": "a bracket before the first letter"}
+{"id": "dir-isolate-1", "rule": "dir-isolate", "modes": ["draw"], "text": "مطعم \u2068Big Cafe!\u2069 - 5 نجوم", "direction": "rtl", "lines": ["موجن5-BigCafe!معطم"], "about": "an English name in an Arabic sentence"}
+{"id": "dir-isolate-2", "rule": "dir-isolate", "modes": ["draw"], "text": "\u2068مطعم البيت\u2069 - 5 reviews", "direction": "ltr", "lines": ["تيبلامعطم-5reviews"], "about": "an Arabic name before a number"}
+{"id": "dir-isolate-3", "rule": "dir-isolate", "modes": ["draw"], "text": "\u2068iPhone 15\u2069، \u2068iPhone 16\u2069", "direction": "rtl", "lines": ["iPhone16،iPhone15"], "about": "a list of English names"}
+{"id": "dir-phone-1", "rule": "dir-phone", "modes": ["draw"], "text": "اتصل على \u2066+966 50 123 4567\u2069", "direction": "rtl", "lines": ["+966501234567ىلعلصتا"], "about": "a phone number with spaces"}
+{"id": "dir-phone-2", "rule": "dir-phone", "modes": ["draw"], "text": "موعد \u20662026-12-23\u2069 صباحا", "direction": "rtl", "lines": ["احابص2026-12-23دعوم"], "about": "a date with hyphens"}
+{"id": "dir-link-1", "rule": "dir-link", "modes": ["draw"], "text": "في \u2066/home/ملف.txt\u2069 هنا", "direction": "rtl", "lines": ["انه/home/فلم.txtيف"], "about": "a file path with an Arabic name"}
+{"id": "dir-link-2", "rule": "dir-link", "modes": ["draw"], "text": "زر \u2066site.com/كتب/new\u2069 اليوم", "direction": "rtl", "lines": ["مويلاsite.com/بتك/newرز"], "about": "an address with an Arabic part"}
+{"id": "dir-minus-1", "rule": "dir-minus", "modes": ["draw"], "text": "حرارة \u2066-5\u2069 اليوم", "direction": "rtl", "lines": ["مويلا-5ةرارح"], "about": "an isolated number"}
+{"id": "dir-minus-2", "rule": "dir-minus", "modes": ["draw"], "text": "حرارة \u200e-5 اليوم", "direction": "rtl", "lines": ["مويلا-5ةرارح"], "about": "a left to right mark before the sign"}

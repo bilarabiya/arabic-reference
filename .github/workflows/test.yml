@@ -20,3 +20,4 @@ jobs:
       - run: python3 check.py search node adapters/javascript.mjs
       - run: python3 check.py copy python3 adapters/example.py
       - run: python3 check.py join python3 adapters/draw.py raqm
+      - run: python3 check.py direction python3 adapters/draw.py raqm

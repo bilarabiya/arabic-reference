@@ -1,5 +1,9 @@
 import json
+import os
+import subprocess
 import sys
+import tempfile
+import urllib.request
 
 from build import HERE, cases, visible
 from check import load, run
@@ -15,7 +19,7 @@ def built(topic):
     rules, listed = load(topic)
     tested = {case["rule"] for case in listed}
     for name, rule in rules.items():
-        if (name in tested) == (rule["check"] in ("look", "maker")):
+        if (name in tested) == (rule["check"] != "tests"):
             raise SystemExit(f"{name} should have cases or be checked another way, not both or neither")
         for source in rule["sources"]:
             if source not in json.loads((HERE / topic / "rules.json").read_text())["sources"]:
@@ -88,7 +92,22 @@ def join():
     return bool(bad)
 
 
+def direction():
+    sys.path.insert(0, str(HERE / "direction"))
+    from check_unicode import compare
+
+    address = "https://www.unicode.org/Public/17.0.0/ucd/BidiCharacterTest.txt"
+    with tempfile.TemporaryDirectory() as folder:
+        path = os.environ.get("BIDI_TEST") or f"{folder}/test.txt"
+        if "BIDI_TEST" not in os.environ:
+            urllib.request.urlretrieve(address, path)
+        total, wrong = compare(path)
+        same = subprocess.run(["node", "direction/check_unicode.mjs", path], cwd=HERE).returncode == 0
+    print(f"direction: {total - len(wrong)} of {total} lines of Unicode's test agree with the Python example")
+    return bool(wrong) or not same
+
+
 if __name__ == "__main__":
     for path in sorted(HERE.glob("*/cases.tsv")):
         built(path.parent.name)
-    sys.exit(any([search(), copy(), join()]))
+    sys.exit(any([search(), copy(), join(), direction()]))

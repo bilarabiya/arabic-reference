@@ -1,0 +1,42 @@
+rule	text	direction	cut	about
+dir-order	مرحبا	rtl		Arabic only
+dir-order	مرحبا hello	rtl		an English word after an Arabic one
+dir-order	قال John Smith مرحبا	rtl		an English name inside an Arabic sentence
+dir-order	hello مرحبا world	ltr		an Arabic word inside an English sentence
+dir-order	the كتاب جديد here	ltr		two Arabic words inside an English sentence
+dir-base	Windows نظام جديد.	rtl		an Arabic sentence that starts with an English word
+dir-base	محمد said hello.	ltr		an English sentence that starts with an Arabic word
+dir-base	هل تحب Linux؟	rtl		an Arabic sentence that ends with an English word
+dir-base	نعم!	ltr		an Arabic word in a left to right field
+dir-numbers	عدد 1234 كتب	rtl		digits 123
+dir-numbers	عدد ١٢٣٤ كتب	rtl		digits ١٢٣
+dir-numbers	عام ۱۴۰۵ جديد	rtl		Persian digits
+dir-numbers	سعر 1,234.50 فقط	rtl		separators
+dir-numbers	سعر ١٬٢٣٤٫٥٠ فقط	rtl		Arabic separators
+dir-numbers	في 10:30 صباحا	rtl		a time
+dir-brackets	كتب (جديد) كثير	rtl		Arabic in brackets
+dir-brackets	كتب (new) كثير	rtl		English in brackets
+dir-brackets	قال «نعم» ثم ذهب	rtl		quotation marks
+dir-brackets	نص [x] هنا	rtl		square brackets
+dir-brackets	one (كتاب) two	ltr		Arabic in brackets in an English sentence
+dir-brackets	كتب new (3)	rtl		a number in brackets after an English word
+dir-lines	قال the quick brown fox هنا	rtl	13	an English phrase cut over two lines
+dir-lines	he said كتاب جديد كبير	ltr	17	an Arabic phrase cut over two lines
+dir-paragraphs	مرحبا!\u000ahello!	auto		Arabic then English
+dir-paragraphs	hello!\u000aمرحبا!	auto		English then Arabic
+dir-marks	أحب C++\u200e كثيرا	rtl		a left to right mark after C++
+dir-marks	\u200fHello!	auto		a right to left mark at the start
+dir-marks	كتب \u2066new!\u2069 كثير	rtl		an isolated English phrase
+dir-auto	مرحبا hello!	auto		the first letter is Arabic
+dir-auto	hello مرحبا!	auto		the first letter is English
+dir-auto	123 كتاب.	auto		digits before the first letter
+dir-auto	(كتاب) new.	auto		a bracket before the first letter
+dir-isolate	مطعم \u2068Big Cafe!\u2069 - 5 نجوم	rtl		an English name in an Arabic sentence
+dir-isolate	\u2068مطعم البيت\u2069 - 5 reviews	ltr		an Arabic name before a number
+dir-isolate	\u2068iPhone 15\u2069، \u2068iPhone 16\u2069	rtl		a list of English names
+dir-phone	اتصل على \u2066+966 50 123 4567\u2069	rtl		a phone number with spaces
+dir-phone	موعد \u20662026-12-23\u2069 صباحا	rtl		a date with hyphens
+dir-link	في \u2066/home/ملف.txt\u2069 هنا	rtl		a file path with an Arabic name
+dir-link	زر \u2066site.com/كتب/new\u2069 اليوم	rtl		an address with an Arabic part
+dir-minus	حرارة \u2066-5\u2069 اليوم	rtl		an isolated number
+dir-minus	حرارة \u200e-5 اليوم	rtl		a left to right mark before the sign

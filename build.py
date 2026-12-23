@@ -1,9 +1,13 @@
 import json
 import re
+import sys
 import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).parent
+sys.path.insert(0, str(HERE / "direction/examples"))
+
+from order import lines as shown
 
 
 def real(text):
@@ -15,6 +19,7 @@ def visible(text):
 
 
 FORMS = {"a": "alone", "i": "initial", "m": "medial", "f": "final", "t": "tatweel", "?": "any"}
+HIDDEN = [0x20, 0x61C, 0x200E, 0x200F, *range(0x202A, 0x202F), *range(0x2066, 0x206A)]
 MARKS = dict(zip("AUIauisohd", "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0654\u0670"))
 
 
@@ -63,6 +68,21 @@ def cases(topic):
                 **({"part": [int(style[1]), int(style[2])]} if style[1] else {}),
                 **({"after": int(style[4])} if style[4] else {}),
                 "shapes": list(shapes(real(text), written)),
+                "about": about,
+            }
+            continue
+        if header.split("\t")[2] == "direction":
+            text, direction, cut, about = rest
+            count[rule] = count.get(rule, 0) + 1
+            cuts = [int(cut)] if cut else []
+            yield {
+                "id": f"{rule}-{count[rule]}",
+                "rule": rule,
+                "modes": ["draw"],
+                "text": real(text),
+                "direction": direction,
+                **({"after": cuts[0]} if cuts else {}),
+                "lines": ["".join(c for c in line if ord(c) not in HIDDEN) for line in shown(real(text), direction, cuts)],
                 "about": about,
             }
             continue

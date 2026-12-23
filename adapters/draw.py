@@ -27,11 +27,14 @@ def wrap(q, colour, bold, clean=html.escape):
 
 
 def page(questions):
-    style = f"@font-face{{font-family:T;src:url(file://{questions[0]['font']})}}@font-face{{font-family:T;font-weight:700;src:url(file://{questions[0]['bold']})}}"
-    style += f"@page{{size:{WIDE}px {HIGH * len(questions)}px;margin:0}}body{{margin:0;background:#fff}}div{{box-sizing:border-box;height:{HIGH}px;padding:70px 60px;overflow:hidden}}p{{margin:0;font:{questions[0]['size']}px/1.8 T;direction:rtl}}"
+    style = f"@font-face{{font-family:T;src:url(file://{questions[0]['font']})}}"
+    if "bold" in questions[0]:
+        style += f"@font-face{{font-family:T;font-weight:700;src:url(file://{questions[0]['bold']})}}"
+    style += f"@page{{size:{WIDE}px {HIGH * len(questions)}px;margin:0}}body{{margin:0;background:#fff}}div{{box-sizing:border-box;height:{HIGH}px;padding:70px 60px;overflow:hidden}}p{{margin:0;font:{questions[0]['size']}px/1.8 T;white-space:pre-line}}"
     rows = []
     for q in questions:
-        look = "letter-spacing:12px;" * (q.get("style") == "spacing") + f"width:{q.get('width')}px;overflow-wrap:anywhere" * ("width" in q)
+        direction = {"auto": "unicode-bidi:plaintext;"}.get(q.get("direction"), f"direction:{q.get('direction', 'rtl')};")
+        look = direction + "letter-spacing:12px;" * (q.get("style") == "spacing") + f"width:{q.get('width')}px;" * ("width" in q) + "overflow-wrap:anywhere" * ("width" in q and "direction" not in q)
         rows.append(f"<div><p style='{look}'>{wrap(q, ('<span style=color:#800000>', '</span>'), ('<b>', '</b>'))}</p></div>")
     return f"<!doctype html><html lang=ar><meta charset=utf-8><style>{style}</style>" + "".join(rows)
 
@@ -70,34 +73,36 @@ def pango(q, folder, env):
     if q.get("style") == "spacing":
         text = f"<span letter_spacing='9216'>{text}</span>"
     (folder / "t").write_text(text)
-    width = [f"--width={q['width'] * 72 / 96:.0f}", "--wrap=char"] if "width" in q else []
-    run("pango-view", "--no-display", "--rtl", "--markup", "--margin=70", "--dpi=96", f"--font=Shape Test {q['size'] * 72 / 96:.0f}", *width, "-o", q["picture"], folder / "t", env=env)
+    width = [f"--width={q['width'] * 72 / 96:.0f}", "--wrap=word" if "direction" in q else "--wrap=char"] if "width" in q else []
+    direction = {"rtl": ["--rtl", "--no-auto-dir"], "ltr": ["--no-auto-dir"], "auto": []}.get(q.get("direction"), ["--rtl"])
+    run("pango-view", "--no-display", *direction, "--markup", "--margin=70", "--dpi=96", f"--font={q['family']} {q['size'] * 72 / 96:.0f}", *width, "-o", q["picture"], folder / "t", env=env)
     return True
 
 
 def librsvg(q, folder, env):
-    if "width" in q:
+    if "width" in q or q.get("direction") == "auto":
         return None
     text = wrap(q, ("<tspan fill='#800000'>", "</tspan>"), ("<tspan font-weight='bold'>", "</tspan>"))
     spacing = "letter-spacing='12'" * (q.get("style") == "spacing")
-    (folder / "t.svg").write_text(f"<svg xmlns='http://www.w3.org/2000/svg' width='{WIDE}' height='{HIGH}'><rect width='100%' height='100%' fill='white'/><text x='1100' y='160' direction='rtl' font-family='Shape Test' font-size='{q['size']}' {spacing}>{text}</text></svg>")
+    (folder / "t.svg").write_text(f"<svg xmlns='http://www.w3.org/2000/svg' width='{WIDE}' height='{HIGH}'><rect width='100%' height='100%' fill='white'/><text x='{60 if q.get('direction') == 'ltr' else 1100}' y='160' direction='{q.get('direction', 'rtl')}' font-family='{q['family']}' font-size='{q['size']}' {spacing}>{text}</text></svg>")
     run("rsvg-convert", folder / "t.svg", "-o", q["picture"], env=env)
     return True
 
 
 def libass(q, folder, env):
-    if "width" in q:
+    if "width" in q or q.get("direction") == "rtl":
         return None
-    text = wrap(q, ("{\\c&H000080&}", "{\\c&H000000&}"), ("{\\b1}", "{\\b0}"), str)
+    text = wrap(q, ("{\\c&H000080&}", "{\\c&H000000&}"), ("{\\b1}", "{\\b0}"), str).replace("\n", "\\N")
     text = "{\\fsp12}" * (q.get("style") == "spacing") + text
-    style = f"Shape Test,{q['size'] * 1.8:.0f},&H00000000,9,0,0,60,60,60,1"
+    tall = 1.4 if "direction" in q else 1.8
+    style = f"{q['family']},{q['size'] * tall:.0f},&H00000000,9,0,0,60,60,60,{-1 if q.get('direction') == 'auto' else 1}"
     (folder / "t.ass").write_text(f"[Script Info]\nScriptType: v4.00+\nPlayResX: {WIDE}\nPlayResY: {HIGH}\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, Alignment, Outline, Shadow, MarginL, MarginR, MarginV, Encoding\nStyle: D,{style}\n[Events]\nFormat: Start, End, Style, Text\nDialogue: 0:00:00.00,0:00:05.00,D,{text}\n")
     run("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=white:s={WIDE}x{HIGH}:d=1", "-vf", f"format=rgb24,ass={folder}/t.ass", "-frames:v", 1, q["picture"], env=env)
     return True
 
 
 def drawtext(q, folder, env):
-    if any(key in q for key in TEXTLESS):
+    if any(key in q for key in TEXTLESS) or q.get("direction") in ("rtl", "ltr"):
         return None
     (folder / "t").write_text(q["text"])
     run("ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"color=white:s={WIDE}x{HIGH}:d=1", "-vf", f"format=rgb24,drawtext=fontfile={q['font']}:textfile={folder}/t:fontsize={q['size']}:x=60:y=100", "-frames:v", 1, q["picture"])
@@ -107,31 +112,33 @@ def drawtext(q, folder, env):
 def imagemagick(q, folder, env):
     if any(key in q for key in TEXTLESS):
         return None
-    run("magick", "-size", f"{WIDE}x{HIGH}", "xc:white", "-font", q["font"], "-pointsize", q["size"], "-gravity", "NorthEast", "-annotate", "+60+110", q["text"], q["picture"])
+    direction = {"rtl": ["-direction", "right-to-left"], "ltr": ["-direction", "left-to-right"]}.get(q.get("direction"), [])
+    run("magick", "-size", f"{WIDE}x{HIGH}", "xc:white", *direction, "-font", q["font"], "-pointsize", q["size"], "-gravity", "NorthEast", "-annotate", "+60+110", q["text"], q["picture"])
     return True
 
 
 def pillow(q, folder, env, engine=0, change=str):
+    direction = q.get("direction") if engine and q.get("direction") != "auto" else None
     from PIL import Image, ImageDraw, ImageFont
 
     if any(key in q for key in TEXTLESS):
         return None
     picture = Image.new("RGB", (WIDE, HIGH), "white")
     font = ImageFont.truetype(q["font"], q["size"], layout_engine=engine)
-    ImageDraw.Draw(picture).text((60, 80), change(q["text"]), font=font, fill="black")
+    ImageDraw.Draw(picture).text((60, 80), change(q["text"]), font=font, fill="black", direction=direction)
     picture.save(q["picture"])
     return True
 
 
 def reshaped(q, folder, env):
     from arabic_reshaper import reshape
-    from bidi.algorithm import get_display
+    from bidi import get_display
 
-    return pillow(q, folder, env, 0, lambda text: get_display(reshape(text)))
+    return pillow(q, folder, env, 0, lambda text: "\n".join(get_display(reshape(line), base_dir={"rtl": "R", "ltr": "L"}.get(q.get("direction"))) for line in text.split("\n")))
 
 
 def matplotlib(q, folder, env):
-    if any(key in q for key in TEXTLESS):
+    if any(key in q for key in TEXTLESS) or q.get("direction") in ("rtl", "ltr"):
         return None
     import matplotlib
 
@@ -147,7 +154,7 @@ def matplotlib(q, folder, env):
 
 
 def pygame(q, folder, env):
-    if any(key in q for key in TEXTLESS):
+    if any(key in q for key in TEXTLESS) or q.get("direction") == "auto":
         return None
     os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "1"
     import pygame
@@ -155,7 +162,7 @@ def pygame(q, folder, env):
     pygame.font.init()
     font = pygame.font.Font(q["font"], 1)
     font.set_point_size(q["size"])
-    font.set_direction(pygame.DIRECTION_RTL)
+    font.set_direction(pygame.DIRECTION_LTR if q.get("direction") == "ltr" else pygame.DIRECTION_RTL)
     font.set_script("Arab")
     line = font.render(q["text"], True, "black", "white")
     page = pygame.Surface((WIDE, HIGH))
@@ -174,17 +181,31 @@ def fpdf2(q, folder, env):
     page.set_margin(0)
     page.add_page()
     page.add_font("T", fname=q["font"])
-    page.add_font("T", style="B", fname=q["bold"])
     page.set_font("T", size=q["size"])
-    page.set_text_shaping(True, direction="rtl", script="arab")
+    direction = q.get("direction", "rtl")
+    page.set_text_shaping(True, direction=None if direction == "auto" else direction, script=None if "direction" in q else "arab")
     page.set_xy(60, 80)
-    page.cell(text=q["text"])
+    if "\n" in q["text"]:
+        page.multi_cell(w=WIDE - 120, text=q["text"])
+    else:
+        page.cell(text=q["text"])
     page.output(folder / "t.pdf")
     run("pdftoppm", "-r", 72, "-png", "-singlefile", folder / "t.pdf", q["picture"].removesuffix(".png"))
     return True
 
 
+def typst_direction(q, folder):
+    if q["direction"] == "auto":
+        return None
+    width = f"{q['width']}pt" if "width" in q else "100%"
+    (folder / "t.typ").write_text(f'#set page(width: {WIDE}pt, height: {HIGH}pt, margin: 70pt)\n#set text(dir: {q["direction"]}, size: {q["size"]}pt, font: "{q["family"]}")\n#block(width: {width}, text({json.dumps(q["text"], ensure_ascii=False)}))')
+    run(os.environ.get("TYPST", "typst"), "compile", "--ppi", 72, "--font-path", Path(q["font"]).parent, folder / "t.typ", q["picture"])
+    return True
+
+
 def typst(q, folder, env):
+    if "direction" in q:
+        return typst_direction(q, folder)
     text = wrap(q, ("#text(fill: maroon)[", "]"), ("#strong[", "]"), str)
     settings = ", tracking: 12pt" * (q.get("style") == "spacing")
     if "width" in q:
