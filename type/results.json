@@ -1,0 +1,222 @@
+[
+  {
+    "kind": "window",
+    "program": "Chromium",
+    "version": "159.0.8154.112",
+    "about": {
+      "ar": "ضغطنا المفاتيح في Wayland، والنقر من أداة المتصفح",
+      "en": "keys pressed on Wayland, and clicks sent by the browser's own test interface"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "passed",
+      "type-lam": "passed",
+      "type-delete": "passed",
+      "type-step": "passed",
+      "type-between": "passed",
+      "type-select": "passed",
+      "type-home": "passed",
+      "type-word": "passed",
+      "type-comma": "passed",
+      "type-number": "passed",
+      "type-key": "failed",
+      "type-shortcut": "passed"
+    }
+  },
+  {
+    "kind": "window",
+    "program": "Firefox",
+    "version": "162.0.1",
+    "about": {
+      "ar": "ضغطنا المفاتيح في Wayland، والنقر من أداة المتصفح",
+      "en": "keys pressed on Wayland, and clicks sent by the browser's own test interface"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "passed",
+      "type-lam": "passed",
+      "type-delete": "passed",
+      "type-step": "passed",
+      "type-between": "passed",
+      "type-select": "failed",
+      "type-home": "passed",
+      "type-word": "passed",
+      "type-comma": "passed",
+      "type-number": "failed",
+      "type-key": "failed",
+      "type-shortcut": "partly"
+    }
+  },
+  {
+    "kind": "window",
+    "program": "GTK 4",
+    "version": "4.24.2",
+    "about": {
+      "ar": "ضغطنا المفاتيح في حقل سطر واحد، في Wayland",
+      "en": "keys pressed in a one line field, on Wayland"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "passed",
+      "type-lam": "passed",
+      "type-delete": "passed",
+      "type-step": "passed",
+      "type-between": "passed",
+      "type-select": "passed",
+      "type-home": "passed",
+      "type-word": "passed",
+      "type-comma": "passed",
+      "type-number": "failed",
+      "type-key": "failed",
+      "type-shortcut": "partly"
+    }
+  },
+  {
+    "kind": "window",
+    "program": "GTK 3",
+    "version": "3.24.52",
+    "about": {
+      "ar": "ضغطنا المفاتيح في حقل سطر واحد، في Wayland",
+      "en": "keys pressed in a one line field, on Wayland"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "passed",
+      "type-lam": "passed",
+      "type-delete": "passed",
+      "type-step": "passed",
+      "type-between": "passed",
+      "type-select": "passed",
+      "type-home": "passed",
+      "type-word": "passed",
+      "type-comma": "passed",
+      "type-number": "failed",
+      "type-key": "failed",
+      "type-shortcut": "partly"
+    }
+  },
+  {
+    "kind": "window",
+    "program": "Qt",
+    "version": "6.12.1",
+    "about": {
+      "ar": "ضغطنا المفاتيح في حقل سطر واحد، في Wayland",
+      "en": "keys pressed in a one line field, on Wayland"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "passed",
+      "type-lam": "passed",
+      "type-delete": "passed",
+      "type-step": "passed",
+      "type-between": "passed",
+      "type-select": "passed",
+      "type-home": "passed",
+      "type-word": "passed",
+      "type-comma": "passed",
+      "type-number": "passed",
+      "type-key": "passed",
+      "type-shortcut": "partly"
+    }
+  },
+  {
+    "kind": "editor",
+    "program": "Vim",
+    "version": "9.2",
+    "about": {
+      "ar": "بأوامر من ملف، والسهم فيه هو الذي يتقدم في النص",
+      "en": "by script, with the arrow that moves forward in the text"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "partly",
+      "type-lam": "partly",
+      "type-delete": "partly",
+      "type-step": "passed",
+      "type-between": "failed",
+      "type-word": "partly",
+      "type-comma": "passed",
+      "type-number": "failed"
+    }
+  },
+  {
+    "kind": "editor",
+    "program": "Neovim",
+    "version": "0.13.0",
+    "about": {
+      "ar": "بأوامر من ملف، والسهم فيه هو الذي يتقدم في النص",
+      "en": "by script, with the arrow that moves forward in the text"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "partly",
+      "type-lam": "partly",
+      "type-delete": "partly",
+      "type-step": "passed",
+      "type-between": "failed",
+      "type-word": "passed",
+      "type-comma": "passed",
+      "type-number": "failed"
+    }
+  },
+  {
+    "kind": "editor",
+    "program": "Emacs",
+    "version": "31.1",
+    "about": {
+      "ar": "بأوامر من ملف، والسهم فيه هو الذي يتقدم في النص",
+      "en": "by script, with the arrow that moves forward in the text"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "passed",
+      "type-lam": "passed",
+      "type-delete": "passed",
+      "type-step": "passed",
+      "type-between": "passed",
+      "type-word": "partly",
+      "type-comma": "passed",
+      "type-number": "passed"
+    }
+  },
+  {
+    "kind": "editor",
+    "program": "nano",
+    "version": "9.4",
+    "about": {
+      "ar": "في طرفية، والسهم فيها هو الذي يتقدم في النص",
+      "en": "in a terminal, with the arrow that moves forward in the text"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "passed",
+      "type-lam": "passed",
+      "type-delete": "passed",
+      "type-step": "passed",
+      "type-between": "passed",
+      "type-word": "passed",
+      "type-comma": "passed",
+      "type-number": "failed"
+    }
+  },
+  {
+    "kind": "editor",
+    "program": "bash",
+    "version": "5.3.20",
+    "about": {
+      "ar": "في طرفية، والسهم فيها هو الذي يتقدم في النص",
+      "en": "in a terminal, with the arrow that moves forward in the text"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "type-back": "partly",
+      "type-lam": "passed",
+      "type-delete": "passed",
+      "type-step": "passed",
+      "type-between": "passed",
+      "type-word": "passed",
+      "type-comma": "passed",
+      "type-number": "failed"
+    }
+  }
+]

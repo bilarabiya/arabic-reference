@@ -12,7 +12,7 @@
 import { read } from './numbers.js';
 
 const price = read(field.value, 'EG');
-if (price === null) field.setCustomValidity('اكتب عددا، مثل ١٢٫٥');
+field.setCustomValidity(price === null ? 'اكتب عددا، مثل ١٢٫٥' : '');
 ```
 
 3. Do not put `[0-9]+` in `pattern`, because it refuses ١٢٣. Do not rely on `\d` either, because its meaning changes from one language to another.

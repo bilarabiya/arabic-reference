@@ -25,3 +25,5 @@ jobs:
       - run: python3 check.py sort node adapters/sort.mjs example
       - run: python3 check.py number python3 adapters/number.py example
       - run: python3 check.py number node adapters/number.mjs example
+      - run: python3 check.py type python3 adapters/type.py example
+      - run: python3 check.py type node adapters/type.mjs example

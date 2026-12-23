@@ -189,6 +189,37 @@ def counting(_):
             yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": found}
 
 
+def editors():
+    def about(ar, en):
+        return {"ar": ar, "en": en}
+
+    desk, python = [str(HERE / "adapters/desk.sh")], ["python3", "adapters/type.py"]
+    pressed = about("ضغطنا المفاتيح في Wayland، والنقر من أداة المتصفح", "keys pressed on Wayland, and clicks sent by the browser's own test interface")
+    field = about("ضغطنا المفاتيح في حقل سطر واحد، في Wayland", "keys pressed in a one line field, on Wayland")
+    script = about("بأوامر من ملف، والسهم فيه هو الذي يتقدم في النص", "by script, with the arrow that moves forward in the text")
+    typed = about("في طرفية، والسهم فيها هو الذي يتقدم في النص", "in a terminal, with the arrow that moves forward in the text")
+
+    yield "window", "Chromium", version(CHROMIUM, "--version"), pressed, [*desk, "node", "adapters/type.mjs", "chromium"]
+    yield "window", "Firefox", version(os.environ.get("FIREFOX", "firefox"), "--version"), pressed, [*desk, "node", "adapters/type.mjs", "firefox"]
+    yield "window", "GTK 4", version("pkg-config", "--modversion", "gtk4"), field, [*desk, *python, "gtk4"]
+    yield "window", "GTK 3", version("pkg-config", "--modversion", "gtk+-3.0"), field, [*desk, *python, "gtk3"]
+    yield "window", "Qt", version("python3", "-c", "import PySide6; print(PySide6.__version__)"), field, [*desk, *python, "qt"]
+    yield "editor", "Vim", version("vim", "--version"), script, [*python, "vim"]
+    yield "editor", "Neovim", version("nvim", "--version"), script, [*python, "neovim"]
+    yield "editor", "Emacs", version("emacs", "--version"), script, [*python, "emacs"]
+    yield "editor", "nano", version("nano", "--version"), typed, [*python, "nano"]
+    yield "editor", "bash", version("bash", "--version"), typed, [*python, "bash"]
+
+
+def writing(_):
+    from concurrent.futures import ThreadPoolExecutor
+
+    listed = list(editors())
+    with ThreadPoolExecutor(4) as pool:
+        for (kind, name, number, about, _), (rules, results) in zip(listed, pool.map(lambda p: run("type", p[4]), listed)):
+            yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results)}
+
+
 def moving(browser):
     done = subprocess.run(["node", "direction/cursor.mjs", browser], capture_output=True, text=True, timeout=60, cwd=HERE)
     if done.returncode:
@@ -229,7 +260,7 @@ def searching(extension):
 if __name__ == "__main__":
     topic, extra = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
     found = []
-    for result in {"search": searching, "copy": copying, "join": joining, "direction": directing, "sort": sorting, "number": counting}[topic](extra):
+    for result in {"search": searching, "copy": copying, "join": joining, "direction": directing, "sort": sorting, "number": counting, "type": writing}[topic](extra):
         found.append(result)
         print(result["program"], result["version"], result.get("lines", ""), result["rules"])
     (HERE / topic / "results.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n")

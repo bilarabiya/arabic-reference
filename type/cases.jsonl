@@ -1,0 +1,55 @@
+{"id": "type-back-1", "rule": "type-back", "modes": ["edit"], "before": "كتبَ|", "keys": ["BackSpace"], "after": "كتب|", "about": "one mark"}
+{"id": "type-back-2", "rule": "type-back", "modes": ["edit"], "before": "كتبَّ|", "keys": ["BackSpace"], "after": "كتبَ|", "about": "two marks, the last one goes"}
+{"id": "type-back-3", "rule": "type-back", "modes": ["edit"], "before": "كتبَّ|", "keys": ["BackSpace", "BackSpace"], "after": "كتب|", "about": "two marks, two presses"}
+{"id": "type-back-4", "rule": "type-back", "modes": ["edit"], "before": "سأ|", "keys": ["BackSpace"], "after": "س|", "about": "the hamza of أ is part of the letter"}
+{"id": "type-back-5", "rule": "type-back", "modes": ["edit"], "before": "كـ|", "keys": ["BackSpace"], "after": "ك|", "about": "a tatweel is a character of its own"}
+{"id": "type-lam-1", "rule": "type-lam", "modes": ["edit"], "before": "سلا|", "keys": ["BackSpace"], "after": "سل|", "about": "the alef goes and the lam stays"}
+{"id": "type-lam-2", "rule": "type-lam", "modes": ["edit"], "before": "سلأ|", "keys": ["BackSpace"], "after": "سل|", "about": "an alef with hamza"}
+{"id": "type-lam-3", "rule": "type-lam", "modes": ["edit"], "before": "الله|", "keys": ["BackSpace"], "after": "الل|", "about": "the last letter of الله"}
+{"id": "type-delete-1", "rule": "type-delete", "modes": ["edit"], "before": "|بَّت", "keys": ["Delete"], "after": "|ت", "about": "a letter with two marks"}
+{"id": "type-delete-2", "rule": "type-delete", "modes": ["edit"], "before": "|كِتاب", "keys": ["Delete"], "after": "|تاب", "about": "a letter with one mark"}
+{"id": "type-delete-3", "rule": "type-delete", "modes": ["edit"], "before": "|لام", "keys": ["Delete"], "after": "|ام", "about": "the lam of لا"}
+{"id": "type-step-1", "rule": "type-step", "modes": ["edit"], "before": "|بَّتَ", "keys": ["Left"], "after": "بَّ|تَ", "about": "over a letter with two marks"}
+{"id": "type-step-2", "rule": "type-step", "modes": ["edit"], "before": "|بَّتَ", "keys": ["Left", "Left"], "after": "بَّتَ|", "about": "over two letters"}
+{"id": "type-step-3", "rule": "type-step", "modes": ["edit"], "before": "بَّتَ|", "keys": ["Right"], "after": "بَّ|تَ", "about": "back over one letter"}
+{"id": "type-between-1", "rule": "type-between", "modes": ["edit"], "before": "|لا", "keys": ["Left"], "after": "ل|ا", "about": "inside لا"}
+{"id": "type-between-2", "rule": "type-between", "modes": ["edit"], "before": "|سلام", "keys": ["Left", "Left"], "after": "سل|ام", "about": "inside لا in a word"}
+{"id": "type-between-3", "rule": "type-between", "modes": ["edit"], "before": "سلا|", "keys": ["Right"], "after": "سل|ا", "about": "inside لا from the end"}
+{"id": "type-select-1", "rule": "type-select", "modes": ["edit"], "before": "|كتاب", "keys": ["shift+Left", "shift+Left"], "after": "[كت]اب", "about": "from the beginning to the left"}
+{"id": "type-select-2", "rule": "type-select", "modes": ["edit"], "before": "ك|تاب", "keys": ["shift+Left", "shift+Left"], "after": "ك[تا]ب", "about": "from the middle to the left"}
+{"id": "type-select-3", "rule": "type-select", "modes": ["edit"], "before": "كتاب|", "keys": ["shift+Right", "shift+Right"], "after": "كت[اب]", "about": "from the end to the right"}
+{"id": "type-home-1", "rule": "type-home", "modes": ["edit"], "before": "كتاب |جديد", "keys": ["Home"], "after": "|كتاب جديد", "about": "to the right end"}
+{"id": "type-home-2", "rule": "type-home", "modes": ["edit"], "before": "كتاب |جديد", "keys": ["End"], "after": "كتاب جديد|", "about": "to the left end"}
+{"id": "type-word-1", "rule": "type-word", "modes": ["edit"], "before": "كتاب جديد|", "keys": ["ctrl+BackSpace"], "after": "كتاب |", "about": "a word without marks"}
+{"id": "type-word-2", "rule": "type-word", "modes": ["edit"], "before": "كِتَابٌ جَدِيدٌ|", "keys": ["ctrl+BackSpace"], "after": "كِتَابٌ |", "about": "a word with marks"}
+{"id": "type-word-3", "rule": "type-word", "modes": ["edit"], "before": "كتاب جـــديد|", "keys": ["ctrl+BackSpace"], "after": "كتاب |", "about": "a word with a tatweel"}
+{"id": "type-word-4", "rule": "type-word", "modes": ["edit"], "before": "او می\u200cخواهم|", "keys": ["ctrl+BackSpace"], "after": "او |", "about": "a Persian word with a zero width non joiner"}
+{"id": "type-word-5", "rule": "type-word", "modes": ["click"], "before": "كِتَ|ابٌ جَدِيدٌ", "keys": [], "after": "كِتَابٌ", "about": "a word with marks"}
+{"id": "type-word-6", "rule": "type-word", "modes": ["click"], "before": "كتـ|ـاب جديد", "keys": [], "after": "كتــاب", "about": "a word with a tatweel"}
+{"id": "type-word-7", "rule": "type-word", "modes": ["click"], "before": "او می\u200cخ|واهم", "keys": [], "after": "می\u200cخواهم", "about": "a zero width non joiner"}
+{"id": "type-comma-1", "rule": "type-comma", "modes": ["edit"], "before": "قلم، كتاب|", "keys": ["ctrl+BackSpace"], "after": "قلم، |", "about": "the comma before the word stays"}
+{"id": "type-comma-2", "rule": "type-comma", "modes": ["click"], "before": "ق|لم، كتاب", "keys": [], "after": "قلم", "about": "before a comma"}
+{"id": "type-comma-3", "rule": "type-comma", "modes": ["click"], "before": "كت|اب؛ قلم", "keys": [], "after": "كتاب", "about": "before a semicolon"}
+{"id": "type-comma-4", "rule": "type-comma", "modes": ["click"], "before": "ما ه|ذا؟", "keys": [], "after": "هذا", "about": "before a question mark"}
+{"id": "type-number-1", "rule": "type-number", "modes": ["click"], "before": "رقم ١|٢٫٥", "keys": [], "after": "١٢٫٥", "about": "a decimal"}
+{"id": "type-number-2", "rule": "type-number", "modes": ["click"], "before": "رقم ١٬٢|٣٤", "keys": [], "after": "١٬٢٣٤", "about": "a thousand"}
+{"id": "type-number-3", "rule": "type-number", "modes": ["edit"], "before": "رقم ١٢٫٥|", "keys": ["ctrl+BackSpace"], "after": "رقم |", "about": "deleting a decimal"}
+{"id": "type-key-1", "rule": "type-key", "modes": ["arabic"], "before": "س|", "keys": ["KeyB"], "after": "سلا|", "about": "the لا key"}
+{"id": "type-key-2", "rule": "type-key", "modes": ["arabic"], "before": "س|", "keys": ["shift+KeyB"], "after": "سلآ|", "about": "the لآ key"}
+{"id": "type-key-3", "rule": "type-key", "modes": ["arabic"], "before": "س|", "keys": ["shift+KeyG"], "after": "سلأ|", "about": "the لأ key"}
+{"id": "type-key-4", "rule": "type-key", "modes": ["arabic"], "before": "س|", "keys": ["shift+KeyT"], "after": "سلإ|", "about": "the لإ key"}
+{"id": "type-key-5", "rule": "type-key", "modes": ["fix"], "before": "س\ufefb", "keys": [], "after": "سلا", "about": "one old character"}
+{"id": "type-key-6", "rule": "type-key", "modes": ["fix"], "before": "\ufef5 \ufef7 \ufef9", "keys": [], "after": "لآ لأ لإ", "about": "the three other keys"}
+{"id": "type-key-7", "rule": "type-key", "modes": ["fix"], "before": "س\ufefcم", "keys": [], "after": "سلام", "about": "the joined form"}
+{"id": "type-shortcut-1", "rule": "type-shortcut", "modes": ["arabic"], "before": "كت|اب", "keys": ["ctrl+KeyA"], "after": "[كتاب]", "about": "Arabic and English layouts"}
+{"id": "type-shortcut-2", "rule": "type-shortcut", "modes": ["arabic"], "before": "كت|اب", "keys": ["ctrl+KeyA", "ctrl+KeyX"], "after": "|", "about": "select all, then cut"}
+{"id": "type-shortcut-3", "rule": "type-shortcut", "modes": ["only"], "before": "كت|اب", "keys": ["ctrl+KeyA"], "after": "[كتاب]", "about": "Arabic is the only layout"}
+{"id": "type-shortcut-4", "rule": "type-shortcut", "modes": ["only"], "before": "كت|اب", "keys": ["ctrl+KeyA", "ctrl+KeyX"], "after": "|", "about": "select all, then cut, Arabic only"}
+{"id": "type-length-1", "rule": "type-length", "modes": ["count"], "before": "كتاب", "keys": [], "after": "4", "about": "no marks"}
+{"id": "type-length-2", "rule": "type-length", "modes": ["count"], "before": "كِتَابٌ", "keys": [], "after": "4", "about": "the same word with marks"}
+{"id": "type-length-3", "rule": "type-length", "modes": ["count"], "before": "لا", "keys": [], "after": "2", "about": "لا is two letters"}
+{"id": "type-letters-1", "rule": "type-letters", "modes": ["name"], "before": "محمد", "keys": [], "after": "yes", "about": "no marks"}
+{"id": "type-letters-2", "rule": "type-letters", "modes": ["name"], "before": "مُحَمَّد", "keys": [], "after": "yes", "about": "with marks"}
+{"id": "type-letters-3", "rule": "type-letters", "modes": ["name"], "before": "عبد الله", "keys": [], "after": "yes", "about": "two words"}
+{"id": "type-letters-4", "rule": "type-letters", "modes": ["name"], "before": "رؤى آل ثاني", "keys": [], "after": "yes", "about": "letters with hamza and madda"}
+{"id": "type-letters-5", "rule": "type-letters", "modes": ["name"], "before": "محمد!", "keys": [], "after": "no", "about": "a sign that is not part of a name"}

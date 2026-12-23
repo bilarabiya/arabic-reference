@@ -211,6 +211,12 @@ def run(topic, command, levels=LEVELS, whole=False):
             {"case": case, "mode": mode, "answer": answer, "outcome": judge_number(case, answer)}
             for (case, mode), answer in zip(todo, ask(command, questions))
         ]
+    if topic == "type":
+        questions = [{key: case[key] for key in ("before", "keys")} | {"mode": mode} for case, mode in todo]
+        return rules, [
+            {"case": case, "mode": mode, "answer": answer, "outcome": "skipped" if answer is None else "passed" if answer == case["after"] else "failed"}
+            for (case, mode), answer in zip(todo, ask(command, questions))
+        ]
     if topic == "sort":
         return rules, [
             {"case": case, "mode": mode, "answer": seen, "outcome": judge_order(case, seen)}
@@ -230,7 +236,7 @@ def run(topic, command, levels=LEVELS, whole=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Run the tests of the Arabic reference against a program")
-    parser.add_argument("topic", help="search, copy, join, direction, sort or number")
+    parser.add_argument("topic", help="search, copy, join, direction, sort, number or type")
     parser.add_argument("adapter", nargs=argparse.REMAINDER, help="the command that answers for your program")
     parser.add_argument("--level", choices=LEVELS, default="choice", help="the last level to run")
     parser.add_argument("--whole", action="store_true", help="the program only searches for whole words")
@@ -253,6 +259,11 @@ def main():
                 print(f"  text     {visible(case['text'])}")
                 print(f"  expected {words(case)}")
                 print(f"  drawn    {words(result['answer'])}")
+                continue
+            if "keys" in case:
+                print(f"  given    {visible(case['before'])} {' '.join(case['keys'])}")
+                print(f"  expected {visible(case['after'])}")
+                print(f"  answered {visible(result['answer'])}")
                 continue
             if "given" in case:
                 said = lambda answer: "a refusal" if answer in (None, False) else visible(answer) or "nothing"

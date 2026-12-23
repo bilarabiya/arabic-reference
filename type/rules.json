@@ -1,0 +1,481 @@
+{
+ "topic": "type",
+ "version": "2026.12",
+ "title": {
+  "ar": "الكتابة والتحرير",
+  "en": "Typing and editing"
+ },
+ "sources": {
+  "cluster": {
+   "title": {
+    "ar": "ما يراه القارئ حرفا واحدا، UAX 29",
+    "en": "What a reader sees as one character, UAX 29"
+   },
+   "url": "https://www.unicode.org/reports/tr29/#Grapheme_Cluster_Boundaries"
+  },
+  "word": {
+   "title": {
+    "ar": "حدود الكلمات، UAX 29",
+    "en": "Word boundaries, UAX 29"
+   },
+   "url": "https://www.unicode.org/reports/tr29/#Word_Boundaries"
+  },
+  "forms": {
+   "title": {
+    "ar": "أشكال العرض العربية في يونيكود، للتوافق وحده",
+    "en": "Arabic presentation forms in Unicode, kept for compatibility"
+   },
+   "url": "https://www.unicode.org/charts/PDF/UFE70.pdf"
+  },
+  "windows": {
+   "title": {
+    "ar": "لوحة المفاتيح العربية في ويندوز، CLDR 42",
+    "en": "The Arabic keyboard of Windows, CLDR 42"
+   },
+   "url": "https://github.com/unicode-org/cldr/blob/release-42/keyboards/windows/ar-t-k0-windows.xml"
+  },
+  "key": {
+   "title": {
+    "ar": "الفرق بين key و code، UI Events",
+    "en": "The difference between key and code, UI Events"
+   },
+   "url": "https://www.w3.org/TR/uievents/#relationship-between-key-code"
+  },
+  "input": {
+   "title": {
+    "ar": "أنواع الحذف، Input Events",
+    "en": "The kinds of deletion, Input Events"
+   },
+   "url": "https://www.w3.org/TR/input-events-2/#interface-InputEvent-Attributes"
+  },
+  "arrow": {
+   "title": {
+    "ar": "تحديد الأسهم في Firefox، بلاغ موزيلا",
+    "en": "Selection with the arrows in Firefox, Mozilla's report"
+   },
+   "url": "https://bugzilla.mozilla.org/show_bug.cgi?id=1521586"
+  },
+  "dir": {
+   "title": {
+    "ar": "السمة dir في معيار HTML",
+    "en": "The dir attribute in the HTML standard"
+   },
+   "url": "https://html.spec.whatwg.org/multipage/dom.html#the-dir-attribute"
+  },
+  "max": {
+   "title": {
+    "ar": "السمة maxlength في معيار HTML",
+    "en": "The maxlength attribute in the HTML standard"
+   },
+   "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#limiting-user-input-length:-the-maxlength-attribute"
+  },
+  "property": {
+   "title": {
+    "ar": "الحروف والعلامات في التعابير النمطية، UTS 18",
+    "en": "Letters and marks in regular expressions, UTS 18"
+   },
+   "url": "https://www.unicode.org/reports/tr18/#General_Category_Property"
+  }
+ },
+ "rules": [
+  {
+   "name": "type-back",
+   "level": "forgiving",
+   "group": "delete",
+   "title": {
+    "ar": "الحركة الأخيرة وحدها",
+    "en": "Only the last mark"
+   },
+   "rule": {
+    "ar": "تمحو ضغطة Backspace آخر حركة، ويبقى حرفها.",
+    "en": "One press of Backspace removes the last mark and leaves its letter."
+   },
+   "why": {
+    "ar": "كتب الحركة بضغطة، فيمحوها بضغطة. ومن محا الحرف معها أعاد كتابته كله ليصلح فتحة.",
+    "en": "The mark took one press to type, so it takes one to remove. Otherwise the whole letter has to be typed again to fix a fatha."
+   },
+   "examples": [],
+   "sources": [
+    "cluster",
+    "input"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-lam",
+   "level": "forgiving",
+   "group": "delete",
+   "title": {
+    "ar": "«لا» حرفان عند الحذف",
+    "en": "لا is two letters when deleting"
+   },
+   "rule": {
+    "ar": "تمحو Backspace بعد «لا» الألف، وتبقى اللام.",
+    "en": "Backspace after لا removes the alef and leaves the lam."
+   },
+   "why": {
+    "ar": "هما حرفان في النص وإن رسما شكلا واحدا.",
+    "en": "They are two letters in the text, though they are drawn as one shape."
+   },
+   "examples": [],
+   "sources": [
+    "cluster"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-delete",
+   "level": "forgiving",
+   "group": "delete",
+   "title": {
+    "ar": "Delete تحذف الحرف بحركاته",
+    "en": "Delete takes the letter with its marks"
+   },
+   "rule": {
+    "ar": "تحذف Delete الحرف التالي وما عليه من حركات.",
+    "en": "Delete removes the next letter together with its marks."
+   },
+   "why": {
+    "ar": "لو بقيت الحركة وحدها لركبت الحرف الذي قبلها.",
+    "en": "A mark left alone would sit on the letter before it."
+   },
+   "examples": [],
+   "sources": [
+    "cluster"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-step",
+   "level": "forgiving",
+   "group": "move",
+   "title": {
+    "ar": "لا وقوف بين حرف وحركته",
+    "en": "No stop between a letter and its marks"
+   },
+   "rule": {
+    "ar": "كل ضغطة سهم تجاوز الحرف وحركاته معا.",
+    "en": "Each press of an arrow passes the letter and its marks together."
+   },
+   "why": {
+    "ar": "لا يرى الكاتب مكانا بينهما، فتبدو الضغطة كأنها لم تعمل.",
+    "en": "The writer sees no place between them, so the press seems to do nothing."
+   },
+   "examples": [],
+   "sources": [
+    "cluster"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-between",
+   "level": "forgiving",
+   "group": "move",
+   "title": {
+    "ar": "المؤشر يدخل بين اللام والألف",
+    "en": "The cursor can enter لا"
+   },
+   "rule": {
+    "ar": "يقف المؤشر بين ل و ا في «لا».",
+    "en": "The cursor can stop between ل and ا in لا."
+   },
+   "why": {
+    "ar": "قد يريد الكاتب أن يضع بينهما حرفا أو شدة.",
+    "en": "The writer may want to put a letter or a shadda between them."
+   },
+   "examples": [],
+   "sources": [
+    "cluster"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-select",
+   "level": "forgiving",
+   "group": "move",
+   "title": {
+    "ar": "التحديد في جهة السهم",
+    "en": "Selection follows the arrow"
+   },
+   "rule": {
+    "ar": "تحدد Shift مع السهم الأيسر ما على اليسار، ومع الأيمن ما على اليمين.",
+    "en": "Shift with the left arrow selects what is on the left, and with the right arrow what is on the right."
+   },
+   "why": {
+    "ar": "السهم مرسوم على المفتاح. ومن رآه يحدد في الجهة الأخرى حذف غير ما أراد.",
+    "en": "The arrow is drawn on the key. When it selects the other way, people delete the wrong text."
+   },
+   "examples": [],
+   "sources": [
+    "arrow"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-home",
+   "level": "forgiving",
+   "group": "move",
+   "title": {
+    "ar": "Home إلى اليمين",
+    "en": "Home goes to the right"
+   },
+   "rule": {
+    "ar": "تذهب Home إلى أول السطر العربي في اليمين، و End إلى آخره في اليسار.",
+    "en": "Home goes to the beginning of an Arabic line, at the right, and End to its end, at the left."
+   },
+   "why": {
+    "ar": "هما أول السطر وآخره، لا يساره ويمينه.",
+    "en": "They mean the beginning and the end of the line, not its left and right."
+   },
+   "examples": [],
+   "sources": [
+    "dir"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-word",
+   "level": "forgiving",
+   "group": "words",
+   "title": {
+    "ar": "الحركة والتطويل لا يقطعان الكلمة",
+    "en": "Marks and tatweel do not cut a word"
+   },
+   "rule": {
+    "ar": "النقر المزدوج والحذف بالكلمة يأخذان الكلمة كلها، بحركاتها وتطويلها وما فيها من فاصل خفي.",
+    "en": "A double click and deleting by word take the whole word, with its marks, its tatweel and any hidden joiner."
+   },
+   "why": {
+    "ar": "هذه حدود الكلمة في يونيكود، والكلمة المشكولة كلمة واحدة.",
+    "en": "These are Unicode's word boundaries. A word with marks is one word."
+   },
+   "examples": [],
+   "sources": [
+    "word"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-comma",
+   "level": "forgiving",
+   "group": "words",
+   "title": {
+    "ar": "، ؛ ؟ ليست من الكلمة",
+    "en": "، ؛ ؟ are not part of the word"
+   },
+   "rule": {
+    "ar": "يقف التحديد قبل الفاصلة والفاصلة المنقوطة وعلامة الاستفهام.",
+    "en": "Selection stops before the comma, the semicolon and the question mark."
+   },
+   "why": {
+    "ar": "من ينسخ كلمة لا يريد الفاصلة التي بعدها.",
+    "en": "Someone who copies a word does not want the comma after it."
+   },
+   "examples": [],
+   "sources": [
+    "word"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-number",
+   "level": "forgiving",
+   "group": "words",
+   "title": {
+    "ar": "العدد كلمة واحدة",
+    "en": "A number is one word"
+   },
+   "rule": {
+    "ar": "يؤخذ ١٢٫٥ و ١٬٢٣٤ كاملين بنقرة مزدوجة.",
+    "en": "A double click takes ١٢٫٥ and ١٬٢٣٤ whole."
+   },
+   "why": {
+    "ar": "من نسخ ١٢ وهو يريد ١٢٫٥ أخطأ في السعر ولم ينتبه.",
+    "en": "Someone who copies ١٢ instead of ١٢٫٥ has the wrong price and may not notice."
+   },
+   "examples": [],
+   "sources": [
+    "word"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-key",
+   "level": "basic",
+   "group": "keys",
+   "title": {
+    "ar": "مفتاح «لا» يكتب حرفين",
+    "en": "The لا key types two letters"
+   },
+   "rule": {
+    "ar": "يكتب مفتاح «لا» لاما وألفا، لا الحرف القديم الواحد (⁦U+FEFB⁩). والبرنامج الذي يصله هذا الحرف يحوله.",
+    "en": "The لا key types lam and alef, not the old single character U+FEFB. A program that receives that character converts it."
+   },
+   "why": {
+    "ar": "وضع يونيكود هذا الحرف للتوافق وحده. ومن بحث عن «سلام» لم يجد كلمة كتبت به.",
+    "en": "Unicode keeps that character for compatibility only. A search for سلام does not find a word typed with it."
+   },
+   "examples": [],
+   "sources": [
+    "forms",
+    "windows"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-shortcut",
+   "level": "forgiving",
+   "group": "keys",
+   "title": {
+    "ar": "الاختصارات تعمل والكتابة عربية",
+    "en": "Shortcuts work in the Arabic layout"
+   },
+   "rule": {
+    "ar": "يعمل Ctrl+C وإخوته ولوحة المفاتيح عربية، ولو لم يكن في الجهاز غيرها.",
+    "en": "Ctrl+C and the others work while the layout is Arabic, even when no other layout is installed."
+   },
+   "why": {
+    "ar": "لا يعقل أن يبدل الكاتب لوحته لينسخ.",
+    "en": "Nobody should have to switch layouts to copy."
+   },
+   "examples": [],
+   "sources": [
+    "key"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-code",
+   "level": "choice",
+   "group": "keys",
+   "title": {
+    "ar": "مكان المفتاح إذا لم يكن الحرف لاتينيا",
+    "en": "The key's place when the letter is not Latin"
+   },
+   "rule": {
+    "ar": "في صفحات الويب انظر إلى ⁦key⁩ أولا. فإن لم يكن حرفا لاتينيا فخذ الحرف من ⁦code⁩.",
+    "en": "In web pages look at key first. If it is not a Latin letter, take the letter from code."
+   },
+   "why": {
+    "ar": "في اللوحة العربية يصير ⁦key⁩ حرف ش مكان a. أما ⁦code⁩ وحده فيخطئ في اللوحات اللاتينية المختلفة الترتيب.",
+    "en": "In the Arabic layout key is ش where English has a. But code alone is wrong on Latin layouts with another order."
+   },
+   "examples": [],
+   "sources": [
+    "key"
+   ],
+   "check": "look"
+  },
+  {
+   "name": "type-start",
+   "level": "choice",
+   "group": "fields",
+   "title": {
+    "ar": "الحقل الخالي يبدأ من اليمين",
+    "en": "An empty field starts on the right"
+   },
+   "rule": {
+    "ar": "في الصفحة العربية يبدأ الحقل الخالي من اليمين. فإن استعملت ⁦dir=\"auto\"⁩ فاجعله بعد أول حرف.",
+    "en": "In an Arabic page an empty field starts on the right. If you use dir=\"auto\", set it after the first letter."
+   },
+   "why": {
+    "ar": "الحقل الخالي مع ⁦dir=\"auto\"⁩ يبدأ من اليسار، ثم يقفز المؤشر إلى اليمين عند أول حرف.",
+    "en": "An empty field with dir=\"auto\" starts on the left, and the cursor jumps to the right at the first letter."
+   },
+   "examples": [],
+   "sources": [
+    "dir"
+   ],
+   "check": "look"
+  },
+  {
+   "name": "type-side",
+   "level": "choice",
+   "group": "fields",
+   "title": {
+    "ar": "الهاتف والبريد والرابط من اليسار",
+    "en": "Phone, email and address from the left"
+   },
+   "rule": {
+    "ar": "اجعل حقول الهاتف والبريد والرابط من اليسار إلى اليمين، ولو في صفحة عربية.",
+    "en": "Make phone, email and address fields left to right, even in an Arabic page."
+   },
+   "why": {
+    "ar": "بغير ذلك تقفز علامة + والنقطة إلى الطرف الآخر. والمتصفح يفعل هذا وحده في حقل الهاتف دون غيره.",
+    "en": "Otherwise + and the full stop jump to the other end. Browsers do this by themselves for the phone field only."
+   },
+   "examples": [],
+   "sources": [
+    "dir"
+   ],
+   "check": "look"
+  },
+  {
+   "name": "type-length",
+   "level": "choice",
+   "group": "fields",
+   "title": {
+    "ar": "الحركات لا تحسب في الطول",
+    "en": "Marks do not count in the length"
+   },
+   "rule": {
+    "ar": "إذا حددت طول النص فعد الحروف واترك الحركات.",
+    "en": "When you limit the length of a text, count the letters and leave the marks out."
+   },
+   "why": {
+    "ar": "يعد ⁦maxlength⁩ الحركات، فيقطع كِتَابٌ عند خمسة إلى كِتَا.",
+    "en": "maxlength counts marks, so a limit of five cuts كِتَابٌ to كِتَا."
+   },
+   "examples": [],
+   "sources": [
+    "max",
+    "cluster"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-letters",
+   "level": "forgiving",
+   "group": "fields",
+   "title": {
+    "ar": "حقل الاسم يقبل الحركات",
+    "en": "A name field accepts marks"
+   },
+   "rule": {
+    "ar": "يقبل حقل الاسم الحروف العربية وحركاتها: ⁦\\p{L}⁩ للحروف و ⁦\\p{M}⁩ للحركات.",
+    "en": "A name field accepts Arabic letters and their marks: \\p{L} for letters and \\p{M} for marks."
+   },
+   "why": {
+    "ar": "من اكتفى بالحروف رفض مُحَمَّد وقبل محمد.",
+    "en": "With letters alone, محمد is accepted and مُحَمَّد is refused."
+   },
+   "examples": [],
+   "sources": [
+    "property"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "type-keep",
+   "level": "choice",
+   "group": "fields",
+   "title": {
+    "ar": "لا تغير ما يكتبه وهو يكتب",
+    "en": "Do not change the text while it is typed"
+   },
+   "rule": {
+    "ar": "لا تحذف الحركات ولا توحد الهمزات والكاتب يكتب. نظف نسخة للبحث، واحفظ ما كتبه.",
+    "en": "Do not remove marks or merge hamzas while someone types. Clean a copy for searching, and keep what was written."
+   },
+   "why": {
+    "ar": "النص نصه، والمؤشر يقفز إذا تغير ما حوله. ويستثنى الحرف القديم من مفتاح «لا»، فتحويله يكتب ما أراده.",
+    "en": "The text belongs to the writer, and the cursor jumps when text around it changes. The old character from the لا key is the exception, because converting it gives what was meant."
+   },
+   "examples": [],
+   "sources": [
+    "cluster"
+   ],
+   "check": "look"
+  }
+ ]
+}

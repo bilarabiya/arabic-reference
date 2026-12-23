@@ -32,24 +32,25 @@ async function connect(address) {
   });
 }
 
-async function begin(name, folder) {
+async function begin(name, folder, seen) {
+  const headless = seen ? [] : ['--headless'];
   if (name === 'firefox') {
-    const { child, found } = start(process.env.FIREFOX ?? 'firefox', ['--headless', '--no-remote', '--profile', folder, '--remote-debugging-port=0'], /WebDriver BiDi listening on (ws:\S+)/);
+    const { child, found } = start(process.env.FIREFOX ?? 'firefox', [...headless, '--no-remote', '--profile', folder, '--remote-debugging-port=0'], /WebDriver BiDi listening on (ws:\S+)/);
     const send = await connect(`${await found}/session`);
     await send('session.new', { capabilities: {} });
     return { child, send };
   }
   const { child, found } = start(process.env.CHROMEDRIVER ?? 'chromedriver', ['--port=0'], /started successfully on port (\d+)/);
-  const options = { args: ['--headless', '--no-sandbox', `--user-data-dir=${folder}`], binary: process.env.CHROMIUM ?? '/usr/bin/chromium' };
+  const options = { args: [...headless, ...(seen ? ['--ozone-platform=wayland'] : []), '--no-sandbox', `--user-data-dir=${folder}`], binary: process.env.CHROMIUM ?? '/usr/bin/chromium' };
   const answer = await fetch(`http://localhost:${await found}/session`, { method: 'POST', body: JSON.stringify({ capabilities: { alwaysMatch: { webSocketUrl: true, 'goog:chromeOptions': options } } }) });
   return { child, send: await connect((await answer.json()).value.capabilities.webSocketUrl) };
 }
 
-export async function open(name) {
+export async function open(name, seen = false) {
   const place = mkdtempSync(join(tmpdir(), 'cursor-'));
   const folder = join(place, 'profile');
   mkdirSync(folder);
-  const { child, send } = await begin(name, folder);
+  const { child, send } = await begin(name, folder, seen);
   const { context } = await send('browsingContext.create', { type: 'tab' });
   const show = async (page) => {
     writeFileSync(`${place}/page.html`, page);

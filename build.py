@@ -81,6 +81,19 @@ def cases(topic):
                 "about": about,
             }
             continue
+        if header.split("\t")[2] == "before":
+            kind, before, keys, after, about = rest
+            count[rule] = count.get(rule, 0) + 1
+            yield {
+                "id": f"{rule}-{count[rule]}",
+                "rule": rule,
+                "modes": [kind],
+                "before": real(before),
+                "keys": keys.split(),
+                "after": real(after),
+                "about": about,
+            }
+            continue
         if header.split("\t")[1] == "kind":
             kind, country, given, match, expected, about = rest
             count[rule] = count.get(rule, 0) + 1

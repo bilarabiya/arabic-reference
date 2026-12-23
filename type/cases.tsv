@@ -1,0 +1,56 @@
+rule	kind	before	keys	after	about
+type-back	edit	كتبَ|	BackSpace	كتب|	one mark
+type-back	edit	كتبَّ|	BackSpace	كتبَ|	two marks, the last one goes
+type-back	edit	كتبَّ|	BackSpace BackSpace	كتب|	two marks, two presses
+type-back	edit	سأ|	BackSpace	س|	the hamza of أ is part of the letter
+type-back	edit	كـ|	BackSpace	ك|	a tatweel is a character of its own
+type-lam	edit	سلا|	BackSpace	سل|	the alef goes and the lam stays
+type-lam	edit	سلأ|	BackSpace	سل|	an alef with hamza
+type-lam	edit	الله|	BackSpace	الل|	the last letter of الله
+type-delete	edit	|بَّت	Delete	|ت	a letter with two marks
+type-delete	edit	|كِتاب	Delete	|تاب	a letter with one mark
+type-delete	edit	|لام	Delete	|ام	the lam of لا
+type-step	edit	|بَّتَ	Left	بَّ|تَ	over a letter with two marks
+type-step	edit	|بَّتَ	Left Left	بَّتَ|	over two letters
+type-step	edit	بَّتَ|	Right	بَّ|تَ	back over one letter
+type-between	edit	|لا	Left	ل|ا	inside لا
+type-between	edit	|سلام	Left Left	سل|ام	inside لا in a word
+type-between	edit	سلا|	Right	سل|ا	inside لا from the end
+type-select	edit	|كتاب	shift+Left shift+Left	[كت]اب	from the beginning to the left
+type-select	edit	ك|تاب	shift+Left shift+Left	ك[تا]ب	from the middle to the left
+type-select	edit	كتاب|	shift+Right shift+Right	كت[اب]	from the end to the right
+type-home	edit	كتاب |جديد	Home	|كتاب جديد	to the right end
+type-home	edit	كتاب |جديد	End	كتاب جديد|	to the left end
+type-word	edit	كتاب جديد|	ctrl+BackSpace	كتاب |	a word without marks
+type-word	edit	كِتَابٌ جَدِيدٌ|	ctrl+BackSpace	كِتَابٌ |	a word with marks
+type-word	edit	كتاب جـــديد|	ctrl+BackSpace	كتاب |	a word with a tatweel
+type-word	edit	او می\u200cخواهم|	ctrl+BackSpace	او |	a Persian word with a zero width non joiner
+type-word	click	كِتَ|ابٌ جَدِيدٌ		كِتَابٌ	a word with marks
+type-word	click	كتـ|ـاب جديد		كتــاب	a word with a tatweel
+type-word	click	او می\u200cخ|واهم		می\u200cخواهم	a zero width non joiner
+type-comma	edit	قلم، كتاب|	ctrl+BackSpace	قلم، |	the comma before the word stays
+type-comma	click	ق|لم، كتاب		قلم	before a comma
+type-comma	click	كت|اب؛ قلم		كتاب	before a semicolon
+type-comma	click	ما ه|ذا؟		هذا	before a question mark
+type-number	click	رقم ١|٢٫٥		١٢٫٥	a decimal
+type-number	click	رقم ١٬٢|٣٤		١٬٢٣٤	a thousand
+type-number	edit	رقم ١٢٫٥|	ctrl+BackSpace	رقم |	deleting a decimal
+type-key	arabic	س|	KeyB	سلا|	the لا key
+type-key	arabic	س|	shift+KeyB	سلآ|	the لآ key
+type-key	arabic	س|	shift+KeyG	سلأ|	the لأ key
+type-key	arabic	س|	shift+KeyT	سلإ|	the لإ key
+type-key	fix	س\ufefb		سلا	one old character
+type-key	fix	\ufef5 \ufef7 \ufef9		لآ لأ لإ	the three other keys
+type-key	fix	س\ufefcم		سلام	the joined form
+type-shortcut	arabic	كت|اب	ctrl+KeyA	[كتاب]	Arabic and English layouts
+type-shortcut	arabic	كت|اب	ctrl+KeyA ctrl+KeyX	|	select all, then cut
+type-shortcut	only	كت|اب	ctrl+KeyA	[كتاب]	Arabic is the only layout
+type-shortcut	only	كت|اب	ctrl+KeyA ctrl+KeyX	|	select all, then cut, Arabic only
+type-length	count	كتاب		4	no marks
+type-length	count	كِتَابٌ		4	the same word with marks
+type-length	count	لا		2	لا is two letters
+type-letters	name	محمد		yes	no marks
+type-letters	name	مُحَمَّد		yes	with marks
+type-letters	name	عبد الله		yes	two words
+type-letters	name	رؤى آل ثاني		yes	letters with hamza and madda
+type-letters	name	محمد!		no	a sign that is not part of a name
