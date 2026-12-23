@@ -1,9 +1,8 @@
 import ctypes
-import glob
 import json
 import re
 import sys
-from pathlib import Path
+from ctypes.util import find_library
 
 PRIMARY = 0
 DONE = -1
@@ -11,13 +10,14 @@ DONE = -1
 
 class Icu:
     def __init__(self):
-        paths = glob.glob("/usr/lib/**/libicui18n.so.*", recursive=True)
-        if not paths:
+        name = find_library("icui18n")
+        if not name:
             raise SystemExit("ICU was not found")
-        path = sorted(paths, key=len)[0]
-        self.version = re.search(r"so\.(\d+)", path).group(1)
-        self.release = Path(path).resolve().name.split("so.")[1]
-        self.lib = ctypes.CDLL(path)
+        self.version = re.search(r"so\.(\d+)", name).group(1)
+        self.lib = ctypes.CDLL(name)
+        numbers = (ctypes.c_uint8 * 4)()
+        self.call("u_getVersion")(numbers)
+        self.release = f"{numbers[0]}.{numbers[1]}"
         self.error = ctypes.c_int(0)
         self.call("ucol_open").restype = ctypes.c_void_p
         self.call("usearch_openFromCollator").restype = ctypes.c_void_p
