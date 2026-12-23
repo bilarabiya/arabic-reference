@@ -1,0 +1,51 @@
+rule	text	style	shapes	about
+join-forms	كتب		i m f	three letters that join on both sides
+join-forms	بيت جميل		i m f i m m f	two words
+join-forms	ب		a	one letter alone
+join-forms	سمع		i m f	other letter families
+join-right	دار		a a a	no letter joins
+join-right	باب		i f a	alef joins only what is before it
+join-right	وزير		a a i f	waw and zain do not join forward
+join-right	ماء		i f a	hamza joins nothing
+join-right	شيء		i f a	hamza after yeh
+join-right	على هدى		i m f i f a	alef maksura at the end
+join-lam-alef	لا		La	lam alef alone
+join-lam-alef	سلام		i Lf a	lam alef joined before
+join-lam-alef	لأن الآن		La a a La a	with hamza and with madda
+join-lam-alef	إلا الإسلام		a La a La i Lf a	with hamza below
+join-marks	كَتَبَ		i+a m+a f+a	a vowel on every letter
+join-marks	مُحَمَّدٌ		i+u m+a m+sa f+U	vowels, shadda and tanwin
+join-marks	سَلَامٌ		i+a Lf+a/ a+U	a vowel between lam and alef
+join-non-joiner	می\u200cخواهم		i f i f a i f	a Persian word
+join-non-joiner	ل\u200cا		a a	between lam and alef
+join-joiner	ه\u200d		i	an abbreviation
+join-joiner	\u200dه		f	joined before
+join-joiner	\u200dه\u200d		m	joined on both sides
+join-tatweel	هـ		i t	after a letter
+join-tatweel	كـتـب		i t m t f	between letters
+join-tatweel	ـا		t f	before alef
+join-neighbours	پچگ		i m f	Persian letters
+join-neighbours	گژی		i f a	jeh does not join forward
+join-neighbours	کہے		i m f	Urdu letters
+join-colour	كتب	1:2 colour	i m f	the middle letter coloured
+join-colour	كَتَبَ	2:4 colour	i+a m+a f+a	a letter coloured with its vowel
+join-spacing	كتب	spacing	i m f	three joined letters
+join-spacing	سلام	spacing	i Lf a	lam alef
+join-cut	كتبت	cut 2	i m m f	cut after two letters
+join-bold	كتب	1:2 bold	i m f	the middle letter bold
+join-bold	كتاب	2:4 bold	i m f a	the end of the word bold
+join-font	كڤب	missing	i ? f	a letter the font does not have
+mark-letter	بَ بِ بْ		a+a a+i a+o	above and below
+mark-letter	كَتَبَ		i+a m+a f+a	on joined letters
+mark-letter	كِتابٌ		i+i m f a+U	only on some letters
+mark-lam-alef	لَا		La+a/	vowel on lam
+mark-lam-alef	لاً		La+/A	tanwin on alef
+mark-lam-alef	لِأُ		La+i/u	a mark on each
+mark-lam-alef	كَلَّا		i+a Lf+sa/	two marks on lam
+mark-stack	بَّ		a+sa	shadda with fatha
+mark-stack	بُّ		a+su	shadda with damma
+mark-stack	بٌّ		a+sU	shadda with tanwin
+mark-order	ب\u0651\u064e		a+sa	shadda typed first
+mark-order	ب\u064e\u0651		a+sa	vowel typed first
+mark-hamza	ب\u064e\u0654		a+ha	hamza after the vowel
+mark-hamza	ب\u0654\u064f		a+hu	hamza before the vowel

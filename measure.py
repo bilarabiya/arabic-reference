@@ -83,6 +83,41 @@ def copying(patched):
         yield {"kind": "example" if name == "Example" else "read", "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results), "lines": [right, len(sound) * len(lines)]}
 
 
+def painters():
+    from PIL import features
+
+    def about(ar, en):
+        return {"ar": ar, "en": en}
+
+    page, picture, python = "page", "picture", "python"
+    yield "chromium", page, "Chromium", version(CHROMIUM, "--version"), about("صفحة HTML", "an HTML page")
+    yield "firefox", page, "Firefox", version(os.environ.get("FIREFOX", "firefox"), "--version"), about("صفحة HTML", "an HTML page")
+    yield "pango", page, "Pango", version("pkg-config", "--modversion", "pango"), about("أمر pango-view، وعليها تعتمد برامج GNOME", "the pango-view command; GNOME programs build on it")
+    yield "librsvg", page, "librsvg", version("rsvg-convert", "--version"), about("ملف SVG", "an SVG file")
+    yield "weasyprint", page, "WeasyPrint", package("weasyprint"), about("صفحة HTML إلى PDF", "an HTML page to PDF")
+    yield "typst", page, "Typst", version(os.environ.get("TYPST", "typst"), "--version"), about("بلغته وإعداده المعتاد", "from its own language, with its usual settings")
+    yield "fpdf2", page, "fpdf2", package("fpdf2"), about("مكتبة بايثون، مع تشكيل النص", "a Python library, with text shaping on")
+    ffmpeg = version("ffmpeg", "-version")
+    yield "imagemagick", picture, "ImageMagick", version("magick", "-version"), about("الأمر annotate", "the annotate command")
+    yield "pillow", python, "Pillow", package("pillow"), about("مكتبة بايثون بمحركها البسيط، وهو ما تستعمله إن لم تجد Raqm", "a Python library with its basic engine, which it uses when Raqm is missing")
+    yield "raqm", python, "Pillow + Raqm", features.version("raqm"), about("المكتبة نفسها مع Raqm", "the same library with Raqm")
+    yield "reshaped", python, "arabic-reshaper", package("arabic-reshaper"), about("حل شائع لبايثون مع python-bidi، بإعداده المعتاد", "a common Python workaround, used with python-bidi, with its usual settings")
+    yield "matplotlib", python, "Matplotlib", package("matplotlib"), about("مكتبة الرسوم البيانية لبايثون", "Python's plotting library")
+    yield "pygame", python, "pygame", package("pygame-ce"), about("نسخة pygame-ce، بعد ضبط الاتجاه والكتابة", "pygame-ce, after setting the direction and script")
+    yield "libass", picture, "libass", ffmpeg, about("ترجمة الأفلام، من FFmpeg وبإصداره", "film subtitles, through FFmpeg, whose version is given")
+    yield "drawtext", picture, "FFmpeg", ffmpeg, about("مرشح drawtext", "the drawtext filter")
+
+
+def joining(_):
+    from concurrent.futures import ThreadPoolExecutor
+
+    listed = list(painters())
+    with ThreadPoolExecutor(4) as pool:
+        ran = pool.map(lambda p: run("join", [PYTHON, "adapters/draw.py", p[0]]), listed)
+        for (_, kind, name, number, about), (rules, results) in zip(listed, ran):
+            yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results)}
+
+
 def summary(rules, results):
     outcome = {}
     for name in rules:
@@ -102,7 +137,7 @@ def searching(extension):
 if __name__ == "__main__":
     topic, extra = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
     found = []
-    for result in {"search": searching, "copy": copying}[topic](extra):
+    for result in {"search": searching, "copy": copying, "join": joining}[topic](extra):
         found.append(result)
         print(result["program"], result["version"], result.get("lines", ""), result["rules"])
     (HERE / topic / "results.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n")

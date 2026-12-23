@@ -1,0 +1,545 @@
+{
+  "topic": "join",
+  "version": "2026.12",
+  "title": {
+    "ar": "وصل الحروف والتشكيل",
+    "en": "Joining letters and vowel marks"
+  },
+  "sources": {
+    "joining": {
+      "title": {
+        "ar": "وصل الحروف العربية في يونيكود، الفصل 9.2.2",
+        "en": "Arabic cursive joining in Unicode, section 9.2.2"
+      },
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/#G26848"
+    },
+    "ligatures": {
+      "title": {
+        "ar": "«لا» وأخواتها في يونيكود، الفصل 9.2.3",
+        "en": "Arabic ligatures in Unicode, section 9.2.3"
+      },
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/#G7480"
+    },
+    "data": {
+      "title": {
+        "ar": "جدول وصل الحروف في يونيكود، ArabicShaping",
+        "en": "Unicode's table of joining letters, ArabicShaping"
+      },
+      "url": "https://www.unicode.org/Public/17.0.0/ucd/ArabicShaping.txt"
+    },
+    "arabic": {
+      "title": {
+        "ar": "الكتابة العربية في يونيكود، الفصل 9.2",
+        "en": "The Arabic script in Unicode, section 9.2"
+      },
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/#G20596"
+    },
+    "marks": {
+      "title": {
+        "ar": "ترتيب التشكيل عند الرسم في يونيكود، UAX 53",
+        "en": "Unicode Arabic Mark Rendering, UAX 53"
+      },
+      "url": "https://www.unicode.org/reports/tr53/"
+    },
+    "control": {
+      "title": {
+        "ar": "التحكم في الوصل في متطلبات W3C للعربية، 4.3.4",
+        "en": "Joining control in W3C's Arabic requirements, 4.3.4"
+      },
+      "url": "https://www.w3.org/TR/alreq/#h_joining_control"
+    },
+    "diacritics": {
+      "title": {
+        "ar": "مواضع التشكيل في متطلبات W3C للعربية، 4.2.8",
+        "en": "Placement of marks in W3C's Arabic requirements, 4.2.8"
+      },
+      "url": "https://www.w3.org/TR/alreq/#h_diacritic_position"
+    },
+    "overlap": {
+      "title": {
+        "ar": "الشفافية والحدود في متطلبات W3C للعربية، 4.3.7",
+        "en": "Transparency and borders in W3C's Arabic requirements, 4.3.7"
+      },
+      "url": "https://www.w3.org/TR/alreq/#h_joining_and_transparency"
+    },
+    "spacing": {
+      "title": {
+        "ar": "المباعدة في الكتابة المتصلة في معيار CSS",
+        "en": "Letter spacing in cursive scripts in the CSS standard"
+      },
+      "url": "https://www.w3.org/TR/css-text-3/#cursive-tracking"
+    },
+    "boundary": {
+      "title": {
+        "ar": "الوصل بين أجزاء الكلمة في معيار CSS",
+        "en": "Shaping across element boundaries in the CSS standard"
+      },
+      "url": "https://www.w3.org/TR/css-text-3/#boundary-shaping"
+    },
+    "break": {
+      "title": {
+        "ar": "قسمة الكلمة على سطرين في معيار CSS",
+        "en": "Shaping across breaks inside words in the CSS standard"
+      },
+      "url": "https://www.w3.org/TR/css-text-3/#word-break-shaping"
+    }
+  },
+  "rules": [
+    {
+      "name": "join-forms",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "لكل حرف شكل بحسب جاريه",
+        "en": "Each letter takes its shape from its neighbours"
+      },
+      "short": "ب بـ ـبـ ـب",
+      "rule": {
+        "ar": "يرسم الحرف مفردا، أو في أول الوصل، أو في وسطه، أو في آخره، بحسب ما قبله وما بعده.",
+        "en": "A letter is drawn alone, at the start of a joined group, in the middle, or at the end, depending on what is before and after it."
+      },
+      "why": {
+        "ar": "يخزن النص الحرف مرة واحدة برمز واحد، وعلى البرنامج أن يختار الشكل وقت الرسم. فإن لم يفعل خرجت الكلمة حروفا مقطعة.",
+        "en": "Text stores one code for the letter, and the program picks the shape when it draws. If it does not, the word comes out as separate letters."
+      },
+      "examples": [],
+      "sources": [
+        "joining",
+        "data"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-right",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "حروف لا تتصل بما بعدها",
+        "en": "Letters that do not join forward"
+      },
+      "rule": {
+        "ar": "ا د ذ ر ز و ة ى تتصل بما قبلها فقط، فيبدأ الحرف الذي بعدها وصلا جديدا. والهمزة المفردة لا تتصل بشيء.",
+        "en": "ا د ذ ر ز و ة ى join only the letter before them, so the next letter starts a new group. A hamza on its own joins nothing."
+      },
+      "why": {
+        "ar": "هذه طبيعة الحرف لا موضعه، ولكل حرف في يونيكود نوع وصل منشور. فمن رسم «دار» متصلة فقد أخطأ كمن قطع «بيت».",
+        "en": "This belongs to the letter, not to its place, and Unicode publishes how every letter joins. Drawing دار joined is as wrong as drawing بيت apart."
+      },
+      "examples": [],
+      "sources": [
+        "data",
+        "joining"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-lam-alef",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "اللام والألف شكل واحد",
+        "en": "Lam and alef are one shape"
+      },
+      "short": "لا ≠ لـا",
+      "rule": {
+        "ar": "إذا تلت اللام ألف رسمتا «لا»، وكذلك مع أ و إ و آ، مفردة أو متصلة بما قبلها.",
+        "en": "When alef follows lam they are drawn as لا, and the same goes for أ and إ and آ, alone or joined to the letter before."
+      },
+      "why": {
+        "ar": "يعد يونيكود هذا الشكل واجبا في كل خط يرسمه، وهو كذلك عند القارئ.",
+        "en": "Unicode counts this shape as obligatory in every font that has it, and readers expect it."
+      },
+      "examples": [],
+      "sources": [
+        "ligatures"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-marks",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "التشكيل لا يقطع الوصل",
+        "en": "Marks do not cut the joining"
+      },
+      "short": "كَتَبَ ≠ كَ تَ بَ",
+      "rule": {
+        "ar": "تبقى الحروف متصلة كما كانت قبل أن تشكل، وتبقى «لا» شكلا واحدا ولو كان بين حرفيها حركة.",
+        "en": "Letters stay joined as they were before the marks were added, and لا stays one shape even with a vowel between its letters."
+      },
+      "why": {
+        "ar": "العلامة شفافة للوصل عند يونيكود: ينظر البرنامج إلى الحرف الذي قبلها والحرف الذي بعدها كأنها ليست بينهما.",
+        "en": "Unicode calls a mark transparent to joining: the program looks at the letter before it and the letter after it as if the mark were not there."
+      },
+      "examples": [],
+      "sources": [
+        "joining",
+        "ligatures"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-non-joiner",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "الفاصل الخفي يقطع الوصل",
+        "en": "The hidden non joiner cuts the joining"
+      },
+      "rule": {
+        "ar": "إذا وقع الفاصل الخفي بين حرفين لم يتصلا، ولم يظهر مكانه شيء ولا مسافة.",
+        "en": "Two letters with a non joiner between them do not join, and nothing is drawn in its place, not even a space."
+      },
+      "why": {
+        "ar": "تحتاج إليه الفارسية في كلمات كثيرة مثل «می‌خواهم»، ويقول يونيكود إن إهماله قد يغير المعنى.",
+        "en": "Persian needs it in many words, such as می‌خواهم, and Unicode says that ignoring it can change the meaning."
+      },
+      "examples": [],
+      "sources": [
+        "arabic",
+        "control"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-joiner",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "الواصل الخفي يعطي الحرف شكله المتصل",
+        "en": "The hidden joiner gives a letter its joined shape"
+      },
+      "rule": {
+        "ar": "إذا جاور الحرف واصلا خفيا أخذ شكله المتصل من تلك الجهة، ولم يظهر مكان الواصل شيء.",
+        "en": "A letter next to a joiner takes its joined shape on that side, and nothing is drawn for the joiner."
+      },
+      "why": {
+        "ar": "به يكتب الاختصار مثل «ه‍»، وبه يعرض شكل الحرف وحده في الكتب التعليمية.",
+        "en": "It is how abbreviations such as ه‍ are written, and how a single shape of a letter is shown in teaching."
+      },
+      "examples": [],
+      "sources": [
+        "arabic",
+        "control"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-tatweel",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "التطويل يصل ما حوله",
+        "en": "Tatweel joins what is around it"
+      },
+      "short": "كـتـب",
+      "rule": {
+        "ar": "يتصل الحرف بالتطويل كما يتصل بحرف، قبله وبعده.",
+        "en": "A letter joins a tatweel as it would join a letter, before it and after it."
+      },
+      "why": {
+        "ar": "التطويل امتداد للخط، فالفراغ حوله يقطع الكلمة.",
+        "en": "A tatweel extends the joining line, so a gap beside it breaks the word."
+      },
+      "examples": [],
+      "sources": [
+        "joining"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-neighbours",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "حروف الفارسية والأردية تتصل كأخواتها",
+        "en": "Persian and Urdu letters join like the others"
+      },
+      "short": "پـ چـ گـ",
+      "rule": {
+        "ar": "تأخذ پ و چ و گ و ک و ی و ہ أشكالها الأربعة، وتتصل ژ بما قبلها فقط.",
+        "en": "پ and چ and گ and ک and ی and ہ take all four shapes, and ژ joins only the letter before it."
+      },
+      "why": {
+        "ar": "يكتب بهذه الحروف مئات الملايين. والبرنامج الذي يحمل جدولا للحروف العربية وحدها يقطع كلماتهم.",
+        "en": "Hundreds of millions of people write with these letters. A program with a table of only the Arabic language's letters breaks their words apart."
+      },
+      "examples": [],
+      "sources": [
+        "data"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-colour",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "تلوين حرف لا يقطع الكلمة",
+        "en": "Colouring a letter does not break the word"
+      },
+      "rule": {
+        "ar": "إذا لون حرف أو جزء من الكلمة بقيت حروفها متصلة بأشكالها.",
+        "en": "When a letter or part of a word is coloured, its letters stay joined in the same shapes."
+      },
+      "why": {
+        "ar": "اللون لا يغير الحرف. ويوجب معيار CSS ألا ينقطع الوصل بتغيير لا يمس شكل الحروف. وعلى هذا تلوين الأخطاء ونتائج البحث ودروس القراءة.",
+        "en": "Colour does not change the letter. CSS requires that a change that does not affect the shapes must not break the joining. Highlighting mistakes, search results and reading lessons all depend on it."
+      },
+      "examples": [],
+      "sources": [
+        "boundary"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-spacing",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "المباعدة لا تقطع المتصل",
+        "en": "Letter spacing does not tear joined letters"
+      },
+      "rule": {
+        "ar": "إذا طلبت مسافة بين الحروف لم تدخل بين حرفين متصلين. وللبرنامج أن يمد الوصل مكانها.",
+        "en": "When space is asked for between letters, none goes between two joined letters. The program may stretch the joining line in its place."
+      },
+      "why": {
+        "ar": "المباعدة زينة في اللاتينية، وفي العربية تفكك الكلمة. ويمنعها معيار CSS في الكتابة المتصلة.",
+        "en": "Letter spacing is decoration in Latin, but it takes an Arabic word apart. The CSS standard forbids it between joined letters."
+      },
+      "examples": [],
+      "sources": [
+        "spacing"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-cut",
+      "level": "basic",
+      "group": "join",
+      "title": {
+        "ar": "الكلمة المقسومة على سطرين تحفظ أشكالها",
+        "en": "A word cut over two lines keeps its shapes"
+      },
+      "rule": {
+        "ar": "إذا ضاق السطر فقسمت الكلمة، رسمت حروفها كأنها لم تقسم: يبقى آخر السطر ممدودا إلى ما بعده.",
+        "en": "When a narrow line forces a word to be cut, its letters are drawn as if it were whole: the end of the line still reaches for the next letter."
+      },
+      "why": {
+        "ar": "هكذا يعرف القارئ أن الكلمة لم تنته. وهو واجب في معيار CSS.",
+        "en": "This is how the reader knows that the word goes on. The CSS standard requires it."
+      },
+      "examples": [],
+      "sources": [
+        "break"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-bold",
+      "level": "forgiving",
+      "group": "join",
+      "title": {
+        "ar": "الغليظ وسط الكلمة لا يقطعها",
+        "en": "Bold inside a word does not break it"
+      },
+      "rule": {
+        "ar": "إذا غلظ جزء من الكلمة، وللغليظ ملف خط آخر، بقيت الحروف متصلة.",
+        "en": "When part of a word is bold, and bold comes from another font file, the letters stay joined."
+      },
+      "why": {
+        "ar": "يصعب هذا على البرنامج لأنه يرسم من ملفين. لكن معيار CSS يراه ممكنا ومعقولا في العربية، ويقترح له الواصل الخفي.",
+        "en": "This is harder, because the program draws from two files. But the CSS standard calls it possible and reasonable for Arabic, and suggests using the hidden joiner."
+      },
+      "examples": [],
+      "sources": [
+        "boundary"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "join-overlap",
+      "level": "forgiving",
+      "group": "join",
+      "title": {
+        "ar": "الشفافية والحدود لا تظهر مواضع الوصل",
+        "en": "Transparency and outlines do not show the joints"
+      },
+      "rule": {
+        "ar": "إذا رسمت الكلمة شفافة أو بحدود ظهرت قطعة واحدة، بلا خطوط ولا بقع داكنة عند الوصل.",
+        "en": "A word drawn transparent or with an outline looks like one piece, with no lines or dark spots where letters meet."
+      },
+      "why": {
+        "ar": "تتداخل الحروف المتصلة قليلا في ملف الخط. فإذا رسم كل حرف وحده ظهر التداخل. ادمج أشكال الكلمة أولا ثم ارسمها.",
+        "en": "Joined letters overlap a little in the font. If each is drawn on its own, the overlap shows. Merge the shapes of the word first, then draw it."
+      },
+      "examples": [],
+      "sources": [
+        "overlap"
+      ],
+      "check": "look"
+    },
+    {
+      "name": "join-font",
+      "level": "choice",
+      "group": "join",
+      "title": {
+        "ar": "الحرف الغائب عن الخط لا يقطع الكلمة",
+        "en": "A letter missing from the font does not break the word"
+      },
+      "rule": {
+        "ar": "إذا رسم حرف من خط آخر لأن الخط لا يحويه، بقي جيرانه بأشكالهم المتصلة.",
+        "en": "When a letter is drawn from another font because the first does not have it, its neighbours keep their joined shapes."
+      },
+      "why": {
+        "ar": "يلتقي هنا خطان لم يصمما معا، فلا يوجبه معيار. لكن كلمة بأشكالها الصحيحة أقرب إلى القراءة من كلمة مقطعة.",
+        "en": "Two fonts that were not made for each other meet here, so no standard requires it. But a word in its right shapes is easier to read than one that is cut."
+      },
+      "examples": [],
+      "sources": [
+        "boundary"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "mark-letter",
+      "level": "basic",
+      "group": "mark",
+      "title": {
+        "ar": "العلامة على حرفها",
+        "en": "A mark sits on its letter"
+      },
+      "short": "بَ بِ بْ",
+      "rule": {
+        "ar": "ترسم العلامة فوق الحرف الذي قبلها في النص أو تحته، ولا تأخذ عرضا، ولا يقطع أعلاها.",
+        "en": "A mark is drawn above or below the letter before it in the text. It takes no width, and its top is not cut off."
+      },
+      "why": {
+        "ar": "العلامة تابعة لحرفها. فإن انزاحت قرئت على جاره، وإن أخذت عرضا باعدت بين الحروف.",
+        "en": "A mark belongs to its letter. If it slips it is read on the neighbour, and if it takes width it pushes the letters apart."
+      },
+      "examples": [],
+      "sources": [
+        "arabic"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "mark-lam-alef",
+      "level": "basic",
+      "group": "mark",
+      "title": {
+        "ar": "لكل من حرفي «لا» علامته",
+        "en": "Each letter of lam alef keeps its marks"
+      },
+      "short": "لِأُ",
+      "rule": {
+        "ar": "في «لا» تقع علامة اللام على جهة اللام، وعلامة الألف على جهة الألف.",
+        "en": "In لا the mark of the lam sits on the lam's side, and the mark of the alef on the alef's side."
+      },
+      "why": {
+        "ar": "الشكل واحد والحرفان اثنان. فإن وضعت العلامتان في مكان واحد لم يعرف القارئ لأيهما هي.",
+        "en": "It is one shape but two letters. If both marks go in one place, the reader cannot tell which letter each belongs to."
+      },
+      "examples": [],
+      "sources": [
+        "ligatures"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "mark-stack",
+      "level": "forgiving",
+      "group": "mark",
+      "title": {
+        "ar": "الشدة أقرب إلى الحرف من الحركة",
+        "en": "Shadda is closer to the letter than the vowel"
+      },
+      "short": "بَّ بُّ",
+      "rule": {
+        "ar": "إذا اجتمعت الشدة مع الفتحة أو الضمة أو تنوينهما، رسمت الشدة أولا والحركة فوقها.",
+        "en": "When shadda comes with fatha, damma or their tanwin, the shadda is drawn first and the vowel above it."
+      },
+      "why": {
+        "ar": "هكذا يكتبها الناس ويقرؤونها. وينشر يونيكود خوارزمية ترتب العلامات لهذا، ويوصي بها عند الرسم.",
+        "en": "This is how people write and read them. Unicode publishes an algorithm that orders the marks this way, and recommends it for drawing."
+      },
+      "examples": [],
+      "sources": [
+        "marks",
+        "arabic"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "mark-order",
+      "level": "forgiving",
+      "group": "mark",
+      "title": {
+        "ar": "ترتيب الكتابة لا يغير الرسم",
+        "en": "The order of typing does not change the drawing"
+      },
+      "rule": {
+        "ar": "شدة ثم فتحة كفتحة ثم شدة: الرسم واحد.",
+        "en": "Shadda then fatha is drawn the same as fatha then shadda."
+      },
+      "why": {
+        "ar": "الترتيبان متساويان عند يونيكود، وقد تبدل البرامج بينهما وهي تحفظ النص. فلا ينبغي أن يرى القارئ فرقا.",
+        "en": "Unicode treats the two orders as equal, and programs may switch between them when they save text. The reader should see no difference."
+      },
+      "examples": [],
+      "sources": [
+        "marks"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "mark-hamza",
+      "level": "forgiving",
+      "group": "mark",
+      "title": {
+        "ar": "الهمزة المركبة أقرب إلى الحرف من حركته",
+        "en": "A combining hamza is closer to the letter than its vowel"
+      },
+      "rule": {
+        "ar": "إذا ركبت همزة على حرف ومعها حركة، رسمت الهمزة أولا ثم الحركة فوقها.",
+        "en": "When a hamza is combined with a letter that also has a vowel, the hamza is drawn first and the vowel above it."
+      },
+      "why": {
+        "ar": "الهمزة هنا جزء من الحرف، والحركة على الحرف كله. ويقدمها يونيكود في ترتيب الرسم.",
+        "en": "The hamza is part of the letter here, and the vowel belongs to the whole. Unicode puts it first when ordering marks for drawing."
+      },
+      "examples": [],
+      "sources": [
+        "marks"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "mark-kasra",
+      "level": "choice",
+      "group": "mark",
+      "title": {
+        "ar": "الكسرة مع الشدة لها موضعان",
+        "en": "Kasra with shadda has two places"
+      },
+      "short": "بِّ",
+      "rule": {
+        "ar": "ترسم الكسرة تحت الحرف، أو فوقه تحت الشدة. كلاهما صحيح، والخط يختار.",
+        "en": "The kasra is drawn below the letter, or above it under the shadda. Both are right, and the font chooses."
+      },
+      "why": {
+        "ar": "الأول ما تصفه يونيكود في جداولها، والثاني عادة قديمة في الطباعة. فلا تعد أحدهما خطأ في اختبارك، ولا تنقل كسرة وضعها الخط.",
+        "en": "The first is how Unicode's charts show it, and the second is an old habit of printing. Do not count either as wrong in your tests, and do not move a kasra that the font has placed."
+      },
+      "examples": [],
+      "sources": [
+        "arabic",
+        "diacritics"
+      ],
+      "check": "look"
+    }
+  ]
+}

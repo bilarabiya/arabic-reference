@@ -1,5 +1,6 @@
 import json
 import re
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -11,6 +12,22 @@ def real(text):
 
 def visible(text):
     return re.sub(r"[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufb50-\ufdff\ufe70-\ufeff]", lambda m: f"\\u{ord(m[0]):04x}", text)
+
+
+FORMS = {"a": "alone", "i": "initial", "m": "medial", "f": "final", "t": "tatweel", "?": "any"}
+MARKS = dict(zip("AUIauisohd", "\u064b\u064c\u064d\u064e\u064f\u0650\u0651\u0652\u0654\u0670"))
+
+
+def shapes(text, written):
+    letters = [c for c in text if c.isalpha() and unicodedata.category(c) != "Mn"]
+    for token in written.split():
+        form, _, marks = token.partition("+")
+        size = 2 if form[0] == "L" else 1
+        held = marks.split("/") if marks else [""] * size
+        taken, letters = "".join(letters[:size]), letters[size:]
+        yield {"letters": taken, "form": FORMS[form[-1]], "marks": ["".join(MARKS[m] for m in part) for part in held]}
+    if letters:
+        raise SystemExit(f"The shapes of {text} do not cover all of its letters")
 
 
 def cases(topic):
@@ -30,6 +47,22 @@ def cases(topic):
                 "modes": ["read"],
                 "file": f"samples/{file}.pdf",
                 "text": expected.replace("|", "\n"),
+                "about": about,
+            }
+            continue
+        if header.split("\t")[2] == "style":
+            text, style, written, about = rest
+            count[rule] = count.get(rule, 0) + 1
+            style = re.fullmatch(r"(?:(\d+):(\d+) )?(\w+)(?: (\d+))?|", style)
+            yield {
+                "id": f"{rule}-{count[rule]}",
+                "rule": rule,
+                "modes": ["draw"],
+                "text": real(text),
+                **({"style": style[3]} if style[3] else {}),
+                **({"part": [int(style[1]), int(style[2])]} if style[1] else {}),
+                **({"after": int(style[4])} if style[4] else {}),
+                "shapes": list(shapes(real(text), written)),
                 "about": about,
             }
             continue

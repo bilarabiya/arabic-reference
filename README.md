@@ -4,10 +4,11 @@
 
 ما الصواب في العربية على الحاسوب، قاعدة قاعدة. لكل قاعدة شرح بلغة واضحة، وسبب، ومصدر، وأمثلة، وحالات يختبر بها أي برنامج نفسه.
 
-فيه الآن موضوعان:
+فيه الآن ثلاثة مواضيع:
 
 1. **البحث** `search`: متى تكون الكلمتان كلمة واحدة، ومتى لا تكونان. تسع عشرة قاعدة وإحدى وتسعون حالة.
 2. **النسخ واستخراج النص** `copy`: أن يخرج النص من ملف PDF كما كتب. سبع عشرة قاعدة، وثلاث وعشرون حالة، وملفات صنعتها خمسة برامج.
+3. **وصل الحروف والتشكيل** `join`: أي شكل يأخذ كل حرف، وأين تقع كل علامة. عشرون قاعدة، وخمسون حالة، وخط يقرأ به الحاسوب الشكل المرسوم.
 
 ## ثلاثة مستويات
 
@@ -27,7 +28,7 @@ python3 check.py search ./your-adapter
 
 <div dir="rtl">
 
-لا تحتاج إلا إلى بايثون. الوصلة برنامج صغير يقرأ من كل سطر سؤالا ويجيب بسطر:
+لا تحتاج إلا إلى بايثون، ومعها Pillow في موضوع الوصل. الوصلة برنامج صغير يقرأ من كل سطر سؤالا ويجيب بسطر:
 
 </div>
 
@@ -49,21 +50,34 @@ python3 check.py search ./your-adapter
 
 <div dir="rtl">
 
+وفي الوصل يكون السؤال كلمة وخطا ومكان صورة. يرسم برنامجك الكلمة ويجيب بـ `true`، ثم يقرأ الفاحص الصورة:
+
+</div>
+
+```json
+{"text": "سلام", "font": "/home/me/ShapeTest-Regular.ttf", "size": 60, "picture": "/tmp/1.png"}
+true
+```
+
+<div dir="rtl">
+
 المواضع في البحث تعد بحروف يونيكود من الصفر، ولا يدخل فيها الموضع الأخير. ويصح أن تجيب بـ `true` أو `false` إن لم تعرف المواضع، و `null` إن لم يكن في برنامجك هذا الوضع. ومع `--level basic` تختبر الأساسي وحده، ومع `--whole` تترك الحالات التي تقع داخل كلمة.
 
 ## الملفات
 
 1. `rules.json` في مجلد كل موضوع: القواعد بمستوياتها وأسبابها ومصادرها.
 2. `cases.tsv` الحالات كما نكتبها. وما بين القوسين المربعين في البحث هو ما ينبغي أن يوجد. وتخرج منه `cases.jsonl` بالأمر `python3 build.py`.
-3. `examples` شفرة قصيرة تنقل عنها: البحث بجافا سكريبت وبايثون، وقارئ PDF، وفاحص النص المنسوخ.
+3. `examples` شفرة قصيرة تنقل عنها: البحث بجافا سكريبت وبايثون، وقارئ PDF، وفاحص النص المنسوخ، وأشكال الحروف.
 4. `results.json` ما وجدناه في البرامج، بإصدارها وتاريخ التجربة. يكتبه `measure.py`.
 5. `adapters` وصلات للبرامج التي جربناها. تحتاج وصلتا Chromium و PDF.js إلى `npm install`، ووصلات PDF الأخرى إلى مكتباتها في بايثون.
 6. `copy/samples` ملفات PDF صغيرة، يصنعها `copy/make.py`. وفي `made` ملفات من برامج يستعملها الناس، يصنعها `copy/makers.py`.
 7. `copy/inspect_file.py` يفحص ملف PDF: هل فيه كل حرف ومسافة أردتها؟
+8. `join/font` خط الاختبار: كل شكل من أشكال الحرف نقش فيه رقم. يصنعه `build.py`، ويقرؤه `join/picture.py`.
+9. `join/letters.json` كيف يتصل كل حرف، من جدول يونيكود ArabicShaping.
 
 ## من أين الأجوبة؟
 
-نكتبها بأيدينا من القاعدة، ثم يقارنها `python3 verify.py` بجواب مكتبة ICU، وهي مكتبة يونيكود. إن خالفت حالة أساسية أو متسامحة جواب يونيكود توقف الفحص. وفي النسخ لا مكتبة يحتكم إليها، فالجواب هو النص الذي صنع منه الملف. لا نأخذ جوابا من برامجنا، ونختبرها كما نختبر غيرها.
+نكتبها بأيدينا من القاعدة، ثم يقارنها `python3 verify.py` بجواب مكتبة ICU، وهي مكتبة يونيكود. إن خالفت حالة أساسية أو متسامحة جواب يونيكود توقف الفحص. وتقارن أشكال الوصل بمكتبة HarfBuzz. وفي النسخ لا مكتبة يحتكم إليها، فالجواب هو النص الذي صنع منه الملف. لا نأخذ جوابا من برامجنا، ونختبرها كما نختبر غيرها.
 
 ## وجدت خطأ؟
 
@@ -73,12 +87,13 @@ python3 check.py search ./your-adapter
 
 ## In English
 
-Rules and tests for correct Arabic in software. Two topics are ready, each written in Arabic and English with levels, reasons and sources.
+Rules and tests for correct Arabic in software. Three topics are ready, each written in Arabic and English with levels, reasons and sources.
 
 1. [Searching](https://bilarabiya.github.io/en/reference/search/): when two words are the same word. 19 rules and 91 cases with the exact places that should match. Basic and forgiving answers agree with Unicode's own search data through ICU.
 2. [Copying and extracting text](https://bilarabiya.github.io/en/reference/copy/): text should come out of a PDF as it was written. 17 rules and 23 cases, each a small PDF file with its correct text, and files made by five programs.
+3. [Joining letters and vowel marks](https://bilarabiya.github.io/en/reference/join/): which shape each letter takes and where each mark goes. 20 rules and 50 cases, with a test font that draws every shape as a number, so a script can read any program's picture. Expected shapes agree with HarfBuzz.
 
-To test a program, write a small adapter that answers one JSON line per case, then run `python3 check.py search ./your-adapter` or `python3 check.py copy ./your-adapter`. Cases marked `choice` are recommendations and never fail a run.
+To test a program, write a small adapter that answers one JSON line per case, then run `python3 check.py search ./your-adapter`, `python3 check.py copy ./your-adapter` or `python3 check.py join ./your-adapter`. Cases marked `choice` are recommendations and never fail a run.
 
 <div dir="rtl">
 

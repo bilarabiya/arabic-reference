@@ -43,7 +43,52 @@ def copy():
     return bool(wrong)
 
 
+def harfbuzz(font, text):
+    import uharfbuzz
+
+    buffer = uharfbuzz.Buffer()
+    buffer.add_str(text)
+    buffer.direction, buffer.script = "rtl", "Arab"
+    uharfbuzz.shape(font, buffer)
+    codes = json.loads((HERE / "join/font/codes.json").read_text())
+    shapes, held, at = [], [], 0
+    for glyph, place in zip(buffer.glyph_infos, buffer.glyph_positions):
+        name = font.glyph_to_string(glyph.codepoint)
+        letters, form = codes.get(str(glyph.codepoint - 3), ["", ""])
+        if form == "mark":
+            held.append((at + place.x_offset, place.y_offset, letters))
+        elif form:
+            shapes.append({"letters": letters, "form": form, "at": at, "marks": [""] * len(letters)})
+        elif name == ".notdef":
+            shapes.append({"letters": "", "form": "any", "at": at, "marks": [""]})
+        at += place.x_advance
+    for x, y, letter in sorted(held, key=lambda m: (m[1] < 0, abs(m[1]))):
+        shape = next(s for s in shapes if s["at"] <= x < s["at"] + 1600 * max(1, len(s["letters"])))
+        part = len(shape["marks"]) - 1 - (x - shape["at"]) // 1600
+        shape["marks"][part] += letter
+    return [{key: shape[key] for key in ("letters", "form", "marks")} for shape in reversed(shapes)]
+
+
+def join():
+    import uharfbuzz
+
+    sys.path.insert(0, str(HERE / "join/examples"))
+    from shapes import shapes
+
+    font = uharfbuzz.Font(uharfbuzz.Face(uharfbuzz.Blob.from_file_path(str(HERE / "join/font/ShapeTest-Regular.ttf"))))
+    bad = 0
+    listed = load("join")[1]
+    for case in listed:
+        for source, drawn in (("HarfBuzz", harfbuzz(font, case["text"])), ("the example", shapes(case["text"]))):
+            pairs = zip(drawn, case["shapes"])
+            if len(drawn) != len(case["shapes"]) or any(d != w for d, w in pairs if w["form"] != "any"):
+                print(f"{case['id']}: {source} gives {drawn}")
+                bad += 1
+    print(f"join: {len(listed)} cases compared with HarfBuzz and with the example, {bad} differ")
+    return bool(bad)
+
+
 if __name__ == "__main__":
     for path in sorted(HERE.glob("*/cases.tsv")):
         built(path.parent.name)
-    sys.exit(any([search(), copy()]))
+    sys.exit(any([search(), copy(), join()]))

@@ -1,0 +1,409 @@
+[
+  {
+    "kind": "page",
+    "program": "Chromium",
+    "version": "159.0.8154.112",
+    "about": {
+      "ar": "صفحة HTML",
+      "en": "an HTML page"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "join-colour": "passed",
+      "join-spacing": "passed",
+      "join-cut": "passed",
+      "join-bold": "passed",
+      "join-font": "passed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "Firefox",
+    "version": "162.0.1",
+    "about": {
+      "ar": "صفحة HTML",
+      "en": "an HTML page"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "join-colour": "passed",
+      "join-spacing": "passed",
+      "join-cut": "passed",
+      "join-bold": "failed",
+      "join-font": "failed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "Pango",
+    "version": "1.59.0",
+    "about": {
+      "ar": "أمر pango-view، وعليها تعتمد برامج GNOME",
+      "en": "the pango-view command; GNOME programs build on it"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "join-colour": "passed",
+      "join-spacing": "failed",
+      "join-cut": "passed",
+      "join-bold": "passed",
+      "join-font": "passed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "librsvg",
+    "version": "2.63.5",
+    "about": {
+      "ar": "ملف SVG",
+      "en": "an SVG file"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "join-colour": "failed",
+      "join-spacing": "failed",
+      "join-bold": "failed",
+      "join-font": "passed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "WeasyPrint",
+    "version": "70.0",
+    "about": {
+      "ar": "صفحة HTML إلى PDF",
+      "en": "an HTML page to PDF"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "join-colour": "failed",
+      "join-spacing": "failed",
+      "join-cut": "failed",
+      "join-bold": "failed",
+      "join-font": "passed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "Typst",
+    "version": "0.15.1",
+    "about": {
+      "ar": "بلغته وإعداده المعتاد",
+      "en": "from its own language, with its usual settings"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "join-colour": "failed",
+      "join-spacing": "failed",
+      "join-bold": "failed",
+      "join-font": "passed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "page",
+    "program": "fpdf2",
+    "version": "2.9.0",
+    "about": {
+      "ar": "مكتبة بايثون، مع تشكيل النص",
+      "en": "a Python library, with text shaping on"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "failed",
+      "join-non-joiner": "passed",
+      "join-joiner": "failed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "mark-letter": "failed",
+      "mark-lam-alef": "failed",
+      "mark-stack": "failed",
+      "mark-order": "failed",
+      "mark-hamza": "failed"
+    }
+  },
+  {
+    "kind": "picture",
+    "program": "ImageMagick",
+    "version": "7.1.2",
+    "about": {
+      "ar": "الأمر annotate",
+      "en": "the annotate command"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "Pillow",
+    "version": "13.0.0",
+    "about": {
+      "ar": "مكتبة بايثون بمحركها البسيط، وهو ما تستعمله إن لم تجد Raqm",
+      "en": "a Python library with its basic engine, which it uses when Raqm is missing"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "partly",
+      "join-right": "failed",
+      "join-lam-alef": "failed",
+      "join-marks": "failed",
+      "join-non-joiner": "failed",
+      "join-joiner": "failed",
+      "join-tatweel": "failed",
+      "join-neighbours": "failed",
+      "mark-letter": "failed",
+      "mark-lam-alef": "failed",
+      "mark-stack": "failed",
+      "mark-order": "failed",
+      "mark-hamza": "failed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "Pillow + Raqm",
+    "version": "0.11.0",
+    "about": {
+      "ar": "المكتبة نفسها مع Raqm",
+      "en": "the same library with Raqm"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "arabic-reshaper",
+    "version": "3.1.0",
+    "about": {
+      "ar": "حل شائع لبايثون مع python-bidi، بإعداده المعتاد",
+      "en": "a common Python workaround, used with python-bidi, with its usual settings"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "mark-letter": "failed",
+      "mark-lam-alef": "failed",
+      "mark-stack": "failed",
+      "mark-order": "failed",
+      "mark-hamza": "failed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "Matplotlib",
+    "version": "3.11.2",
+    "about": {
+      "ar": "مكتبة الرسوم البيانية لبايثون",
+      "en": "Python's plotting library"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "python",
+    "program": "pygame",
+    "version": "2.5.8",
+    "about": {
+      "ar": "نسخة pygame-ce، بعد ضبط الاتجاه والكتابة",
+      "en": "pygame-ce, after setting the direction and script"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "picture",
+    "program": "libass",
+    "version": "9.1",
+    "about": {
+      "ar": "ترجمة الأفلام، من FFmpeg وبإصداره",
+      "en": "film subtitles, through FFmpeg, whose version is given"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "join-colour": "failed",
+      "join-spacing": "failed",
+      "join-bold": "failed",
+      "join-font": "failed",
+      "mark-letter": "passed",
+      "mark-lam-alef": "passed",
+      "mark-stack": "passed",
+      "mark-order": "passed",
+      "mark-hamza": "passed"
+    }
+  },
+  {
+    "kind": "picture",
+    "program": "FFmpeg",
+    "version": "9.1",
+    "about": {
+      "ar": "مرشح drawtext",
+      "en": "the drawtext filter"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "join-forms": "passed",
+      "join-right": "passed",
+      "join-lam-alef": "passed",
+      "join-marks": "passed",
+      "join-non-joiner": "passed",
+      "join-joiner": "passed",
+      "join-tatweel": "passed",
+      "join-neighbours": "passed",
+      "mark-letter": "failed",
+      "mark-lam-alef": "failed",
+      "mark-stack": "failed",
+      "mark-order": "failed",
+      "mark-hamza": "failed"
+    }
+  }
+]

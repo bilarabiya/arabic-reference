@@ -3,6 +3,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 
@@ -65,6 +66,52 @@ def judge(case, answer, compare=None):
     return "passed" if answer == case["matches"] else "failed"
 
 
+def words(seen):
+    if not seen["shapes"]:
+        return "nothing that can be read"
+    said = [f"{s['letters']} {s['form']}{' with ' + ' / '.join(names(m) for m in s['marks']) if any(s['marks']) else ''}{' and a gap' if s.get('gap') else ''}" for s in seen["shapes"]]
+    extra = [f"{seen['loose']} marks away from their letters"] if seen.get("loose") else []
+    return ", ".join(said + extra + (["something else"] if seen.get("unknown") else []))
+
+
+def names(marks):
+    return " ".join(unicodedata.name(m).removeprefix("ARABIC ").lower() for m in marks) or "none"
+
+
+def judge_picture(case, seen):
+    if seen is None:
+        return "skipped"
+    wanted = [shape for shape in case["shapes"] if shape["form"] != "any"]
+    drawn = seen["shapes"]
+    if len(wanted) < len(case["shapes"]):
+        drawn = [{key: value for key, value in shape.items() if key != "gap"} for shape in drawn]
+        if not seen["unknown"]:
+            return "failed"
+    if case["rule"].startswith("join-"):
+        bare = lambda shapes: [{**shape, "marks": []} for shape in shapes]
+        good = bare(drawn) == bare(wanted)
+    else:
+        good = drawn == wanted and not seen["loose"]
+    return "passed" if good and (len(wanted) < len(case["shapes"]) or not seen["unknown"]) else "failed"
+
+
+def draw(command, todo):
+    from join.picture import read
+
+    font = HERE / "join/font"
+    size = 60
+    with tempfile.TemporaryDirectory() as folder:
+        questions = []
+        for i, (case, _) in enumerate(todo):
+            question = {key: case[key] for key in ("text", "style", "part") if key in case}
+            if "after" in case:
+                question["width"] = int((case["after"] + 0.5) * size * 1.6)
+            files = {"font": str(font / "ShapeTest-Regular.ttf"), "bold": str(font / "ShapeTest-Bold.ttf")}
+            questions.append({**question, **files, "size": size, "picture": f"{folder}/{i}.png"})
+        answers = ask(command, questions)
+        return [read(q["picture"], size) if answer else None for q, answer in zip(questions, answers)]
+
+
 def run(topic, command, levels=LEVELS, whole=False):
     rules, cases = load(topic)
     todo = [
@@ -73,6 +120,11 @@ def run(topic, command, levels=LEVELS, whole=False):
         for mode in case["modes"]
         if rules[case["rule"]]["level"] in levels and not (whole and "matches" in case and partial(case))
     ]
+    if topic == "join":
+        return rules, [
+            {"case": case, "mode": mode, "answer": seen, "outcome": judge_picture(case, seen)}
+            for (case, mode), seen in zip(todo, draw(command, todo))
+        ]
     questions = [
         {"file": str((HERE / topic / case["file"]).resolve())}
         if "file" in case
@@ -87,7 +139,7 @@ def run(topic, command, levels=LEVELS, whole=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Run the tests of the Arabic reference against a program")
-    parser.add_argument("topic", help="search or copy")
+    parser.add_argument("topic", help="search, copy or join")
     parser.add_argument("adapter", nargs=argparse.REMAINDER, help="the command that answers for your program")
     parser.add_argument("--level", choices=LEVELS, default="choice", help="the last level to run")
     parser.add_argument("--whole", action="store_true", help="the program only searches for whole words")
@@ -105,6 +157,11 @@ def main():
                 print(f"  file     {case['file']}")
                 print(f"  expected {case['text']}")
                 print(f"  answered {visible(result['answer'].strip())}")
+                continue
+            if "shapes" in case:
+                print(f"  text     {visible(case['text'])}")
+                print(f"  expected {words(case)}")
+                print(f"  drawn    {words(result['answer'])}")
                 continue
             print(f"  search   {case['query']}")
             print(f"  text     {case['text']}")
