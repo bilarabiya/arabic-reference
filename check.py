@@ -1,0 +1,96 @@
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+LEVELS = ["basic", "forgiving", "choice"]
+
+
+def load(topic):
+    rules = {rule["name"]: rule for rule in json.loads((HERE / topic / "rules.json").read_text())["rules"]}
+    cases = [json.loads(line) for line in (HERE / topic / "cases.jsonl").read_text().splitlines()]
+    return rules, cases
+
+
+def partial(case):
+    text = case["text"]
+    return any(
+        (start and text[start - 1].isalnum()) or (end < len(text) and text[end].isalnum())
+        for start, end in case["matches"]
+    )
+
+
+def ask(command, questions):
+    lines = "".join(json.dumps(question) + "\n" for question in questions)
+    done = subprocess.run(command, input=lines, capture_output=True, text=True)
+    answers = [json.loads(line) for line in done.stdout.splitlines()]
+    if done.returncode or len(answers) != len(questions):
+        raise SystemExit(f"The adapter gave {len(answers)} answers to {len(questions)} questions\n{done.stderr}")
+    return answers
+
+
+def judge(case, answer):
+    if answer is None:
+        return "skipped"
+    if isinstance(answer, bool):
+        return "found" if answer == bool(case["matches"]) else "failed"
+    return "passed" if answer == case["matches"] else "failed"
+
+
+def run(topic, command, levels=LEVELS, whole=False):
+    rules, cases = load(topic)
+    todo = [
+        (case, mode)
+        for case in cases
+        for mode in case["modes"]
+        if rules[case["rule"]]["level"] in levels and not (whole and partial(case))
+    ]
+    questions = [{"mode": mode, "query": case["query"], "text": case["text"]} for case, mode in todo]
+    return rules, [
+        {"case": case, "mode": mode, "answer": answer, "outcome": judge(case, answer)}
+        for (case, mode), answer in zip(todo, ask(command, questions))
+    ]
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Run the tests of the Arabic reference against a program")
+    parser.add_argument("topic", help="search")
+    parser.add_argument("adapter", nargs=argparse.REMAINDER, help="the command that answers for your program")
+    parser.add_argument("--level", choices=LEVELS, default="choice", help="the last level to run")
+    parser.add_argument("--whole", action="store_true", help="the program only searches for whole words")
+    options = parser.parse_args()
+    if not options.adapter:
+        parser.error("the command of an adapter is missing")
+    levels = LEVELS[: LEVELS.index(options.level) + 1]
+    rules, results = run(options.topic, options.adapter, levels, options.whole)
+
+    for result in results:
+        if result["outcome"] == "failed":
+            case = result["case"]
+            print(f"{case['id']} ({result['mode']}): {case['about']}")
+            print(f"  search   {case['query']}")
+            print(f"  text     {case['text']}")
+            print(f"  expected {case['matches']}")
+            print(f"  answered {json.dumps(result['answer'])}")
+    bad = False
+    for level in levels:
+        mine = [r for r in results if rules[r["case"]["rule"]]["level"] == level]
+        good = sum(r["outcome"] in ("passed", "found") for r in mine)
+        skipped = sum(r["outcome"] == "skipped" for r in mine)
+        failed = sorted({r["case"]["rule"] for r in mine if r["outcome"] == "failed"})
+        line = f"{level}: {good} of {len(mine) - skipped} passed"
+        if skipped:
+            line += f", {skipped} not offered"
+        if failed:
+            line += ", failed in " + " ".join(failed)
+        print(line)
+        bad = bad or (level != "choice" and bool(failed))
+    if any(r["outcome"] == "found" for r in results):
+        print("This program does not report places, so only found or not found was checked.")
+    sys.exit(bad)
+
+
+if __name__ == "__main__":
+    main()

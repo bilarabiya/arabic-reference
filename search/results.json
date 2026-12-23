@@ -1,0 +1,173 @@
+[
+  {
+    "program": "ICU",
+    "version": "78.3",
+    "about": {
+      "ar": "مكتبة يونيكود، ببيانات البحث العربية",
+      "en": "Arabic search collation, primary strength"
+    },
+    "whole": false,
+    "date": "2026-12-23",
+    "rules": {
+      "search-marks": "passed",
+      "search-tatweel": "passed",
+      "search-hidden": "passed",
+      "search-composed": "passed",
+      "search-shapes": "passed",
+      "search-digits": "passed",
+      "search-alef": "passed",
+      "search-teh": "passed",
+      "search-yeh": "passed",
+      "search-waw": "passed",
+      "search-wasla": "failed",
+      "search-neighbours": "failed",
+      "search-distinct": "passed",
+      "search-place": "passed",
+      "search-both-ways": "passed",
+      "search-empty": "failed"
+    }
+  },
+  {
+    "program": "Chromium",
+    "version": "159.0.8154.112",
+    "about": {
+      "ar": "البحث في الصفحة، window.find",
+      "en": "window.find"
+    },
+    "whole": false,
+    "date": "2026-12-23",
+    "rules": {
+      "search-marks": "passed",
+      "search-tatweel": "passed",
+      "search-hidden": "passed",
+      "search-composed": "passed",
+      "search-shapes": "passed",
+      "search-digits": "passed",
+      "search-alef": "passed",
+      "search-teh": "passed",
+      "search-yeh": "passed",
+      "search-waw": "passed",
+      "search-wasla": "failed",
+      "search-neighbours": "failed",
+      "search-distinct": "passed",
+      "search-place": "passed",
+      "search-both-ways": "passed",
+      "search-empty": "partly"
+    }
+  },
+  {
+    "program": "yusr",
+    "version": "0.1.0",
+    "about": {
+      "ar": "أمر الطرفية",
+      "en": "the command"
+    },
+    "whole": false,
+    "date": "2026-12-23",
+    "rules": {
+      "search-marks": "passed",
+      "search-tatweel": "passed",
+      "search-hidden": "passed",
+      "search-composed": "passed",
+      "search-shapes": "passed",
+      "search-digits": "passed",
+      "search-alef": "passed",
+      "search-teh": "passed",
+      "search-yeh": "passed",
+      "search-waw": "passed",
+      "search-wasla": "passed",
+      "search-neighbours": "passed",
+      "search-distinct": "passed",
+      "search-place": "passed",
+      "search-both-ways": "passed",
+      "search-strict": "passed",
+      "search-empty": "passed"
+    }
+  },
+  {
+    "program": "SQLite",
+    "version": "3.55.0",
+    "about": {
+      "ar": "بحث FTS5 وحده، unicode61 remove_diacritics 2",
+      "en": "FTS5 alone, unicode61 remove_diacritics 2"
+    },
+    "whole": true,
+    "date": "2026-12-23",
+    "rules": {
+      "search-marks": "failed",
+      "search-tatweel": "failed",
+      "search-hidden": "partly",
+      "search-composed": "failed",
+      "search-shapes": "failed",
+      "search-digits": "partly",
+      "search-alef": "failed",
+      "search-teh": "failed",
+      "search-yeh": "failed",
+      "search-waw": "failed",
+      "search-wasla": "failed",
+      "search-neighbours": "failed",
+      "search-distinct": "passed",
+      "search-place": "partly",
+      "search-both-ways": "failed",
+      "search-empty": "passed"
+    }
+  },
+  {
+    "program": "SQLite + yusr",
+    "version": "3.55.0",
+    "about": {
+      "ar": "بحث FTS5 مع إضافة يسر",
+      "en": "FTS5 with the yusr extension"
+    },
+    "whole": true,
+    "date": "2026-12-23",
+    "rules": {
+      "search-marks": "passed",
+      "search-tatweel": "passed",
+      "search-hidden": "passed",
+      "search-composed": "passed",
+      "search-shapes": "passed",
+      "search-digits": "passed",
+      "search-alef": "passed",
+      "search-teh": "passed",
+      "search-yeh": "passed",
+      "search-waw": "passed",
+      "search-wasla": "passed",
+      "search-neighbours": "passed",
+      "search-article": "passed",
+      "search-distinct": "passed",
+      "search-place": "passed",
+      "search-both-ways": "passed",
+      "search-strict": "passed",
+      "search-empty": "passed"
+    }
+  },
+  {
+    "program": "ripgrep",
+    "version": "16.0.0",
+    "about": {
+      "ar": "بلا تفريق بين الحروف اللاتينية الكبيرة والصغيرة",
+      "en": "ignoring case"
+    },
+    "whole": false,
+    "date": "2026-12-23",
+    "rules": {
+      "search-marks": "failed",
+      "search-tatweel": "failed",
+      "search-hidden": "failed",
+      "search-composed": "failed",
+      "search-shapes": "failed",
+      "search-digits": "partly",
+      "search-alef": "failed",
+      "search-teh": "failed",
+      "search-yeh": "failed",
+      "search-waw": "failed",
+      "search-wasla": "failed",
+      "search-neighbours": "failed",
+      "search-distinct": "passed",
+      "search-place": "partly",
+      "search-both-ways": "failed",
+      "search-empty": "passed"
+    }
+  }
+]

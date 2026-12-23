@@ -1,0 +1,91 @@
+{"id": "search-marks-1", "rule": "search-marks", "modes": ["forgiving", "strict"], "query": "محمد", "text": "جاء مُحَمَّد أمس", "matches": [[4, 12]], "about": "Vowel marks and shadda on every letter"}
+{"id": "search-marks-2", "rule": "search-marks", "modes": ["forgiving", "strict"], "query": "مدرس", "text": "هذا مدرّس جديد", "matches": [[4, 9]], "about": "A single shadda"}
+{"id": "search-marks-3", "rule": "search-marks", "modes": ["forgiving", "strict"], "query": "كتابا", "text": "قرأت كتابًا واحدا", "matches": [[5, 11]], "about": "Tanween inside a word"}
+{"id": "search-marks-4", "rule": "search-marks", "modes": ["forgiving", "strict"], "query": "مُحَمَّد", "text": "جاء محمد أمس", "matches": [[4, 8]], "about": "Marks in the search word only"}
+{"id": "search-marks-5", "rule": "search-marks", "modes": ["forgiving", "strict"], "query": "كَتب", "text": "كتَب الدرس", "matches": [[0, 4]], "about": "Different marks on each side"}
+{"id": "search-marks-6", "rule": "search-marks", "modes": ["forgiving", "strict"], "query": "هذا", "text": "هٰذا بيت", "matches": [[0, 4]], "about": "The small alef written above a letter"}
+{"id": "search-marks-7", "rule": "search-marks", "modes": ["forgiving", "strict"], "query": "قال", "text": "قالۖ ثم مضى", "matches": [[0, 4]], "about": "A Quranic pause mark"}
+{"id": "search-marks-8", "rule": "search-marks", "modes": ["forgiving", "strict"], "query": "كتب", "text": "مَكْتَبَة كبيرة", "matches": [[2, 8]], "about": "A marked part inside a longer word"}
+{"id": "search-tatweel-1", "rule": "search-tatweel", "modes": ["forgiving", "strict"], "query": "العربية", "text": "اللغة العـــربية هنا", "matches": [[6, 16]], "about": "Stretching in the middle of a word"}
+{"id": "search-tatweel-2", "rule": "search-tatweel", "modes": ["forgiving", "strict"], "query": "العـربية", "text": "اللغة العربية هنا", "matches": [[6, 13]], "about": "Stretching in the search word only"}
+{"id": "search-tatweel-3", "rule": "search-tatweel", "modes": ["forgiving", "strict"], "query": "محمد", "text": "مـُحـَمـَّد هنا", "matches": [[0, 11]], "about": "Stretching together with marks"}
+{"id": "search-hidden-1", "rule": "search-hidden", "modes": ["forgiving", "strict"], "query": "بيت", "text": "هذا بي\u200fت قديم", "matches": [[4, 8]], "about": "A right to left mark inside a word"}
+{"id": "search-hidden-2", "rule": "search-hidden", "modes": ["forgiving", "strict"], "query": "بيت", "text": "هذا بي\u200eت قديم", "matches": [[4, 8]], "about": "A left to right mark inside a word"}
+{"id": "search-hidden-3", "rule": "search-hidden", "modes": ["forgiving", "strict"], "query": "بيت", "text": "هذا بي\u200dت قديم", "matches": [[4, 8]], "about": "A joiner inside a word"}
+{"id": "search-hidden-4", "rule": "search-hidden", "modes": ["forgiving", "strict"], "query": "میخواهم", "text": "من می\u200cخواهم بروم", "matches": [[3, 11]], "about": "A Persian word with a non joiner"}
+{"id": "search-hidden-5", "rule": "search-hidden", "modes": ["forgiving", "strict"], "query": "بيت كبير", "text": "هذا بيت\u200f كبير جدا", "matches": [[4, 13]], "about": "A direction mark at the end of the first word"}
+{"id": "search-hidden-6", "rule": "search-hidden", "modes": ["forgiving", "strict"], "query": "بي\u200fت", "text": "هذا بيت قديم", "matches": [[4, 7]], "about": "A direction mark in the search words"}
+{"id": "search-composed-1", "rule": "search-composed", "modes": ["forgiving", "strict"], "query": "أحمد", "text": "ذهب أحمد اليوم", "matches": [[4, 9]], "about": "Alef and a hamza mark stored apart"}
+{"id": "search-composed-2", "rule": "search-composed", "modes": ["forgiving", "strict"], "query": "أحمد", "text": "ذهب أحمد اليوم", "matches": [[4, 8]], "about": "Stored apart in the search word"}
+{"id": "search-composed-3", "rule": "search-composed", "modes": ["forgiving", "strict"], "query": "إلى", "text": "ذهب إلى البيت", "matches": [[4, 8]], "about": "Hamza below stored apart"}
+{"id": "search-composed-4", "rule": "search-composed", "modes": ["forgiving", "strict"], "query": "القرآن", "text": "سورة من القرآن الكريم", "matches": [[8, 15]], "about": "Madda stored apart"}
+{"id": "search-composed-5", "rule": "search-composed", "modes": ["forgiving", "strict"], "query": "مسؤول", "text": "هو مسؤول عنه", "matches": [[3, 9]], "about": "Waw and a hamza mark stored apart"}
+{"id": "search-composed-6", "rule": "search-composed", "modes": ["forgiving", "strict"], "query": "قارئ", "text": "هو قارئ جيد", "matches": [[3, 8]], "about": "Yeh and a hamza mark stored apart"}
+{"id": "search-composed-7", "rule": "search-composed", "modes": ["forgiving", "strict"], "query": "أَحمد", "text": "ذهب أَحمد اليوم", "matches": [[4, 10]], "about": "A vowel stored between the alef and its hamza"}
+{"id": "search-shapes-1", "rule": "search-shapes", "modes": ["forgiving", "strict"], "query": "سلام", "text": "قال س\ufefcم عليكم", "matches": [[4, 7]], "about": "Lam and alef stored as one shape"}
+{"id": "search-shapes-2", "rule": "search-shapes", "modes": ["forgiving", "strict"], "query": "بيت", "text": "هذا \ufe91\ufef4\ufe96 قديم", "matches": [[4, 7]], "about": "A word stored as positional shapes"}
+{"id": "search-shapes-3", "rule": "search-shapes", "modes": ["forgiving", "strict"], "query": "الله", "text": "بسم \ufdf2 الرحمن", "matches": [[4, 5]], "about": "The name of God stored as one shape"}
+{"id": "search-shapes-4", "rule": "search-shapes", "modes": ["forgiving", "strict"], "query": "\ufe91\ufef4\ufe96", "text": "هذا بيت قديم", "matches": [[4, 7]], "about": "Positional shapes in the search word"}
+{"id": "search-digits-1", "rule": "search-digits", "modes": ["forgiving", "strict"], "query": "2026", "text": "عام ٢٠٢٦ م", "matches": [[4, 8]], "about": "Arabic digits in the text"}
+{"id": "search-digits-2", "rule": "search-digits", "modes": ["forgiving", "strict"], "query": "٢٠٢٦", "text": "عام 2026 م", "matches": [[4, 8]], "about": "Arabic digits in the search word"}
+{"id": "search-digits-3", "rule": "search-digits", "modes": ["forgiving", "strict"], "query": "1385", "text": "سال ۱۳۸۵ بود", "matches": [[4, 8]], "about": "Persian digits"}
+{"id": "search-digits-4", "rule": "search-digits", "modes": ["forgiving", "strict"], "query": "2026", "text": "عام ٢٠٢٥ م", "matches": [], "about": "A different number"}
+{"id": "search-alef-1", "rule": "search-alef", "modes": ["forgiving"], "query": "احمد", "text": "ذهب أحمد اليوم", "matches": [[4, 8]], "about": "Hamza above the alef"}
+{"id": "search-alef-2", "rule": "search-alef", "modes": ["forgiving"], "query": "احمد", "text": "ذهب أَحْمَدُ اليوم", "matches": [[4, 12]], "about": "Hamza above the alef, with marks"}
+{"id": "search-alef-3", "rule": "search-alef", "modes": ["forgiving"], "query": "الى", "text": "ذهب إلى البيت", "matches": [[4, 7]], "about": "Hamza below the alef"}
+{"id": "search-alef-4", "rule": "search-alef", "modes": ["forgiving"], "query": "القران", "text": "سورة من القرآن الكريم", "matches": [[8, 14]], "about": "Alef with madda"}
+{"id": "search-alef-5", "rule": "search-alef", "modes": ["forgiving"], "query": "سال", "text": "سأل المعلم", "matches": [[0, 3]], "about": "Hamza on an alef in the middle"}
+{"id": "search-alef-6", "rule": "search-alef", "modes": ["forgiving"], "query": "اسلام", "text": "تاريخ الإسلام الأول", "matches": [[8, 13]], "about": "Inside a word that has the article"}
+{"id": "search-alef-7", "rule": "search-alef", "modes": ["forgiving"], "query": "إن", "text": "قلت أن الأمر سهل", "matches": [[4, 6]], "about": "Two different hamza places"}
+{"id": "search-teh-1", "rule": "search-teh", "modes": ["forgiving"], "query": "مكتبه", "text": "في مكتبة الحي", "matches": [[3, 8]], "about": "Teh marbuta in the text"}
+{"id": "search-teh-2", "rule": "search-teh", "modes": ["forgiving"], "query": "مدرسة", "text": "قرب مدرسه الحي", "matches": [[4, 9]], "about": "Teh marbuta in the search word"}
+{"id": "search-teh-3", "rule": "search-teh", "modes": ["forgiving"], "query": "مكتبه", "text": "عنوانها مكتبةٌ قديمة", "matches": [[8, 14]], "about": "Teh marbuta with tanween"}
+{"id": "search-yeh-1", "rule": "search-yeh", "modes": ["forgiving"], "query": "علي", "text": "الكتاب على الطاولة", "matches": [[7, 10]], "about": "Alef maksura in the text"}
+{"id": "search-yeh-2", "rule": "search-yeh", "modes": ["forgiving"], "query": "مستشفى", "text": "قرب مستشفي الحي", "matches": [[4, 10]], "about": "Alef maksura in the search word"}
+{"id": "search-yeh-3", "rule": "search-yeh", "modes": ["forgiving"], "query": "قاري", "text": "هو قارئ جيد", "matches": [[3, 7]], "about": "Hamza on a yeh at the end"}
+{"id": "search-yeh-4", "rule": "search-yeh", "modes": ["forgiving"], "query": "رييس", "text": "رئيس القسم", "matches": [[0, 4]], "about": "Hamza on a yeh in the middle"}
+{"id": "search-waw-1", "rule": "search-waw", "modes": ["forgiving"], "query": "مسوول", "text": "هو مسؤول عنه", "matches": [[3, 8]], "about": "Hamza on a waw"}
+{"id": "search-waw-2", "rule": "search-waw", "modes": ["forgiving"], "query": "موتمر", "text": "افتتح مؤتمر اليوم", "matches": [[6, 11]], "about": "Hamza on a waw near the start"}
+{"id": "search-waw-3", "rule": "search-waw", "modes": ["forgiving"], "query": "لؤلؤ", "text": "عقد من لولو أبيض", "matches": [[7, 11]], "about": "Hamza in the search word only"}
+{"id": "search-wasla-1", "rule": "search-wasla", "modes": ["forgiving"], "query": "الله", "text": "بسم ٱلله الرحمن", "matches": [[4, 8]], "about": "Alef wasla at the start"}
+{"id": "search-wasla-2", "rule": "search-wasla", "modes": ["forgiving"], "query": "الرحمن", "text": "بسم الله ٱلرَّحْمَٰنِ الرحيم", "matches": [[9, 21]], "about": "Alef wasla in a fully marked word"}
+{"id": "search-neighbours-1", "rule": "search-neighbours", "modes": ["forgiving"], "query": "كتاب", "text": "این کتاب من است", "matches": [[4, 8]], "about": "Persian kaf in the text"}
+{"id": "search-neighbours-2", "rule": "search-neighbours", "modes": ["forgiving"], "query": "علي", "text": "نام او علی است", "matches": [[7, 10]], "about": "Persian yeh in the text"}
+{"id": "search-neighbours-3", "rule": "search-neighbours", "modes": ["forgiving"], "query": "على", "text": "نام او علی است", "matches": [[7, 10]], "about": "Alef maksura and Persian yeh"}
+{"id": "search-neighbours-4", "rule": "search-neighbours", "modes": ["forgiving"], "query": "مکتبہ", "text": "في مكتبة الحي", "matches": [[3, 8]], "about": "Urdu heh in the search word"}
+{"id": "search-article-1", "rule": "search-article", "modes": ["words"], "query": "مكتبة", "text": "في المكتبة كتب", "matches": [[3, 10]], "about": "The article"}
+{"id": "search-article-2", "rule": "search-article", "modes": ["words"], "query": "مكتبة", "text": "مررت بالمكتبة أمس", "matches": [[5, 13]], "about": "A preposition and the article"}
+{"id": "search-article-3", "rule": "search-article", "modes": ["words"], "query": "كتاب", "text": "ثمن للكتاب الجديد", "matches": [[4, 10]], "about": "The article after lam"}
+{"id": "search-article-4", "rule": "search-article", "modes": ["words"], "query": "مجتمع", "text": "أسرة ومجتمع واحد", "matches": [[5, 11]], "about": "An attached waw"}
+{"id": "search-article-5", "rule": "search-article", "modes": ["words"], "query": "طاقة", "text": "معي بطاقة سفر", "matches": [], "about": "The first letter belongs to the word"}
+{"id": "search-article-6", "rule": "search-article", "modes": ["words"], "query": "له", "text": "الحمد لله، الله أكبر", "matches": [], "about": "The name of God is not an article and a word"}
+{"id": "search-article-7", "rule": "search-article", "modes": ["words"], "query": "والد", "text": "هذا والد سعيد", "matches": [[4, 8]], "about": "A word that begins with waw"}
+{"id": "search-article-8", "rule": "search-article", "modes": ["words"], "query": "كتب", "text": "في مكتبة الحي", "matches": [], "about": "Only part of a word"}
+{"id": "search-distinct-1", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "حبر", "text": "وصل خبر جديد", "matches": [], "about": "Hah and khah"}
+{"id": "search-distinct-2", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "جمل", "text": "هذا حمل ثقيل", "matches": [], "about": "Jeem and hah"}
+{"id": "search-distinct-3", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "دل", "text": "شعر بشيء من ذل", "matches": [], "about": "Dal and thal"}
+{"id": "search-distinct-4", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "ظل", "text": "من ضل الطريق", "matches": [], "about": "Zah and dad"}
+{"id": "search-distinct-5", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "سعر", "text": "كتب شعر جميل", "matches": [], "about": "Seen and sheen"}
+{"id": "search-distinct-6", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "صرب", "text": "مثل ضرب به", "matches": [], "about": "Sad and dad"}
+{"id": "search-distinct-7", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "طهر", "text": "صلاة ظهر اليوم", "matches": [], "about": "Tah and zah"}
+{"id": "search-distinct-8", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "عين", "text": "يوم غين كبير", "matches": [], "about": "Ain and ghain"}
+{"id": "search-distinct-9", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "فلم", "text": "معي قلم أزرق", "matches": [], "about": "Feh and qaf"}
+{"id": "search-distinct-10", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "رار", "text": "في زار البيت", "matches": [], "about": "Reh and zain"}
+{"id": "search-distinct-11", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "بيتت", "text": "هذه بيتة قديمة", "matches": [], "about": "Teh and teh marbuta"}
+{"id": "search-distinct-12", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "ماا", "text": "شرب ماء باردا", "matches": [], "about": "Alef and a hamza on the line"}
+{"id": "search-distinct-13", "rule": "search-distinct", "modes": ["forgiving", "strict"], "query": "سال", "text": "مرض سعل منه", "matches": [], "about": "Alef and ain"}
+{"id": "search-place-1", "rule": "search-place", "modes": ["forgiving"], "query": "احمد", "text": "أَحْمَدُ واحمد وأحمد", "matches": [[0, 8], [10, 14], [16, 20]], "about": "Every match in the line, each with its own marks"}
+{"id": "search-place-2", "rule": "search-place", "modes": ["forgiving", "strict"], "query": "عربي", "text": "Say عربي in English", "matches": [[4, 8]], "about": "An Arabic word in an English sentence"}
+{"id": "search-place-3", "rule": "search-place", "modes": ["forgiving", "strict"], "query": "english", "text": "كلمة English هنا", "matches": [[5, 12]], "about": "An English word in an Arabic sentence"}
+{"id": "search-place-4", "rule": "search-place", "modes": ["forgiving", "strict"], "query": "كتاب جديد", "text": "عندي كتابٌ جديدٌ هنا", "matches": [[5, 16]], "about": "Two words"}
+{"id": "search-place-5", "rule": "search-place", "modes": ["forgiving", "strict"], "query": "قلم", "text": "😀 معي قلم أزرق", "matches": [[6, 9]], "about": "A match after an emoji"}
+{"id": "search-both-ways-1", "rule": "search-both-ways", "modes": ["forgiving"], "query": "أحمد", "text": "ذهب احمد اليوم", "matches": [[4, 8]], "about": "Hamza in the search word only"}
+{"id": "search-both-ways-2", "rule": "search-both-ways", "modes": ["forgiving"], "query": "آخر", "text": "يوم اخر مضى", "matches": [[4, 7]], "about": "Madda in the search word only"}
+{"id": "search-strict-1", "rule": "search-strict", "modes": ["strict"], "query": "علي", "text": "الكتاب على الطاولة", "matches": [], "about": "Yeh and alef maksura"}
+{"id": "search-strict-2", "rule": "search-strict", "modes": ["strict"], "query": "احمد", "text": "ذهب أحمد اليوم", "matches": [], "about": "Alef and alef with hamza"}
+{"id": "search-strict-3", "rule": "search-strict", "modes": ["strict"], "query": "احمد", "text": "ذهب أحمد اليوم", "matches": [], "about": "Alef and a hamza mark stored apart"}
+{"id": "search-strict-4", "rule": "search-strict", "modes": ["strict"], "query": "مكتبه", "text": "في مكتبة الحي", "matches": [], "about": "Heh and teh marbuta"}
+{"id": "search-strict-5", "rule": "search-strict", "modes": ["strict"], "query": "مسوول", "text": "هو مسؤول عنه", "matches": [], "about": "Waw and waw with hamza"}
+{"id": "search-strict-6", "rule": "search-strict", "modes": ["strict"], "query": "كتاب", "text": "این کتاب من است", "matches": [], "about": "Arabic and Persian kaf"}
+{"id": "search-empty-1", "rule": "search-empty", "modes": ["forgiving", "strict"], "query": "َ", "text": "ذهب أحمد اليوم", "matches": [], "about": "Only a mark, and the text has none"}
+{"id": "search-empty-2", "rule": "search-empty", "modes": ["forgiving", "strict"], "query": "َ", "text": "ذهب أَحمد اليوم", "matches": [[5, 6]], "about": "Only a mark, and the text has it once"}

@@ -1,0 +1,505 @@
+{
+  "topic": "search",
+  "version": "2026.12",
+  "title": {
+    "ar": "البحث",
+    "en": "Search"
+  },
+  "sources": {
+    "cldr": {
+      "title": "بيانات البحث في CLDR، الإصدار 48",
+      "url": "https://github.com/unicode-org/cldr/blob/release-48/common/collation/root.xml"
+    },
+    "uca": {
+      "title": "خوارزمية الترتيب والبحث في يونيكود، UTS 10",
+      "url": "https://www.unicode.org/reports/tr10/#Searching"
+    },
+    "norm": {
+      "title": "صور التطبيع في يونيكود، UAX 15",
+      "url": "https://www.unicode.org/reports/tr15/"
+    },
+    "bidi": {
+      "title": "خوارزمية الاتجاه في يونيكود، UAX 9",
+      "url": "https://www.unicode.org/reports/tr9/"
+    },
+    "ucd": {
+      "title": "قاعدة بيانات الحروف في يونيكود، UAX 44",
+      "url": "https://www.unicode.org/reports/tr44/"
+    },
+    "yusr": {
+      "title": "قواعد يسر للحروف المتصلة",
+      "url": "https://github.com/bilarabiya/yusr/blob/master/crates/core/src/attached.rs"
+    }
+  },
+  "rules": [
+    {
+      "name": "search-marks",
+      "level": "basic",
+      "group": "letters",
+      "title": {
+        "ar": "التشكيل لا يمنع العثور على الكلمة",
+        "en": "Vowel marks do not prevent a match"
+      },
+      "rule": "تهمل المقارنة الحركات والتنوين والشدة والسكون والألف الصغيرة وعلامات المصحف، سواء كانت في النص أو في كلمة البحث.",
+      "why": "التشكيل علامات تضاف إلى الحروف ولا تغيرها. وأكثر الناس يكتبون بلا تشكيل ويبحثون بلا تشكيل.",
+      "examples": [
+        {
+          "query": "محمد",
+          "text": "مُحَمَّد",
+          "match": true
+        },
+        {
+          "query": "هذا",
+          "text": "هٰذا",
+          "match": true
+        }
+      ],
+      "sources": [
+        "cldr",
+        "ucd"
+      ],
+      "check": "tests",
+      "short": "مُحَمَّد = محمد"
+    },
+    {
+      "name": "search-tatweel",
+      "level": "basic",
+      "group": "letters",
+      "title": {
+        "ar": "التطويل لا يمنع العثور على الكلمة",
+        "en": "Stretching is ignored"
+      },
+      "rule": "تهمل المقارنة حرف التطويل ـ أينما وقع.",
+      "why": "التطويل زينة تمد الكلمة على السطر. ليس حرفا ينطق، ولا يعرف الباحث أين وضعه الكاتب.",
+      "examples": [
+        {
+          "query": "العربية",
+          "text": "العـــربية",
+          "match": true
+        }
+      ],
+      "sources": [
+        "cldr"
+      ],
+      "check": "tests",
+      "short": "كـــتاب = كتاب"
+    },
+    {
+      "name": "search-hidden",
+      "level": "basic",
+      "group": "letters",
+      "title": {
+        "ar": "الحروف الخفية لا تمنع العثور على الكلمة",
+        "en": "Invisible characters are ignored"
+      },
+      "rule": "تهمل المقارنة علامات الاتجاه وحروف الوصل والفصل الخفية.",
+      "why": "هذه حروف تضبط الاتجاه والوصل ولا ترى على الشاشة. تدخل النص بالنسخ من المواقع والملفات، فلا يستطيع القارئ أن يعرف لماذا فشل بحثه.",
+      "examples": [
+        {
+          "query": "بيت",
+          "text": "بي‏ت",
+          "match": true
+        }
+      ],
+      "sources": [
+        "cldr",
+        "ucd",
+        "bidi"
+      ],
+      "check": "tests",
+      "short": "⬚بيت = بيت"
+    },
+    {
+      "name": "search-composed",
+      "level": "basic",
+      "group": "letters",
+      "title": {
+        "ar": "الهمزة المخزنة وحدها مثل الهمزة المخزنة مع حرفها",
+        "en": "Composed and separate hamza are equal"
+      },
+      "rule": "«أ» المخزنة حرفا واحدا تساوي ألفا تتبعها علامة همزة. وكذلك آ و إ و ؤ و ئ.",
+      "why": "يعد يونيكود الصورتين نصا واحدا كتب بطريقتين، وتبدوان على الشاشة سواء. تصدر الصورة المفصولة عن بعض أنظمة الملفات والبرامج.",
+      "examples": [
+        {
+          "query": "أحمد",
+          "text": "أحمد",
+          "match": true
+        }
+      ],
+      "sources": [
+        "norm"
+      ],
+      "check": "tests",
+      "short": "ا + ◌ٔ = أ"
+    },
+    {
+      "name": "search-shapes",
+      "level": "basic",
+      "group": "letters",
+      "title": {
+        "ar": "أشكال الحروف القديمة مثل الحروف نفسها",
+        "en": "Presentation shapes equal ordinary letters"
+      },
+      "rule": "الحروف المخزنة بأشكالها، مثل «لا» في رمز واحد أو الباء في أول الكلمة، تساوي الحروف المعتادة.",
+      "why": "في يونيكود رموز لأشكال الحروف بقيت من أنظمة قديمة، ولا تزال تخرج من بعض ملفات PDF. ما يراه القارئ كلمة واحدة في الحالين.",
+      "examples": [
+        {
+          "query": "سلام",
+          "text": "سﻼم",
+          "match": true
+        },
+        {
+          "query": "بيت",
+          "text": "ﺑﻴﺖ",
+          "match": true
+        }
+      ],
+      "sources": [
+        "norm"
+      ],
+      "check": "tests",
+      "short": "ﻼ = لا"
+    },
+    {
+      "name": "search-digits",
+      "level": "basic",
+      "group": "letters",
+      "title": {
+        "ar": "الأرقام واحدة مهما كان شكلها",
+        "en": "Digits are equal in every shape"
+      },
+      "rule": "٢ و ۲ و 2 رقم واحد.",
+      "why": "تستعمل البلدان العربية الشكلين، وقد يجتمعان في وثيقة واحدة. من يبحث عن سنة يريد السنة لا شكل رقمها.",
+      "examples": [
+        {
+          "query": "2026",
+          "text": "٢٠٢٦",
+          "match": true
+        },
+        {
+          "query": "2026",
+          "text": "٢٠٢٥",
+          "match": false
+        }
+      ],
+      "sources": [
+        "cldr",
+        "ucd"
+      ],
+      "check": "tests",
+      "short": "٢ = ۲ = 2"
+    },
+    {
+      "name": "search-alef",
+      "level": "forgiving",
+      "group": "letters",
+      "title": {
+        "ar": "الألف واحدة بهمزة أو دونها",
+        "en": "Alef with or without hamza"
+      },
+      "rule": "أ و إ و آ تساوي ا.",
+      "why": "أكثر ما يترك عند الكتابة السريعة همزة الألف. تعد بيانات يونيكود للبحث هذه الحروف متساوية.",
+      "examples": [
+        {
+          "query": "احمد",
+          "text": "أحمد",
+          "match": true
+        },
+        {
+          "query": "القران",
+          "text": "القرآن",
+          "match": true
+        }
+      ],
+      "sources": [
+        "cldr"
+      ],
+      "check": "tests",
+      "short": "أ = إ = آ = ا"
+    },
+    {
+      "name": "search-teh",
+      "level": "forgiving",
+      "group": "letters",
+      "title": {
+        "ar": "التاء المربوطة مثل الهاء",
+        "en": "Teh marbuta equals heh"
+      },
+      "rule": "ة تساوي ه.",
+      "why": "تكتبان في آخر الكلمة بالرسم نفسه إلا النقطتين، ويخلط بينهما كثيرا. وهما حرفان مختلفان، ولهذا كانت القاعدة من التسامح لا من الأساس.",
+      "examples": [
+        {
+          "query": "مكتبه",
+          "text": "مكتبة",
+          "match": true
+        }
+      ],
+      "sources": [
+        "cldr"
+      ],
+      "check": "tests",
+      "short": "ة = ه"
+    },
+    {
+      "name": "search-yeh",
+      "level": "forgiving",
+      "group": "letters",
+      "title": {
+        "ar": "الياء والألف المقصورة والهمزة على الياء",
+        "en": "Yeh, alef maksura and yeh with hamza"
+      },
+      "rule": "ى و ئ تساويان ي.",
+      "why": "اعتاد كثير من الكتاب، وفي مصر خاصة، أن يكتبوا الياء في آخر الكلمة بلا نقط. وثمن هذا التسامح أن «علي» تجد «على»، ولذلك ينفع معه وضع دقيق.",
+      "examples": [
+        {
+          "query": "مستشفي",
+          "text": "مستشفى",
+          "match": true
+        },
+        {
+          "query": "قاري",
+          "text": "قارئ",
+          "match": true
+        }
+      ],
+      "sources": [
+        "cldr"
+      ],
+      "check": "tests",
+      "short": "ى = ئ = ي"
+    },
+    {
+      "name": "search-waw",
+      "level": "forgiving",
+      "group": "letters",
+      "title": {
+        "ar": "الواو واحدة بهمزة أو دونها",
+        "en": "Waw with or without hamza"
+      },
+      "rule": "ؤ تساوي و.",
+      "why": "تترك همزة الواو كما تترك همزة الألف.",
+      "examples": [
+        {
+          "query": "مسوول",
+          "text": "مسؤول",
+          "match": true
+        }
+      ],
+      "sources": [
+        "cldr"
+      ],
+      "check": "tests",
+      "short": "ؤ = و"
+    },
+    {
+      "name": "search-wasla",
+      "level": "choice",
+      "group": "letters",
+      "title": {
+        "ar": "ألف الوصل مثل الألف",
+        "en": "Alef wasla equals alef"
+      },
+      "rule": "ٱ تساوي ا.",
+      "why": "تأتي في نصوص المصحف، ولا توجد على لوحات المفاتيح المعتادة. لا تساوي بينهما بيانات يونيكود للبحث، فمن بحث عن «الله» في نص مصحفي لم يجدها. لذلك نوصي بها.",
+      "examples": [
+        {
+          "query": "الله",
+          "text": "ٱلله",
+          "match": true
+        }
+      ],
+      "sources": [
+        "cldr"
+      ],
+      "check": "tests",
+      "short": "ٱ = ا"
+    },
+    {
+      "name": "search-neighbours",
+      "level": "choice",
+      "group": "letters",
+      "title": {
+        "ar": "حروف الفارسية والأردية الشبيهة بحروفنا",
+        "en": "Persian and Urdu forms of the same letters"
+      },
+      "rule": "ک تساوي ك، و ی تساوي ي و ى، و ہ تساوي ه.",
+      "why": "تبدو هذه الحروف كحروفنا أو تكاد، ولها رموز أخرى. تدخل النص العربي من لوحات مفاتيح فارسية وأردية ومن النسخ. ولا تساوي بينها بيانات يونيكود للبحث. وقد يحتاج برنامج لغوي إلى التفريق.",
+      "examples": [
+        {
+          "query": "كتاب",
+          "text": "کتاب",
+          "match": true
+        },
+        {
+          "query": "علي",
+          "text": "علی",
+          "match": true
+        }
+      ],
+      "sources": [
+        "cldr"
+      ],
+      "check": "tests",
+      "short": "ک = ك"
+    },
+    {
+      "name": "search-article",
+      "level": "choice",
+      "group": "letters",
+      "title": {
+        "ar": "«ال» والحروف المتصلة في البحث بالكلمة الكاملة",
+        "en": "The article and attached letters in whole word search"
+      },
+      "rule": "إذا كان البرنامج يقارن كلمات كاملة، فالبحث عن «مكتبة» يجد «المكتبة» و«بالمكتبة» و«للمكتبة»، ولا يجد البحث عن «طاقة» كلمة «بطاقة».",
+      "why": "تكتب العربية «ال» وحروف الجر والعطف متصلة بالكلمة، فتبدو لمن يفهرس الكلمات كلمات أخرى. ولا يكفي حذف الحرف الأول، فقد يكون من أصل الكلمة، ولا بد من قائمة استثناءات. أما البرنامج الذي يبحث داخل الكلمات فيجد «المكتبة» دون هذه القاعدة.",
+      "examples": [
+        {
+          "query": "مكتبة",
+          "text": "المكتبة",
+          "match": true
+        },
+        {
+          "query": "طاقة",
+          "text": "بطاقة",
+          "match": false
+        }
+      ],
+      "sources": [
+        "yusr"
+      ],
+      "check": "tests",
+      "short": "المكتبة = مكتبة"
+    },
+    {
+      "name": "search-distinct",
+      "level": "basic",
+      "group": "letters",
+      "title": {
+        "ar": "للتسامح حد",
+        "en": "Different letters stay different"
+      },
+      "rule": "الحروف التي تفرق بينها النقط أو الأصوات لا تتساوى في أي وضع: ج ح خ، د ذ، ر ز، س ش، ص ض، ط ظ، ع غ، ف ق، ت ة. ولا تساوي الهمزة على السطر ألفا.",
+      "why": "لو تساوت لوجد الباحث كلمات لا صلة لها بما يريد. النقطة في العربية جزء من الحرف لا زينة.",
+      "examples": [
+        {
+          "query": "حبر",
+          "text": "خبر",
+          "match": false
+        },
+        {
+          "query": "ظل",
+          "text": "ضل",
+          "match": false
+        }
+      ],
+      "sources": [
+        "cldr"
+      ],
+      "check": "tests",
+      "short": "ح ≠ خ"
+    },
+    {
+      "name": "search-original",
+      "level": "basic",
+      "group": "behaviour",
+      "title": {
+        "ar": "النص لا يمس",
+        "en": "The text is never changed"
+      },
+      "rule": "تعرض النتيجة كما كتبها صاحبها بتشكيلها وهمزاتها. ما يوحد عند المقارنة لا يحفظ مكان الأصل ولا يعرض للقارئ.",
+      "why": "التوحيد حيلة للمقارنة وحدها. إن حل مكان النص ضاع ما كتبه الناس، ولا سبيل إلى استعادته.",
+      "examples": [],
+      "sources": [
+        "uca"
+      ],
+      "check": "look"
+    },
+    {
+      "name": "search-place",
+      "level": "basic",
+      "group": "behaviour",
+      "title": {
+        "ar": "التظليل يشمل ما وجد كاملا",
+        "en": "A match covers all that was written"
+      },
+      "rule": "يبدأ الموضع من أول حرف وجد، وينتهي بعد آخر حرف مع ما عليه من علامات، ويشمل ما بينهما من تطويل. ويعد كل موضع في السطر.",
+      "why": "إن وقف التظليل قبل الشدة أو انزاح حرفا ظن القارئ أن البرنامج وجد شيئا آخر. وينزاح الموضع حين يحسب على النص الموحد لا على الأصل.",
+      "examples": [
+        {
+          "query": "احمد",
+          "text": "أَحْمَدُ",
+          "match": true
+        }
+      ],
+      "sources": [
+        "uca"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "search-both-ways",
+      "level": "forgiving",
+      "group": "behaviour",
+      "title": {
+        "ar": "التسامح في الاتجاهين",
+        "en": "Forgiveness works both ways"
+      },
+      "rule": "إن وجدت «احمد» كلمة «أحمد»، فالبحث عن «أحمد» يجد «احمد».",
+      "why": "قد يكون الباحث هو من كتب الهمزة، وصاحب النص هو من تركها. ويصف يونيكود طريقة أخرى يكون فيها ما كتبه الباحث بدقة شرطا، وهي تصلح لوضع خاص لا للمعتاد.",
+      "examples": [
+        {
+          "query": "أحمد",
+          "text": "احمد",
+          "match": true
+        }
+      ],
+      "sources": [
+        "uca"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "search-strict",
+      "level": "choice",
+      "group": "behaviour",
+      "title": {
+        "ar": "وضع دقيق لمن يحتاجه",
+        "en": "A strict mode for those who need it"
+      },
+      "rule": "يتيح البرنامج المتسامح وضعا يفرق بين «على» و«علي» وبين «أحمد» و«احمد»، وتبقى فيه القواعد الأساسية كلها.",
+      "why": "المدقق اللغوي ومن يصحح نصا يحتاجان إلى الحرف بعينه. لكنهما أيضا لا يريدان أن يمنعهما تشكيل أو حرف خفي.",
+      "examples": [
+        {
+          "query": "علي",
+          "text": "على",
+          "match": false
+        },
+        {
+          "query": "أحمد",
+          "text": "أحمد",
+          "match": true
+        }
+      ],
+      "sources": [
+        "uca"
+      ],
+      "check": "tests"
+    },
+    {
+      "name": "search-empty",
+      "level": "choice",
+      "group": "behaviour",
+      "title": {
+        "ar": "البحث عن علامة وحدها",
+        "en": "Searching for a mark alone"
+      },
+      "rule": "إذا لم يبق من كلمة البحث شيء بعد إهمال العلامات، يبحث البرنامج عما كتب حرفيا.",
+      "why": "من كتب فتحة وحدها يريد الفتحة. وهناك جوابان آخران: ألا يجد شيئا، أو أن يجد كل سطر. الأول يحير الباحث والثاني يغرقه.",
+      "examples": [],
+      "sources": [
+        "uca"
+      ],
+      "check": "tests"
+    }
+  ]
+}

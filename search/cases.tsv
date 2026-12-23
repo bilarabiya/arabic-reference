@@ -1,0 +1,92 @@
+rule	modes	query	text	about
+search-marks	forgiving,strict	محمد	جاء [مُحَمَّد] أمس	Vowel marks and shadda on every letter
+search-marks	forgiving,strict	مدرس	هذا [مدرّس] جديد	A single shadda
+search-marks	forgiving,strict	كتابا	قرأت [كتابًا] واحدا	Tanween inside a word
+search-marks	forgiving,strict	مُحَمَّد	جاء [محمد] أمس	Marks in the search word only
+search-marks	forgiving,strict	كَتب	[كتَب] الدرس	Different marks on each side
+search-marks	forgiving,strict	هذا	[هٰذا] بيت	The small alef written above a letter
+search-marks	forgiving,strict	قال	[قالۖ] ثم مضى	A Quranic pause mark
+search-marks	forgiving,strict	كتب	مَ[كْتَبَ]ة كبيرة	A marked part inside a longer word
+search-tatweel	forgiving,strict	العربية	اللغة [العـــربية] هنا	Stretching in the middle of a word
+search-tatweel	forgiving,strict	العـربية	اللغة [العربية] هنا	Stretching in the search word only
+search-tatweel	forgiving,strict	محمد	[مـُحـَمـَّد] هنا	Stretching together with marks
+search-hidden	forgiving,strict	بيت	هذا [بي\u200fت] قديم	A right to left mark inside a word
+search-hidden	forgiving,strict	بيت	هذا [بي\u200eت] قديم	A left to right mark inside a word
+search-hidden	forgiving,strict	بيت	هذا [بي\u200dت] قديم	A joiner inside a word
+search-hidden	forgiving,strict	میخواهم	من [می\u200cخواهم] بروم	A Persian word with a non joiner
+search-hidden	forgiving,strict	بيت كبير	هذا [بيت\u200f كبير] جدا	A direction mark at the end of the first word
+search-hidden	forgiving,strict	بي\u200fت	هذا [بيت] قديم	A direction mark in the search words
+search-composed	forgiving,strict	أحمد	ذهب [ا\u0654حمد] اليوم	Alef and a hamza mark stored apart
+search-composed	forgiving,strict	ا\u0654حمد	ذهب [أحمد] اليوم	Stored apart in the search word
+search-composed	forgiving,strict	إلى	ذهب [ا\u0655لى] البيت	Hamza below stored apart
+search-composed	forgiving,strict	القرآن	سورة من [القرا\u0653ن] الكريم	Madda stored apart
+search-composed	forgiving,strict	مسؤول	هو [مسو\u0654ول] عنه	Waw and a hamza mark stored apart
+search-composed	forgiving,strict	قارئ	هو [قاري\u0654] جيد	Yeh and a hamza mark stored apart
+search-composed	forgiving,strict	أَحمد	ذهب [ا\u064e\u0654حمد] اليوم	A vowel stored between the alef and its hamza
+search-shapes	forgiving,strict	سلام	قال [س\ufefcم] عليكم	Lam and alef stored as one shape
+search-shapes	forgiving,strict	بيت	هذا [\ufe91\ufef4\ufe96] قديم	A word stored as positional shapes
+search-shapes	forgiving,strict	الله	بسم [\ufdf2] الرحمن	The name of God stored as one shape
+search-shapes	forgiving,strict	\ufe91\ufef4\ufe96	هذا [بيت] قديم	Positional shapes in the search word
+search-digits	forgiving,strict	2026	عام [٢٠٢٦] م	Arabic digits in the text
+search-digits	forgiving,strict	٢٠٢٦	عام [2026] م	Arabic digits in the search word
+search-digits	forgiving,strict	1385	سال [۱۳۸۵] بود	Persian digits
+search-digits	forgiving,strict	2026	عام ٢٠٢٥ م	A different number
+search-alef	forgiving	احمد	ذهب [أحمد] اليوم	Hamza above the alef
+search-alef	forgiving	احمد	ذهب [أَحْمَدُ] اليوم	Hamza above the alef, with marks
+search-alef	forgiving	الى	ذهب [إلى] البيت	Hamza below the alef
+search-alef	forgiving	القران	سورة من [القرآن] الكريم	Alef with madda
+search-alef	forgiving	سال	[سأل] المعلم	Hamza on an alef in the middle
+search-alef	forgiving	اسلام	تاريخ ال[إسلام] الأول	Inside a word that has the article
+search-alef	forgiving	إن	قلت [أن] الأمر سهل	Two different hamza places
+search-teh	forgiving	مكتبه	في [مكتبة] الحي	Teh marbuta in the text
+search-teh	forgiving	مدرسة	قرب [مدرسه] الحي	Teh marbuta in the search word
+search-teh	forgiving	مكتبه	عنوانها [مكتبةٌ] قديمة	Teh marbuta with tanween
+search-yeh	forgiving	علي	الكتاب [على] الطاولة	Alef maksura in the text
+search-yeh	forgiving	مستشفى	قرب [مستشفي] الحي	Alef maksura in the search word
+search-yeh	forgiving	قاري	هو [قارئ] جيد	Hamza on a yeh at the end
+search-yeh	forgiving	رييس	[رئيس] القسم	Hamza on a yeh in the middle
+search-waw	forgiving	مسوول	هو [مسؤول] عنه	Hamza on a waw
+search-waw	forgiving	موتمر	افتتح [مؤتمر] اليوم	Hamza on a waw near the start
+search-waw	forgiving	لؤلؤ	عقد من [لولو] أبيض	Hamza in the search word only
+search-wasla	forgiving	الله	بسم [ٱلله] الرحمن	Alef wasla at the start
+search-wasla	forgiving	الرحمن	بسم الله [ٱلرَّحْمَٰنِ] الرحيم	Alef wasla in a fully marked word
+search-neighbours	forgiving	كتاب	این [کتاب] من است	Persian kaf in the text
+search-neighbours	forgiving	علي	نام او [علی] است	Persian yeh in the text
+search-neighbours	forgiving	على	نام او [علی] است	Alef maksura and Persian yeh
+search-neighbours	forgiving	مکتبہ	في [مكتبة] الحي	Urdu heh in the search word
+search-article	words	مكتبة	في [المكتبة] كتب	The article
+search-article	words	مكتبة	مررت [بالمكتبة] أمس	A preposition and the article
+search-article	words	كتاب	ثمن [للكتاب] الجديد	The article after lam
+search-article	words	مجتمع	أسرة [ومجتمع] واحد	An attached waw
+search-article	words	طاقة	معي بطاقة سفر	The first letter belongs to the word
+search-article	words	له	الحمد لله، الله أكبر	The name of God is not an article and a word
+search-article	words	والد	هذا [والد] سعيد	A word that begins with waw
+search-article	words	كتب	في مكتبة الحي	Only part of a word
+search-distinct	forgiving,strict	حبر	وصل خبر جديد	Hah and khah
+search-distinct	forgiving,strict	جمل	هذا حمل ثقيل	Jeem and hah
+search-distinct	forgiving,strict	دل	شعر بشيء من ذل	Dal and thal
+search-distinct	forgiving,strict	ظل	من ضل الطريق	Zah and dad
+search-distinct	forgiving,strict	سعر	كتب شعر جميل	Seen and sheen
+search-distinct	forgiving,strict	صرب	مثل ضرب به	Sad and dad
+search-distinct	forgiving,strict	طهر	صلاة ظهر اليوم	Tah and zah
+search-distinct	forgiving,strict	عين	يوم غين كبير	Ain and ghain
+search-distinct	forgiving,strict	فلم	معي قلم أزرق	Feh and qaf
+search-distinct	forgiving,strict	رار	في زار البيت	Reh and zain
+search-distinct	forgiving,strict	بيتت	هذه بيتة قديمة	Teh and teh marbuta
+search-distinct	forgiving,strict	ماا	شرب ماء باردا	Alef and a hamza on the line
+search-distinct	forgiving,strict	سال	مرض سعل منه	Alef and ain
+search-place	forgiving	احمد	[أَحْمَدُ] و[احمد] و[أحمد]	Every match in the line, each with its own marks
+search-place	forgiving,strict	عربي	Say [عربي] in English	An Arabic word in an English sentence
+search-place	forgiving,strict	english	كلمة [English] هنا	An English word in an Arabic sentence
+search-place	forgiving,strict	كتاب جديد	عندي [كتابٌ جديدٌ] هنا	Two words
+search-place	forgiving,strict	قلم	😀 معي [قلم] أزرق	A match after an emoji
+search-both-ways	forgiving	أحمد	ذهب [احمد] اليوم	Hamza in the search word only
+search-both-ways	forgiving	آخر	يوم [اخر] مضى	Madda in the search word only
+search-strict	strict	علي	الكتاب على الطاولة	Yeh and alef maksura
+search-strict	strict	احمد	ذهب أحمد اليوم	Alef and alef with hamza
+search-strict	strict	احمد	ذهب ا\u0654حمد اليوم	Alef and a hamza mark stored apart
+search-strict	strict	مكتبه	في مكتبة الحي	Heh and teh marbuta
+search-strict	strict	مسوول	هو مسؤول عنه	Waw and waw with hamza
+search-strict	strict	كتاب	این کتاب من است	Arabic and Persian kaf
+search-empty	forgiving,strict	\u064e	ذهب أحمد اليوم	Only a mark, and the text has none
+search-empty	forgiving,strict	\u064e	ذهب أ[\u064e]حمد اليوم	Only a mark, and the text has it once
