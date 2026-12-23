@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import sys
@@ -35,6 +36,15 @@ def shapes(text, written):
         raise SystemExit(f"The shapes of {text} do not cover all of its letters")
 
 
+def ranked(answer, groups):
+    at = 0
+    for group in groups:
+        if sorted(answer[at : at + len(group)]) != sorted(group):
+            return False
+        at += len(group)
+    return at == len(answer)
+
+
 def cases(topic):
     rules = {rule["name"] for rule in json.loads((HERE / topic / "rules.json").read_text())["rules"]}
     count = {}
@@ -68,6 +78,22 @@ def cases(topic):
                 **({"part": [int(style[1]), int(style[2])]} if style[1] else {}),
                 **({"after": int(style[4])} if style[4] else {}),
                 "shapes": list(shapes(real(text), written)),
+                "about": about,
+            }
+            continue
+        if header.split("\t")[2] == "language":
+            mode, language, order, about = rest
+            count[rule] = count.get(rule, 0) + 1
+            groups = [[real(word) for word in group.split(" = ")] for group in order.split(" | ")]
+            words = [word for group in groups for word in group]
+            mixed = sorted(words, key=lambda word: hashlib.sha256(word.encode()).digest())
+            yield {
+                "id": f"{rule}-{count[rule]}",
+                "rule": rule,
+                "modes": [mode],
+                "language": language,
+                "list": mixed[::-1] if ranked(mixed, groups) else mixed,
+                "order": groups,
                 "about": about,
             }
             continue

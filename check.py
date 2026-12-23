@@ -7,6 +7,8 @@ import tempfile
 import unicodedata
 from pathlib import Path
 
+from build import ranked
+
 HERE = Path(__file__).parent
 PATIENCE = 60
 HIDDEN = re.compile("[\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]")
@@ -102,6 +104,25 @@ def judge_lines(case, seen):
     return "passed" if drawn == case["lines"] and not seen["unknown"] else "failed"
 
 
+def judge_order(case, answers):
+    if answers[0] is None:
+        return "skipped"
+    if case["rule"] == "sort-same":
+        whole = sorted(answers[0]) == sorted(case["list"])
+        return "passed" if whole and all(answer == answers[0] for answer in answers) else "failed"
+    return "passed" if ranked(answers[0], case["order"]) else "failed"
+
+
+def sort_lists(command, todo):
+    questions, sizes = [], []
+    for case, mode in todo:
+        lists = [case["list"], case["list"][::-1]] if case["rule"] == "sort-same" else [case["list"]]
+        questions += [{"mode": mode, "language": case["language"], "list": words} for words in lists]
+        sizes.append(len(lists))
+    answers = iter(ask(command, questions))
+    return [[next(answers) for _ in range(size)] for size in sizes]
+
+
 def draw_lines(command, todo):
     from direction.picture import read
 
@@ -153,6 +174,11 @@ def run(topic, command, levels=LEVELS, whole=False):
             {"case": case, "mode": mode, "answer": seen, "outcome": judge_lines(case, seen)}
             for (case, mode), seen in zip(todo, draw_lines(command, todo))
         ]
+    if topic == "sort":
+        return rules, [
+            {"case": case, "mode": mode, "answer": seen, "outcome": judge_order(case, seen)}
+            for (case, mode), seen in zip(todo, sort_lists(command, todo))
+        ]
     questions = [
         {"file": str((HERE / topic / case["file"]).resolve())}
         if "file" in case
@@ -167,7 +193,7 @@ def run(topic, command, levels=LEVELS, whole=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Run the tests of the Arabic reference against a program")
-    parser.add_argument("topic", help="search, copy, join or direction")
+    parser.add_argument("topic", help="search, copy, join, direction or sort")
     parser.add_argument("adapter", nargs=argparse.REMAINDER, help="the command that answers for your program")
     parser.add_argument("--level", choices=LEVELS, default="choice", help="the last level to run")
     parser.add_argument("--whole", action="store_true", help="the program only searches for whole words")
@@ -190,6 +216,11 @@ def main():
                 print(f"  text     {visible(case['text'])}")
                 print(f"  expected {words(case)}")
                 print(f"  drawn    {words(result['answer'])}")
+                continue
+            if "order" in case:
+                print("  expected " + visible(" | ".join(" = ".join(group) for group in case["order"])))
+                for answer in result["answer"]:
+                    print("  answered " + visible(" | ".join(answer)))
                 continue
             if "lines" in case:
                 print(f"  text     {visible(case['text'])}, {case['direction']}")

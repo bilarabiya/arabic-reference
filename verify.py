@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import subprocess
 import sys
 import tempfile
@@ -45,6 +46,33 @@ def copy():
     wrong = [r["case"]["id"] for r in results if r["outcome"] != "passed"]
     print(f"copy: the example reader gets {len(results) - len(wrong)} of {len(results)} files right", *wrong)
     return bool(wrong)
+
+
+def sort():
+    sys.path[:0] = [str(HERE / "sort"), str(HERE / "sort/examples")]
+    import make_letters
+    from adapters.icu import Icu
+    from sorting import key
+
+    bad = 0
+    results = [r for r in run("sort", ICU)[1] if r["case"]["rule"] != "sort-same"]
+    for result in results:
+        if result["outcome"] != "passed":
+            print(f"{result['case']['id']}: Unicode gives {result['answer']}")
+            bad += 1
+    if make_letters.table() != json.loads((HERE / "sort/letters.json").read_text()):
+        print("sort/letters.json is not what this ICU gives, run sort/make_letters.py")
+        bad += 1
+    icu, chance, wrong = Icu(), random.Random(1), []
+    pairs = list(make_letters.pairs(chance))
+    for mode in ("list", "value", "names"):
+        between = icu.compare("ar", mode)
+        for one, other in pairs:
+            mine = [key(word, value=mode == "value", names=mode == "names").split(" ", 3)[:3] for word in (one, other)]
+            if between(one, other) != (mine[0] > mine[1]) - (mine[0] < mine[1]):
+                wrong.append((mode, one, other))
+    print(f"sort: {len(results)} cases compared with Unicode, {bad} differ, and {len(wrong)} of {3 * len(pairs)} pairs of words", *wrong[:5])
+    return bool(bad or wrong)
 
 
 def harfbuzz(font, text):
@@ -110,4 +138,4 @@ def direction():
 if __name__ == "__main__":
     for path in sorted(HERE.glob("*/cases.tsv")):
         built(path.parent.name)
-    sys.exit(any([search(), copy(), join(), direction()]))
+    sys.exit(any([search(), copy(), join(), direction(), sort()]))

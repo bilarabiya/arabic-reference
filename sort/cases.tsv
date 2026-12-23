@@ -1,0 +1,47 @@
+rule	mode	language	order	about
+sort-letters	list	ar	ا | ب | ت | ث | ج | ح | خ | د | ذ | ر | ز | س | ش | ص | ض | ط | ظ | ع | غ | ف | ق | ك | ل | م | ن | ه | و | ي	the whole alphabet
+sort-letters	list	ar	باب | بيت | جبل | حرب | خبز | درب | قلم	words by their first letter
+sort-letters	list	ar	كتاب | كتب | كلام | كلب	words by a later letter
+sort-letters	list	ar	علم | علمي | علو	a shorter word before a longer one
+sort-added	list	ar	باب | پدر | تاج	Persian peh after beh
+sort-added	list	ar	جبل | چاي | حب	Persian cheh after jeem
+sort-added	list	ar	زيت | ژاله | سيف	Persian zheh after zain
+sort-added	list	ar	كلب | گل | لبن	Persian gaf after kaf
+sort-added	list	ar	فيل | ڤيلا | قلم	veh after feh
+sort-hamza	list	ar	أحمد حسن = احمد حسن | أحمد علي = احمد علي | أمير = امير	names with and without the hamza
+sort-hamza	list	ar	إبراهيم = ابراهيم | أحمد | إيمان	hamza above and below the alef
+sort-hamza	list	ar	سؤال | سأل = سئل = سال | سما | سوق	the hamza on its different seats
+sort-hamza	list	ar	شيء جديد = شيئ جديد | شيخ	a hamza at the end
+sort-madda	list	ar	قرأ | قراءة | قرآن | قرب	alef with madda inside a word
+sort-madda	list	ar	آدم | أبجد | أحمد	alef with madda at the start
+sort-teh	list	ar	نعمت أحمد | نعمة بدر | نعمت ياسر	one name with both spellings
+sort-teh	list	ar	شجر | شجرة = شجرت | شجرتان	before a longer word
+sort-yeh	list	ar	مصطفى أحمد = مصطفي أحمد | مصطفى ياسر = مصطفي ياسر	one name with both spellings
+sort-yeh	list	ar	علو | على = علي | عليا	before a longer word
+sort-marks	list	ar	كتاب | كتب = كَتَبَ = كُتُب | كتبت	words with and without vowel marks
+sort-marks	list	ar	محمد = مُحَمَّد | محمود	shadda and vowel marks
+sort-marks	list	ar	رحمة | رحمن = رحمٰن | رحيم	the small alef
+sort-hidden	list	ar	محمد = محـــمد | محمود	tatweel inside a word
+sort-hidden	list	ar	علي = \u200fعلي | عمر	a right to left mark before a word
+sort-hidden	list	ar	بيت = بي\u200cت | بيض	a hidden joiner breaker inside a word
+sort-shapes	list	ar	محمد = \ufee3\ufea4\ufee4\ufeaa | محمود	the old joined shapes
+sort-shapes	list	ar	سلام = س\ufefcم | سلم	the old lam alef
+sort-shapes	list	ar	أمل = ا\u0654مل | أمير	hamza written as a separate mark
+sort-space	list	ar	علي | علي أحمد | علي حسن | عليان	a space against a letter
+sort-space	list	ar	نور الدين | نورا | نورة	a two word name against a longer word
+sort-digits	list	ar	ملف 1 = ملف ١ | ملف 2 = ملف ٢ | ملف 3 = ملف ٣	both kinds of digits
+sort-digits	list	ar	5 = ٥ = ۵ | 6 = ٦ = ۶ | أحمد	Persian digits too, and digits before letters
+sort-value	value	ar	ملف 1 | ملف 2 | ملف 10 | ملف 20	numbered files
+sort-value	value	ar	ملف ١ | ملف ٢ | ملف ١٠ | ملف ٢٠	Arabic digits
+sort-value	value	ar	الفصل 1 | الفصل ٢ | الفصل 9 | الفصل ١٠	both kinds in one list
+sort-arabic	list	ar	أحمد | سعيد | adam | Zed	Arabic names before Latin ones
+sort-arabic	list	ar	7 | هدى | يوسف | Bob	after the last Arabic letter
+sort-reader	list	fa	نان | وزن | هوا | یاد	Persian puts waw before heh
+sort-reader	list	ar	نار | هواء | وزن | ياسر	Arabic puts heh before waw
+sort-reader	list	fa	کتاب = كتاب | کوه | گل	both kinds of kaf in Persian
+sort-al	list	ar	البيت | الكتاب | باب | كتاب	words with and without the article
+sort-al	list	ar	ألمانيا | الياس | اليمن | بدر	an alef and lam that are part of the name
+sort-abd	names	ar	عبد الرحمن = عبدالرحمن | عبد العزيز = عبدالعزيز | عبد الله = عبدالله | عبدان	one name with and without the space
+sort-abd	names	ar	أبو بكر = أبوبكر | أبو زيد	other joined names
+sort-same	list	ar	محمد = محـــمد = \ufee3\ufea4\ufee4\ufeaa | محمود	equal words given in two orders
+sort-same	list	ar	ملف 1 = ملف ١ | ملف 2 = ملف ٢	equal digits given in two orders

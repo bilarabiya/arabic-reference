@@ -21,3 +21,5 @@ jobs:
       - run: python3 check.py copy python3 adapters/example.py
       - run: python3 check.py join python3 adapters/draw.py raqm
       - run: python3 check.py direction python3 adapters/draw.py raqm
+      - run: python3 check.py sort python3 adapters/sort.py example
+      - run: python3 check.py sort node adapters/sort.mjs example

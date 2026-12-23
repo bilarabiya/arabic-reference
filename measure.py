@@ -118,6 +118,36 @@ def joining(_):
             yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results)}
 
 
+def sorters():
+    def about(ar, en):
+        return {"ar": ar, "en": en}
+
+    python, node = [PYTHON, "adapters/sort.py"], ["node", "adapters/sort.mjs"]
+    postgres = version("postgres", "--version")
+    core = version("sort", "--version")
+    yield "browser", "Chromium", version(CHROMIUM, "--version"), about("Intl.Collator باللغة ar", "Intl.Collator with the language ar"), [*node, "chromium"]
+    yield "browser", "Firefox", version(os.environ.get("FIREFOX", "firefox"), "--version"), about("Intl.Collator باللغة ar", "Intl.Collator with the language ar"), [*node, "firefox"]
+    yield "base", "PostgreSQL + ICU", postgres, about("بالترتيب ar-x-icu، وترتيبين من ICU للأرقام والأسماء", "the ar-x-icu collation, and two ICU collations for numbers and names"), [*python, "postgres"]
+    yield "base", "PostgreSQL", postgres, about("قاعدة أنشئت بلغة النظام ar_EG", "a database created with the system locale ar_EG"), [*python, "postgres-system"]
+    yield "base", "MariaDB", version("mariadbd", "--version"), about("بترتيبها المعتاد utf8mb4_uca1400_ai_ci، وبالفارسي للفارسية", "its usual utf8mb4_uca1400_ai_ci, and its Persian collation for Persian"), [*python, "mariadb"]
+    yield "base", "SQLite", sqlite3.sqlite_version, about("الأمر order by وحده", "order by alone"), [*python, "sqlite"]
+    yield "language", "sort()", version("node", "--version"), about("الدالة sort في جافا سكريبت بلا لغة، في Node", "JavaScript's sort without a language, in Node"), [*node, "codes"]
+    yield "language", "sorted()", sys.version.split()[0], about("الدالة sorted في بايثون", "Python's sorted function"), [*python, "codes"]
+    yield "language", "PHP", version("php", "--version"), about("الدالتان sort و natsort", "the sort and natsort functions"), [*python, "php"]
+    yield "language", "Perl", version("perl", "-e", "print substr($^V, 1)"), about("الوحدة Unicode::Collate::Locale باللغة ar", "the module Unicode::Collate::Locale with the language ar"), [*python, "perl"]
+    yield "system", "sort", core, about("أمر لينكس بلغة النظام ar_EG", "the Linux command with the system locale ar_EG"), [*python, "coreutils"]
+    yield "system", "ls", core, about("أمر لينكس بلغة النظام ar_EG، ومع ⁦-v⁩ للأرقام", "the Linux command with the system locale ar_EG, and with -v for numbers"), [*python, "ls"]
+
+
+def sorting(_):
+    from concurrent.futures import ThreadPoolExecutor
+
+    listed = list(sorters())
+    with ThreadPoolExecutor(4) as pool:
+        for (kind, name, number, about, _), (rules, results) in zip(listed, pool.map(lambda p: run("sort", p[4]), listed)):
+            yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results)}
+
+
 def moving(browser):
     done = subprocess.run(["node", "direction/cursor.mjs", browser], capture_output=True, text=True, timeout=60, cwd=HERE)
     if done.returncode:
@@ -158,7 +188,7 @@ def searching(extension):
 if __name__ == "__main__":
     topic, extra = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
     found = []
-    for result in {"search": searching, "copy": copying, "join": joining, "direction": directing}[topic](extra):
+    for result in {"search": searching, "copy": copying, "join": joining, "direction": directing, "sort": sorting}[topic](extra):
         found.append(result)
         print(result["program"], result["version"], result.get("lines", ""), result["rules"])
     (HERE / topic / "results.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n")

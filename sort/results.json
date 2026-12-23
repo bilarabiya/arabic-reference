@@ -1,0 +1,339 @@
+[
+  {
+    "kind": "browser",
+    "program": "Chromium",
+    "version": "159.0.8154.112",
+    "about": {
+      "ar": "Intl.Collator باللغة ar",
+      "en": "Intl.Collator with the language ar"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "passed",
+      "sort-hamza": "passed",
+      "sort-madda": "passed",
+      "sort-teh": "passed",
+      "sort-yeh": "passed",
+      "sort-marks": "passed",
+      "sort-hidden": "passed",
+      "sort-shapes": "passed",
+      "sort-space": "passed",
+      "sort-digits": "passed",
+      "sort-value": "passed",
+      "sort-arabic": "passed",
+      "sort-reader": "passed",
+      "sort-al": "passed",
+      "sort-abd": "passed",
+      "sort-same": "failed"
+    }
+  },
+  {
+    "kind": "browser",
+    "program": "Firefox",
+    "version": "162.0.1",
+    "about": {
+      "ar": "Intl.Collator باللغة ar",
+      "en": "Intl.Collator with the language ar"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "passed",
+      "sort-hamza": "passed",
+      "sort-madda": "passed",
+      "sort-teh": "passed",
+      "sort-yeh": "passed",
+      "sort-marks": "passed",
+      "sort-hidden": "passed",
+      "sort-shapes": "passed",
+      "sort-space": "passed",
+      "sort-digits": "passed",
+      "sort-value": "passed",
+      "sort-arabic": "passed",
+      "sort-reader": "passed",
+      "sort-al": "passed",
+      "sort-abd": "passed",
+      "sort-same": "failed"
+    }
+  },
+  {
+    "kind": "base",
+    "program": "PostgreSQL + ICU",
+    "version": "18.7",
+    "about": {
+      "ar": "بالترتيب ar-x-icu، وترتيبين من ICU للأرقام والأسماء",
+      "en": "the ar-x-icu collation, and two ICU collations for numbers and names"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "passed",
+      "sort-hamza": "passed",
+      "sort-madda": "passed",
+      "sort-teh": "passed",
+      "sort-yeh": "passed",
+      "sort-marks": "passed",
+      "sort-hidden": "passed",
+      "sort-shapes": "passed",
+      "sort-space": "passed",
+      "sort-digits": "passed",
+      "sort-value": "passed",
+      "sort-arabic": "passed",
+      "sort-reader": "passed",
+      "sort-al": "passed",
+      "sort-abd": "passed",
+      "sort-same": "passed"
+    }
+  },
+  {
+    "kind": "base",
+    "program": "PostgreSQL",
+    "version": "18.7",
+    "about": {
+      "ar": "قاعدة أنشئت بلغة النظام ar_EG",
+      "en": "a database created with the system locale ar_EG"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "passed",
+      "sort-hamza": "partly",
+      "sort-madda": "partly",
+      "sort-teh": "partly",
+      "sort-yeh": "partly",
+      "sort-marks": "passed",
+      "sort-hidden": "passed",
+      "sort-shapes": "passed",
+      "sort-space": "failed",
+      "sort-digits": "passed",
+      "sort-arabic": "failed",
+      "sort-reader": "passed",
+      "sort-al": "passed",
+      "sort-abd": "passed",
+      "sort-same": "passed"
+    }
+  },
+  {
+    "kind": "base",
+    "program": "MariaDB",
+    "version": "13.1.2",
+    "about": {
+      "ar": "بترتيبها المعتاد utf8mb4_uca1400_ai_ci، وبالفارسي للفارسية",
+      "en": "its usual utf8mb4_uca1400_ai_ci, and its Persian collation for Persian"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "passed",
+      "sort-hamza": "partly",
+      "sort-madda": "partly",
+      "sort-teh": "partly",
+      "sort-yeh": "partly",
+      "sort-marks": "passed",
+      "sort-hidden": "passed",
+      "sort-shapes": "passed",
+      "sort-space": "passed",
+      "sort-digits": "passed",
+      "sort-value": "partly",
+      "sort-arabic": "failed",
+      "sort-reader": "partly",
+      "sort-al": "passed",
+      "sort-same": "failed"
+    }
+  },
+  {
+    "kind": "base",
+    "program": "SQLite",
+    "version": "3.55.0",
+    "about": {
+      "ar": "الأمر order by وحده",
+      "en": "order by alone"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "failed",
+      "sort-hamza": "partly",
+      "sort-madda": "partly",
+      "sort-teh": "partly",
+      "sort-yeh": "partly",
+      "sort-marks": "partly",
+      "sort-hidden": "partly",
+      "sort-shapes": "failed",
+      "sort-space": "passed",
+      "sort-digits": "failed",
+      "sort-arabic": "failed",
+      "sort-reader": "partly",
+      "sort-al": "passed",
+      "sort-same": "passed"
+    }
+  },
+  {
+    "kind": "language",
+    "program": "sort()",
+    "version": "26.15.1",
+    "about": {
+      "ar": "الدالة sort في جافا سكريبت بلا لغة، في Node",
+      "en": "JavaScript's sort without a language, in Node"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "failed",
+      "sort-hamza": "partly",
+      "sort-madda": "partly",
+      "sort-teh": "partly",
+      "sort-yeh": "partly",
+      "sort-marks": "partly",
+      "sort-hidden": "partly",
+      "sort-shapes": "failed",
+      "sort-space": "passed",
+      "sort-digits": "failed",
+      "sort-arabic": "failed",
+      "sort-reader": "partly",
+      "sort-al": "passed",
+      "sort-same": "passed"
+    }
+  },
+  {
+    "kind": "language",
+    "program": "sorted()",
+    "version": "3.14.10",
+    "about": {
+      "ar": "الدالة sorted في بايثون",
+      "en": "Python's sorted function"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "failed",
+      "sort-hamza": "partly",
+      "sort-madda": "partly",
+      "sort-teh": "partly",
+      "sort-yeh": "partly",
+      "sort-marks": "partly",
+      "sort-hidden": "partly",
+      "sort-shapes": "failed",
+      "sort-space": "passed",
+      "sort-digits": "failed",
+      "sort-arabic": "failed",
+      "sort-reader": "partly",
+      "sort-al": "passed",
+      "sort-same": "passed"
+    }
+  },
+  {
+    "kind": "language",
+    "program": "PHP",
+    "version": "8.5.14",
+    "about": {
+      "ar": "الدالتان sort و natsort",
+      "en": "the sort and natsort functions"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "failed",
+      "sort-hamza": "partly",
+      "sort-madda": "partly",
+      "sort-teh": "partly",
+      "sort-yeh": "partly",
+      "sort-marks": "partly",
+      "sort-hidden": "partly",
+      "sort-shapes": "failed",
+      "sort-space": "passed",
+      "sort-digits": "failed",
+      "sort-value": "partly",
+      "sort-arabic": "failed",
+      "sort-reader": "partly",
+      "sort-al": "passed",
+      "sort-same": "passed"
+    }
+  },
+  {
+    "kind": "language",
+    "program": "Perl",
+    "version": "5.44.0",
+    "about": {
+      "ar": "الوحدة Unicode::Collate::Locale باللغة ar",
+      "en": "the module Unicode::Collate::Locale with the language ar"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "passed",
+      "sort-hamza": "partly",
+      "sort-madda": "partly",
+      "sort-teh": "passed",
+      "sort-yeh": "passed",
+      "sort-marks": "passed",
+      "sort-hidden": "passed",
+      "sort-shapes": "passed",
+      "sort-space": "failed",
+      "sort-digits": "passed",
+      "sort-arabic": "failed",
+      "sort-reader": "passed",
+      "sort-al": "passed",
+      "sort-abd": "passed",
+      "sort-same": "failed"
+    }
+  },
+  {
+    "kind": "system",
+    "program": "sort",
+    "version": "9.12",
+    "about": {
+      "ar": "أمر لينكس بلغة النظام ar_EG",
+      "en": "the Linux command with the system locale ar_EG"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "passed",
+      "sort-hamza": "partly",
+      "sort-madda": "partly",
+      "sort-teh": "partly",
+      "sort-yeh": "partly",
+      "sort-marks": "passed",
+      "sort-hidden": "passed",
+      "sort-shapes": "passed",
+      "sort-space": "failed",
+      "sort-digits": "passed",
+      "sort-arabic": "failed",
+      "sort-reader": "passed",
+      "sort-al": "passed",
+      "sort-abd": "passed",
+      "sort-same": "passed"
+    }
+  },
+  {
+    "kind": "system",
+    "program": "ls",
+    "version": "9.12",
+    "about": {
+      "ar": "أمر لينكس بلغة النظام ar_EG، ومع ⁦-v⁩ للأرقام",
+      "en": "the Linux command with the system locale ar_EG, and with -v for numbers"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "sort-letters": "passed",
+      "sort-added": "passed",
+      "sort-hamza": "partly",
+      "sort-madda": "partly",
+      "sort-teh": "partly",
+      "sort-yeh": "partly",
+      "sort-marks": "passed",
+      "sort-hidden": "passed",
+      "sort-shapes": "passed",
+      "sort-space": "failed",
+      "sort-digits": "passed",
+      "sort-value": "partly",
+      "sort-arabic": "failed",
+      "sort-reader": "passed",
+      "sort-al": "passed",
+      "sort-abd": "passed",
+      "sort-same": "passed"
+    }
+  }
+]

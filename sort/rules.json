@@ -1,0 +1,514 @@
+{
+ "topic": "sort",
+ "version": "2026.12",
+ "title": {
+  "ar": "الترتيب",
+  "en": "Sorting"
+ },
+ "sources": {
+  "uca": {
+   "title": {
+    "ar": "خوارزمية يونيكود للترتيب، UTS 10",
+    "en": "Unicode Collation Algorithm, UTS 10"
+   },
+   "url": "https://www.unicode.org/reports/tr10/"
+  },
+  "table": {
+   "title": {
+    "ar": "جدول يونيكود العام للترتيب، UTS 10",
+    "en": "Unicode's default table, UTS 10"
+   },
+   "url": "https://www.unicode.org/reports/tr10/#Default_Unicode_Collation_Element_Table"
+  },
+  "tailor": {
+   "title": {
+    "ar": "تخصيص الترتيب لكل لغة، UTS 10",
+    "en": "Tailoring the order to a language, UTS 10"
+   },
+   "url": "https://www.unicode.org/reports/tr10/#Tailoring"
+  },
+  "arabic": {
+   "title": {
+    "ar": "ترتيب العربية في بيانات يونيكود، CLDR",
+    "en": "Arabic order in Unicode's language data, CLDR"
+   },
+   "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/ar.xml"
+  },
+  "persian": {
+   "title": {
+    "ar": "ترتيب الفارسية في بيانات يونيكود، CLDR",
+    "en": "Persian order in Unicode's language data, CLDR"
+   },
+   "url": "https://github.com/unicode-org/cldr/blob/main/common/collation/fa.xml"
+  },
+  "settings": {
+   "title": {
+    "ar": "إعدادات الترتيب، UTS 35",
+    "en": "Collation settings, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-collation.html#Setting_Options"
+  },
+  "scripts": {
+   "title": {
+    "ar": "تقديم كتابة على أخرى، UTS 35",
+    "en": "Reordering scripts, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-collation.html#Script_Reordering"
+  },
+  "index": {
+   "title": {
+    "ar": "حروف الفهارس، UTS 35",
+    "en": "Index characters, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-collation.html#Collation_Indexes"
+  },
+  "same": {
+   "title": {
+    "ar": "ثبات الترتيب، UTS 10",
+    "en": "Deterministic sorting, UTS 10"
+   },
+   "url": "https://www.unicode.org/reports/tr10/#Deterministic_Sorting"
+  },
+  "names": {
+   "title": {
+    "ar": "دليل IFLA للأسماء العربية",
+    "en": "IFLA guide to Arabic names"
+   },
+   "url": "https://repository.ifla.org/rest/api/core/bitstreams/e41641d3-309d-4108-ada8-86cf282ae354/content"
+  },
+  "article": {
+   "title": {
+    "ar": "أدوات التعريف في فهارس المكتبات، MARC 21",
+    "en": "Initial articles in library catalogues, MARC 21"
+   },
+   "url": "https://loc.gov/marc/bibliographic/bdapndxf.html"
+  }
+ },
+ "rules": [
+  {
+   "name": "sort-language",
+   "level": "basic",
+   "group": "letters",
+   "title": {
+    "ar": "رتب بلغة، لا بأرقام الحروف",
+    "en": "Sort by a language, not by character numbers"
+   },
+   "rule": {
+    "ar": "لكل حرف رقم في يونيكود، وليست هذه الأرقام ترتيبا لأي لغة. فأخبر البرنامج أن القائمة عربية، ليرتبها بقواعدها.",
+    "en": "Every character has a number in Unicode, and those numbers are not the order of any language. Tell the program the list is Arabic, so it uses the Arabic order."
+   },
+   "why": {
+    "ar": "بأرقام الحروف يبتعد «احمد» عن «أحمد»، وتقع «پ» بعد «ي»، وتبتعد الكلمة المشكولة عن أختها. وهذا ما تفعله أكثر لغات البرمجة إن لم تطلب غيره.",
+    "en": "By number, احمد lands far from أحمد, پ comes after ي, and a word with vowel marks leaves its twin. Most programming languages do this unless you ask for something else."
+   },
+   "examples": [],
+   "sources": [
+    "uca",
+    "tailor"
+   ],
+   "check": "look"
+  },
+  {
+   "name": "sort-letters",
+   "level": "basic",
+   "group": "letters",
+   "title": {
+    "ar": "الحروف على ترتيب الهجاء",
+    "en": "Letters follow the alphabet"
+   },
+   "rule": {
+    "ar": "تترتب الحروف الثمانية والعشرون من الألف إلى الياء، والهاء قبل الواو. وإن اتفقت الكلمتان في أولهما فالأقصر أولا.",
+    "en": "The 28 letters run from alef to yeh, with heh before waw. When one word is the start of another, the shorter comes first."
+   },
+   "why": {
+    "ar": "هو الترتيب الذي تعلمه الناس، وعليه المعاجم الحديثة وقوائم الأسماء.",
+    "en": "It is the order people learned, used by modern dictionaries and lists of names."
+   },
+   "examples": [],
+   "sources": [
+    "table"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-added",
+   "level": "basic",
+   "group": "letters",
+   "title": {
+    "ar": "الحروف المزيدة عند أخواتها",
+    "en": "Added letters stand beside their sisters"
+   },
+   "rule": {
+    "ar": "تأتي پ بعد ب، وچ بعد ج، وژ بعد ز، وڤ بعد ف، وگ بعد ك.",
+    "en": "پ comes after ب, چ after ج, ژ after ز, ڤ after ف, and گ after ك."
+   },
+   "why": {
+    "ar": "أضيفت هذه الحروف إلى يونيكود بعد الياء، فمن رتب بالأرقام جعل «پدر» بعد «يد». وهي في الأسماء والأماكن والكلمات المنقولة.",
+    "en": "Unicode numbers these letters after yeh, so sorting by number puts پدر after يد. They appear in names, places and borrowed words."
+   },
+   "examples": [],
+   "sources": [
+    "table"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-hamza",
+   "level": "forgiving",
+   "group": "letters",
+   "title": {
+    "ar": "الهمزة والألف في موضع واحد",
+    "en": "Hamza and alef share one place"
+   },
+   "rule": {
+    "ar": "ء أ إ ؤ ئ ا كلها في موضع واحد. ولا ينظر إلى الفرق بينها إلا إذا تساوت الكلمتان في كل شيء آخر.",
+    "en": "ء أ إ ؤ ئ ا all share one place. The difference between them only counts when two words are equal in everything else."
+   },
+   "why": {
+    "ar": "يكتب الناس «احمد» و«أحمد» للاسم نفسه. فإن تفرقا في القائمة ظن الباحث أن الاسم غير موجود.",
+    "en": "People write احمد and أحمد for the same name. When a list separates them, a reader who looks in one place decides the name is missing."
+   },
+   "examples": [],
+   "sources": [
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-madda",
+   "level": "forgiving",
+   "group": "letters",
+   "title": {
+    "ar": "المدة همزة وألف",
+    "en": "Alef with madda is a hamza and an alef"
+   },
+   "rule": {
+    "ar": "تعد آ حرفين: همزة بعدها ألف. فتأتي «آدم» قبل «أبجد»، و«قراءة» قبل «قرآن».",
+    "en": "آ counts as two letters, a hamza then an alef. So آدم comes before أبجد, and قراءة before قرآن."
+   },
+   "why": {
+    "ar": "هكذا تنطق، وهكذا هي في بيانات يونيكود للعربية.",
+    "en": "That is how it is pronounced, and how Unicode's Arabic data treats it."
+   },
+   "examples": [],
+   "sources": [
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-teh",
+   "level": "forgiving",
+   "group": "letters",
+   "title": {
+    "ar": "التاء المربوطة مع التاء",
+    "en": "Teh marbuta sorts with teh"
+   },
+   "rule": {
+    "ar": "ة و ت في موضع واحد. فإن تساوت الكلمتان فالمربوطة أولا.",
+    "en": "ة and ت share one place. Between equal words, the one with ة comes first."
+   },
+   "why": {
+    "ar": "يكتب الاسم الواحد «نعمة» و«نعمت»، فيبقيان معا.",
+    "en": "One name is written نعمة and نعمت, and the two stay together."
+   },
+   "examples": [],
+   "sources": [
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-yeh",
+   "level": "forgiving",
+   "group": "letters",
+   "title": {
+    "ar": "الألف المقصورة مع الياء",
+    "en": "Alef maksura sorts with yeh"
+   },
+   "rule": {
+    "ar": "ى و ي في موضع واحد، ومعهما ی الفارسية.",
+    "en": "ى and ي share one place, together with the Persian ی."
+   },
+   "why": {
+    "ar": "في مصر وغيرها تكتب الياء في آخر الكلمة بلا نقط، فيكون «مصطفى» و«مصطفي» اسما واحدا.",
+    "en": "In Egypt and elsewhere the final yeh is written without dots, so مصطفى and مصطفي are one name."
+   },
+   "examples": [],
+   "sources": [
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-marks",
+   "level": "basic",
+   "group": "still",
+   "title": {
+    "ar": "التشكيل لا ينقل الكلمة",
+    "en": "Vowel marks do not move a word"
+   },
+   "rule": {
+    "ar": "رتب الكلمة كأنها بلا تشكيل. وانظر إلى التشكيل إذا تساوت الكلمتان فقط.",
+    "en": "Sort a word as if it had no vowel marks. Look at the marks only when two words are otherwise equal."
+   },
+   "why": {
+    "ar": "التشكيل اختياري في الكتابة، فلا يصح أن يبعد «كَتَبَ» عن «كتب».",
+    "en": "Vowel marks are optional in writing, so they should not carry كَتَبَ away from كتب."
+   },
+   "examples": [],
+   "sources": [
+    "uca",
+    "table"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-hidden",
+   "level": "basic",
+   "group": "still",
+   "title": {
+    "ar": "التطويل والحروف الخفية لا تعد",
+    "en": "Tatweel and hidden characters are not counted"
+   },
+   "rule": {
+    "ar": "لا يدخل في الترتيب التطويل ولا علامات الاتجاه ولا فاصل الوصل.",
+    "en": "Tatweel, direction marks and joiner breakers take no part in the order."
+   },
+   "why": {
+    "ar": "لا يراها القارئ، أو يراها زينة. وتأتي مع النسخ من المواقع والرسائل، فتقفز الكلمة إلى مكان لا يفهم سببه.",
+    "en": "Readers do not see them, or see decoration. They arrive with copied text and make a word jump for no visible reason."
+   },
+   "examples": [],
+   "sources": [
+    "table"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-shapes",
+   "level": "basic",
+   "group": "still",
+   "title": {
+    "ar": "الحرف نفسه وإن اختلف رمزه",
+    "en": "The same letter under another code"
+   },
+   "rule": {
+    "ar": "الأشكال القديمة المتصلة، والهمزة المكتوبة علامة منفصلة، ترتب كحروفها المعتادة.",
+    "en": "Old joined shapes, and a hamza stored as a separate mark, sort as their ordinary letters."
+   },
+   "why": {
+    "ar": "تأتي هذه الرموز من ملفات PDF ومن برامج قديمة، وشكلها على الشاشة واحد.",
+    "en": "These codes come out of PDF files and old programs, and look the same on screen."
+   },
+   "examples": [],
+   "sources": [
+    "uca",
+    "table"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-space",
+   "level": "forgiving",
+   "group": "still",
+   "title": {
+    "ar": "المسافة قبل كل حرف",
+    "en": "A space comes before every letter"
+   },
+   "rule": {
+    "ar": "«علي حسن» قبل «عليان»، لأن الكلمة الأولى انتهت.",
+    "en": "علي حسن comes before عليان, because its first word has ended."
+   },
+   "why": {
+    "ar": "تبقى الأسماء التي أولها «علي» معا، ولا يدخل بينها اسم آخر.",
+    "en": "All the names that begin with علي stay together, with no other name between them."
+   },
+   "examples": [],
+   "sources": [
+    "settings"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-digits",
+   "level": "forgiving",
+   "group": "mixed",
+   "title": {
+    "ar": "الرقم واحد وإن اختلف رسمه",
+    "en": "A digit is the same in either form"
+   },
+   "rule": {
+    "ar": "٢ و 2 و ۲ في موضع واحد، والأرقام قبل الحروف.",
+    "en": "٢, 2 and ۲ share one place, and digits come before letters."
+   },
+   "why": {
+    "ar": "تجتمع الصورتان في قائمة واحدة، بحسب لوحة المفاتيح التي كتبت بها.",
+    "en": "Both forms end up in one list, depending on the keyboard that typed them."
+   },
+   "examples": [],
+   "sources": [
+    "table"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-value",
+   "level": "choice",
+   "group": "mixed",
+   "title": {
+    "ar": "الأسماء المرقمة بقيمة الرقم",
+    "en": "Numbered names sort by value"
+   },
+   "rule": {
+    "ar": "في الملفات والفصول والحلقات، ٢ قبل ١٠. وينطبق هذا على صورتي الأرقام معا.",
+    "en": "For files, chapters and episodes, ٢ comes before ١٠. This holds for both forms of digits, also in one list."
+   },
+   "why": {
+    "ar": "من غيره يأتي الفصل العاشر بعد الأول. ومن البرامج ما يفعله لـ 10 وينسى ١٠.",
+    "en": "Without it, chapter ten follows chapter one. Some programs do this for 10 and forget ١٠."
+   },
+   "examples": [],
+   "sources": [
+    "settings"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-arabic",
+   "level": "forgiving",
+   "group": "mixed",
+   "title": {
+    "ar": "العربية أولا في القائمة العربية",
+    "en": "Arabic first in an Arabic list"
+   },
+   "rule": {
+    "ar": "في قائمة لقارئ عربي تأتي الأسماء العربية قبل اللاتينية.",
+    "en": "In a list for an Arabic reader, Arabic names come before Latin ones."
+   },
+   "why": {
+    "ar": "يبدأ القارئ بما كتب بلغته، ولا ينزل تحت كل اسم لاتيني ليصل إليه.",
+    "en": "Readers start with their own language instead of scrolling past every Latin name."
+   },
+   "examples": [],
+   "sources": [
+    "arabic",
+    "scripts"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-reader",
+   "level": "forgiving",
+   "group": "mixed",
+   "title": {
+    "ar": "اللغة لغة القارئ",
+    "en": "Use the reader's language"
+   },
+   "rule": {
+    "ar": "الحروف واحدة والترتيب يختلف: الفارسية تقدم الواو على الهاء، والعربية تقدم الهاء. فخذ الترتيب من لغة القارئ.",
+    "en": "The letters are shared and the order is not: Persian puts waw before heh, Arabic puts heh first. Take the order from the reader's language."
+   },
+   "why": {
+    "ar": "لا يوجد ترتيب واحد لكل ما يكتب بالحرف العربي. ومن اختار العربية للجميع أخطأ على قراء الفارسية والأردية.",
+    "en": "There is no single order for everything written in Arabic script. Using Arabic for everyone is wrong for readers of Persian and Urdu."
+   },
+   "examples": [],
+   "sources": [
+    "tailor",
+    "persian"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-al",
+   "level": "choice",
+   "group": "people",
+   "title": {
+    "ar": "«ال» تعد ما لم يقل صاحب القائمة غير ذلك",
+    "en": "Al is counted unless the list says otherwise"
+   },
+   "rule": {
+    "ar": "رتب «البيت» في الألف. وإن اختارت مكتبة أو معجم إهمال «ال»، فليحدد صاحب القائمة ذلك لكل اسم، ولتبق ظاهرة.",
+    "en": "Sort البيت under alef. If a library or dictionary chooses to skip al, let its owner mark that for each entry, and keep al on screen."
+   },
+   "why": {
+    "ar": "كل برنامج جربناه يعدها، فاعتادها الناس. ولا يعرف البرنامج وحده أن «ال» في «الياس» من الاسم. ولهذا تحدد فهارس المكتبات عدد الحروف التي تترك.",
+    "en": "Every program we tried counts it, so people are used to it. A program alone cannot know that the al in الياس belongs to the name, which is why library catalogues record how many characters to skip."
+   },
+   "examples": [],
+   "sources": [
+    "names",
+    "article"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-abd",
+   "level": "choice",
+   "group": "people",
+   "title": {
+    "ar": "«عبد الله» مع «عبدالله»",
+    "en": "Keep عبد الله beside عبدالله"
+   },
+   "rule": {
+    "ar": "في قوائم الأسماء، اعرض ترتيبا يهمل المسافات والعلامات.",
+    "en": "For lists of names, offer an order that ignores spaces and punctuation."
+   },
+   "why": {
+    "ar": "يكتب الاسم بمسافة ومن غيرها، وقد يقع بين الصورتين عشرات الأسماء. وهذا يخالف قاعدة المسافة، فاجعله لقوائم الأشخاص وحدها.",
+    "en": "The name is written with and without a space, and dozens of names can fall between the two. This goes against the rule about spaces, so use it for lists of people only."
+   },
+   "examples": [],
+   "sources": [
+    "settings"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "sort-heading",
+   "level": "choice",
+   "group": "people",
+   "title": {
+    "ar": "عنوان واحد للألف والهمزة",
+    "en": "One heading for alef and hamza"
+   },
+   "rule": {
+    "ar": "في فهرس الحروف، ضع كل ما أوله ء أو أ أو إ أو آ أو ا تحت «ا»، وما أوله پ تحت «ب».",
+    "en": "In a letter index, put everything that starts with ء أ إ آ ا under ا, and what starts with پ under ب."
+   },
+   "why": {
+    "ar": "العناوين تتبع الترتيب. فلو جعلت للهمزة عنوانا وللألف عنوانا، تكررت العناوين وتداخلت.",
+    "en": "Headings follow the order. With separate headings for hamza and alef, they would repeat and interleave."
+   },
+   "examples": [],
+   "sources": [
+    "index",
+    "arabic"
+   ],
+   "check": "look"
+  },
+  {
+   "name": "sort-same",
+   "level": "choice",
+   "group": "people",
+   "title": {
+    "ar": "المتساويان لا يتبادلان",
+    "en": "Equal words do not trade places"
+   },
+   "rule": {
+    "ar": "إن تساوت كلمتان في الترتيب، فاحسم بينهما بشيء ثابت، كأرقام حروفهما.",
+    "en": "When two words are equal in the order, decide between them with something fixed, such as their character numbers."
+   },
+   "why": {
+    "ar": "من غيره تتغير القائمة كلما فتحت، ويتكرر سطر أو يضيع عند الانتقال بين الصفحات.",
+    "en": "Otherwise the list changes each time it opens, and a row can repeat or vanish between pages."
+   },
+   "examples": [],
+   "sources": [
+    "same"
+   ],
+   "check": "tests"
+  }
+ ]
+}

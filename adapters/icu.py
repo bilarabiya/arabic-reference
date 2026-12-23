@@ -3,9 +3,17 @@ import json
 import re
 import sys
 from ctypes.util import find_library
+from functools import cmp_to_key
 
 PRIMARY = 0
 DONE = -1
+SPACES, SHIFTED = 1, 20
+NUMBERS, ON = 7, 17
+
+
+def units(value):
+    data = value.encode("utf-16-le")
+    return (ctypes.c_uint16 * (len(data) // 2)).from_buffer_copy(data)
 
 
 class Icu:
@@ -27,11 +35,25 @@ class Icu:
     def call(self, name):
         return getattr(self.lib, f"{name}_{self.version}")
 
-    def find(self, query, text):
-        def units(value):
-            data = value.encode("utf-16-le")
-            return (ctypes.c_uint16 * (len(data) // 2)).from_buffer_copy(data)
+    def compare(self, language="ar", mode="list", strength=None):
+        error = ctypes.c_int(0)
+        collator = ctypes.c_void_p(self.call("ucol_open")(language.encode(), ctypes.byref(error)))
+        if mode == "names":
+            self.call("ucol_setAttribute")(collator, SPACES, SHIFTED, ctypes.byref(error))
+        if mode == "value":
+            self.call("ucol_setAttribute")(collator, NUMBERS, ON, ctypes.byref(error))
+        if strength is not None:
+            self.call("ucol_setStrength")(collator, strength)
+        if error.value > 0:
+            raise SystemExit("ICU could not open the language")
 
+        def between(one, other):
+            a, b = units(one), units(other)
+            return self.call("ucol_strcoll")(collator, a, len(a), b, len(b))
+
+        return between
+
+    def find(self, query, text):
         wanted, whole = units(query), units(text)
         error = ctypes.c_int(0)
         search = ctypes.c_void_p(
@@ -59,4 +81,7 @@ if __name__ == "__main__":
     icu = Icu()
     for line in sys.stdin:
         case = json.loads(line)
+        if "list" in case:
+            print(json.dumps(sorted(case["list"], key=cmp_to_key(icu.compare(case["language"], case["mode"])))))
+            continue
         print(json.dumps(icu.find(case["query"], case["text"]) if case["mode"] == "forgiving" else None))
