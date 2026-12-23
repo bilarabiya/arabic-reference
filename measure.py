@@ -4,11 +4,13 @@ import re
 import sqlite3
 import subprocess
 import sys
+import unicodedata
 from datetime import date
+from importlib.metadata import version as package
 
 from adapters.icu import Icu
 from build import HERE
-from check import run
+from check import HIDDEN, ask, run
 
 PYTHON = sys.executable
 CHROMIUM = os.environ.get("CHROMIUM", "/usr/bin/chromium")
@@ -30,6 +32,57 @@ def programs(extension):
     yield "ripgrep", version("rg", "--version"), {"ar": "بلا تفريق بين الحروف اللاتينية الكبيرة والصغيرة", "en": "ignoring upper and lower case"}, [PYTHON, "adapters/ripgrep.py"], False
 
 
+def readers(patched):
+    from pymupdf import mupdf_version
+    from pypdfium2 import PDFIUM_INFO
+
+    yield "Example", "1", {"ar": "القارئ القصير الذي كتبناه لهذا المرجع", "en": "the short reader written for this reference"}, [PYTHON, "adapters/example.py"]
+    poppler = subprocess.run(["pdftotext", "-v"], capture_output=True, text=True).stderr.split()[2]
+    yield "Poppler", poppler, {"ar": "أمر pdftotext، وعليها يعتمد Evince و Okular", "en": "the pdftotext command; Evince and Okular build on it"}, [PYTHON, "adapters/poppler.py"]
+    if patched:
+        command = ["env", f"LD_LIBRARY_PATH={patched}", PYTHON, "adapters/poppler.py"]
+        yield "poppler-arabic", poppler, {"ar": "نسخة Poppler التي أصلحناها", "en": "Poppler with our fixes"}, command
+    yield "MuPDF", mupdf_version, {"ar": "من بايثون، بمكتبة PyMuPDF وإعدادها المعتاد", "en": "from Python through PyMuPDF, with its usual settings"}, [PYTHON, "adapters/mupdf.py"]
+    yield "PDFium", str(PDFIUM_INFO).split("@")[0], {"ar": "قارئ Chrome و Chromium، من بايثون بمكتبة pypdfium2", "en": "the reader in Chrome and Chromium, from Python through pypdfium2"}, [PYTHON, "adapters/pdfium.py"]
+    pdfjs = json.loads((HERE / "node_modules/pdfjs-dist/package.json").read_text())["version"]
+    yield "PDF.js", pdfjs, {"ar": "قارئ Firefox، بنصه كما تخرجه المكتبة", "en": "the reader in Firefox, with the text as the library gives it"}, ["node", "adapters/pdfjs.mjs"]
+    yield "Ghostscript", version("gs", "--version"), {"ar": "مخرج النص txtwrite", "en": "its txtwrite text output"}, [PYTHON, "adapters/ghostscript.py"]
+    yield "pypdf", package("pypdf"), {"ar": "مكتبة بايثون، بإعدادها المعتاد", "en": "a Python library, with its usual settings"}, [PYTHON, "adapters/pypdf_text.py"]
+    yield "pdfminer", package("pdfminer.six"), {"ar": "مكتبة pdfminer.six لبايثون، بإعدادها المعتاد", "en": "the pdfminer.six Python library, with its usual settings"}, [PYTHON, "adapters/pdfminer_text.py"]
+
+
+def makers():
+    cairo = version("pkg-config", "--modversion", "cairo")
+    yield "Chromium", version(CHROMIUM, "--version"), {"ar": "حفظ الصفحة ملف PDF", "en": "saving a page as PDF"}, "chromium"
+    yield "Cairo", cairo, {"ar": "مع Pango، بأمر pango-view", "en": "with Pango, through pango-view"}, "cairo"
+    yield "WeasyPrint", package("weasyprint"), {"ar": "من صفحة HTML", "en": "from an HTML page"}, "weasyprint"
+    yield "Typst", version(os.environ.get("TYPST", "typst"), "--version"), {"ar": "بلغته وإعداده المعتاد", "en": "from its own language, with its usual settings"}, "typst"
+    yield "fpdf2", package("fpdf2"), {"ar": "مكتبة بايثون، مع تشكيل النص", "en": "a Python library, with text shaping on"}, "fpdf2"
+
+
+def copying(patched):
+    sys.path.insert(0, str(HERE / "copy"))
+    from inspect_file import RULES, inspect
+
+    samples = HERE / "copy/samples"
+    wanted = (samples / "lines.txt").read_text()
+    clean = lambda text: [" ".join(line.split()) for line in unicodedata.normalize("NFC", HIDDEN.sub("", text)).splitlines()]
+    sound = []
+    for name, number, about, file in makers():
+        seen = [inspect(samples / "made" / font / f"{file}.pdf", wanted) for font in ("whole", "pieces")]
+        for font, result in zip(("whole", "pieces"), seen):
+            if all(result[rule] for rule in RULES if rule != "copy-source-spaces"):
+                sound.append(samples / "made" / font / f"{file}.pdf")
+        rules = {rule: "passed" if all(r[rule] for r in seen) else "partly" if any(r[rule] for r in seen) else "failed" for rule in RULES}
+        yield {"kind": "make", "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": rules}
+    lines = [line for line in clean(wanted) if line]
+    for name, number, about, command in readers(patched):
+        rules, results = run("copy", command)
+        texts = [clean(answer) for answer in ask(command, [{"file": str(path)} for path in sound])]
+        right = sum(line in text for text in texts for line in lines)
+        yield {"kind": "example" if name == "Example" else "read", "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results), "lines": [right, len(sound) * len(lines)]}
+
+
 def summary(rules, results):
     outcome = {}
     for name in rules:
@@ -40,11 +93,16 @@ def summary(rules, results):
     return outcome
 
 
-if __name__ == "__main__":
-    extension = sys.argv[1] if len(sys.argv) > 1 else None
-    found = []
+def searching(extension):
     for name, number, about, command, whole in programs(extension):
         rules, results = run("search", command, whole=whole)
-        found.append({"program": name, "version": number, "about": about, "whole": whole, "date": date.today().isoformat(), "rules": summary(rules, results)})
-        print(name, number, found[-1]["rules"])
-    (HERE / "search/results.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n")
+        yield {"program": name, "version": number, "about": about, "whole": whole, "date": date.today().isoformat(), "rules": summary(rules, results)}
+
+
+if __name__ == "__main__":
+    topic, extra = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
+    found = []
+    for result in {"search": searching, "copy": copying}[topic](extra):
+        found.append(result)
+        print(result["program"], result["version"], result.get("lines", ""), result["rules"])
+    (HERE / topic / "results.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n")

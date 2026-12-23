@@ -16,10 +16,24 @@ def visible(text):
 def cases(topic):
     rules = {rule["name"] for rule in json.loads((HERE / topic / "rules.json").read_text())["rules"]}
     count = {}
-    for line in (HERE / topic / "cases.tsv").read_text().splitlines()[1:]:
-        rule, modes, query, marked, about = line.split("\t")
+    header, *lines = (HERE / topic / "cases.tsv").read_text().splitlines()
+    for line in lines:
+        rule, *rest = line.split("\t")
         if rule not in rules:
             raise SystemExit(f"No rule is called {rule}")
+        if header.split("\t")[1] == "file":
+            file, expected, about = rest
+            count[rule] = count.get(rule, 0) + 1
+            yield {
+                "id": f"{rule}-{count[rule]}",
+                "rule": rule,
+                "modes": ["read"],
+                "file": f"samples/{file}.pdf",
+                "text": expected.replace("|", "\n"),
+                "about": about,
+            }
+            continue
+        modes, query, marked, about = rest
         text, matches = "", []
         for part in re.split(r"([\[\]])", real(marked)):
             if part == "[":

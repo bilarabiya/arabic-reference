@@ -1,0 +1,24 @@
+rule	file	text	about
+copy-order	order-drawn	ذهب محمد مع والده	drawn from left to right
+copy-order	order-read	ذهب محمد مع والده	drawn from right to left
+copy-lam-alef	lam-alef	خلال السلام	lam alef in the middle of a word
+copy-lam-alef	lam-alef-hamza	الآن لأنه الإسلام	lam alef with hamza and madda
+copy-words	pieces	المكتبة الكبيرة قريبة	letters drawn in pieces, from left to right
+copy-words	pieces-read	المكتبة الكبيرة قريبة	letters drawn in pieces, from right to left
+copy-words	numbers	سنة 2026 و ١٤٤٨	spaces beside numbers
+copy-words	order-read	ذهب محمد مع والده	ordinary words
+copy-marks	marks	مُحَمَّدٌ كَتَبَ	marks, from left to right
+copy-marks	marks-read	بِناءً عَلَى	marks, from right to left
+copy-replacement	replacement	كتاب جديد	letters are unknown, replacement text is right
+copy-numbers	numbers	سنة 2026 و ١٤٤٨	two kinds of digits
+copy-numbers	numbers-two	من 2018 إلى 2019	two years
+copy-numbers	numbers-part	السعر 3.5 ريال	a decimal
+copy-mixed	mixed	برنامج Linux يقرأ PDF بسرعة	two English words
+copy-brackets	brackets	قال (نعم) ثم مضى.	brackets and a full stop
+copy-lines	lines	هذا سطر أول|وهذا سطر ثان|وهذا آخر سطر	three lines
+copy-lines	columns	في هذا العمود نبدأ|ثم نكمل القراءة فيه|حتى نبلغ آخر سطوره|وعندها فقط ننتقل|إلى عمود آخر هنا|فنقرأ ما كتب فيه|من أوله إلى آخره|وتنتهي الصفحة	two columns
+copy-letters	shapes	ذهب محمد	letters stored as old shapes
+copy-clean	order-read	ذهب محمد مع والده	an Arabic line
+copy-clean	mixed	برنامج Linux يقرأ PDF بسرعة	an Arabic line with English
+copy-tatweel	tatweel	العلم نور	a stretched word
+copy-backwards	backwards	خلال السلام	lam alef stored as alef then lam

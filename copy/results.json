@@ -1,0 +1,343 @@
+[
+  {
+    "kind": "make",
+    "program": "Chromium",
+    "version": "159.0.8154.112",
+    "about": {
+      "ar": "حفظ الصفحة ملف PDF",
+      "en": "saving a page as PDF"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-source-letters": "passed",
+      "copy-source-order": "passed",
+      "copy-source-spaces": "passed",
+      "copy-source-pieces": "passed"
+    }
+  },
+  {
+    "kind": "make",
+    "program": "Cairo",
+    "version": "1.18.6",
+    "about": {
+      "ar": "مع Pango، بأمر pango-view",
+      "en": "with Pango, through pango-view"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-source-letters": "passed",
+      "copy-source-order": "passed",
+      "copy-source-spaces": "failed",
+      "copy-source-pieces": "passed"
+    }
+  },
+  {
+    "kind": "make",
+    "program": "WeasyPrint",
+    "version": "70.0",
+    "about": {
+      "ar": "من صفحة HTML",
+      "en": "from an HTML page"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-source-letters": "partly",
+      "copy-source-order": "passed",
+      "copy-source-spaces": "passed",
+      "copy-source-pieces": "partly"
+    }
+  },
+  {
+    "kind": "make",
+    "program": "Typst",
+    "version": "0.15.1",
+    "about": {
+      "ar": "بلغته وإعداده المعتاد",
+      "en": "from its own language, with its usual settings"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-source-letters": "passed",
+      "copy-source-order": "passed",
+      "copy-source-spaces": "passed",
+      "copy-source-pieces": "failed"
+    }
+  },
+  {
+    "kind": "make",
+    "program": "fpdf2",
+    "version": "2.9.0",
+    "about": {
+      "ar": "مكتبة بايثون، مع تشكيل النص",
+      "en": "a Python library, with text shaping on"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-source-letters": "passed",
+      "copy-source-order": "passed",
+      "copy-source-spaces": "passed",
+      "copy-source-pieces": "partly"
+    }
+  },
+  {
+    "kind": "example",
+    "program": "Example",
+    "version": "1",
+    "about": {
+      "ar": "القارئ القصير الذي كتبناه لهذا المرجع",
+      "en": "the short reader written for this reference"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-order": "passed",
+      "copy-lam-alef": "passed",
+      "copy-words": "passed",
+      "copy-marks": "passed",
+      "copy-replacement": "passed",
+      "copy-numbers": "passed",
+      "copy-mixed": "passed",
+      "copy-brackets": "passed",
+      "copy-lines": "passed",
+      "copy-letters": "passed",
+      "copy-clean": "passed",
+      "copy-tatweel": "passed",
+      "copy-backwards": "passed"
+    },
+    "lines": [
+      54,
+      54
+    ]
+  },
+  {
+    "kind": "read",
+    "program": "Poppler",
+    "version": "26.12.0",
+    "about": {
+      "ar": "أمر pdftotext، وعليها يعتمد Evince و Okular",
+      "en": "the pdftotext command; Evince and Okular build on it"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-order": "passed",
+      "copy-lam-alef": "failed",
+      "copy-words": "partly",
+      "copy-marks": "failed",
+      "copy-replacement": "passed",
+      "copy-numbers": "passed",
+      "copy-mixed": "passed",
+      "copy-brackets": "passed",
+      "copy-lines": "partly",
+      "copy-letters": "failed",
+      "copy-clean": "failed",
+      "copy-tatweel": "failed",
+      "copy-backwards": "passed"
+    },
+    "lines": [
+      12,
+      54
+    ]
+  },
+  {
+    "kind": "read",
+    "program": "poppler-arabic",
+    "version": "26.12.0",
+    "about": {
+      "ar": "نسخة Poppler التي أصلحناها",
+      "en": "Poppler with our fixes"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-order": "passed",
+      "copy-lam-alef": "passed",
+      "copy-words": "partly",
+      "copy-marks": "passed",
+      "copy-replacement": "passed",
+      "copy-numbers": "passed",
+      "copy-mixed": "passed",
+      "copy-brackets": "passed",
+      "copy-lines": "partly",
+      "copy-letters": "failed",
+      "copy-clean": "failed",
+      "copy-tatweel": "failed",
+      "copy-backwards": "passed"
+    },
+    "lines": [
+      28,
+      54
+    ]
+  },
+  {
+    "kind": "read",
+    "program": "MuPDF",
+    "version": "1.28.7",
+    "about": {
+      "ar": "من بايثون، بمكتبة PyMuPDF وإعدادها المعتاد",
+      "en": "from Python through PyMuPDF, with its usual settings"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-order": "passed",
+      "copy-lam-alef": "failed",
+      "copy-words": "partly",
+      "copy-marks": "partly",
+      "copy-replacement": "failed",
+      "copy-numbers": "failed",
+      "copy-mixed": "failed",
+      "copy-brackets": "failed",
+      "copy-lines": "passed",
+      "copy-letters": "failed",
+      "copy-clean": "passed",
+      "copy-tatweel": "failed",
+      "copy-backwards": "passed"
+    },
+    "lines": [
+      17,
+      54
+    ]
+  },
+  {
+    "kind": "read",
+    "program": "PDFium",
+    "version": "161.0.8216.0",
+    "about": {
+      "ar": "قارئ Chrome و Chromium، من بايثون بمكتبة pypdfium2",
+      "en": "the reader in Chrome and Chromium, from Python through pypdfium2"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-order": "passed",
+      "copy-lam-alef": "failed",
+      "copy-words": "partly",
+      "copy-marks": "failed",
+      "copy-replacement": "failed",
+      "copy-numbers": "passed",
+      "copy-mixed": "passed",
+      "copy-brackets": "failed",
+      "copy-lines": "passed",
+      "copy-letters": "passed",
+      "copy-clean": "passed",
+      "copy-tatweel": "failed",
+      "copy-backwards": "passed"
+    },
+    "lines": [
+      12,
+      54
+    ]
+  },
+  {
+    "kind": "read",
+    "program": "PDF.js",
+    "version": "6.5.438",
+    "about": {
+      "ar": "قارئ Firefox، بنصه كما تخرجه المكتبة",
+      "en": "the reader in Firefox, with the text as the library gives it"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-order": "passed",
+      "copy-lam-alef": "failed",
+      "copy-words": "partly",
+      "copy-marks": "failed",
+      "copy-replacement": "failed",
+      "copy-numbers": "passed",
+      "copy-mixed": "passed",
+      "copy-brackets": "passed",
+      "copy-lines": "passed",
+      "copy-letters": "failed",
+      "copy-clean": "passed",
+      "copy-tatweel": "failed",
+      "copy-backwards": "passed"
+    },
+    "lines": [
+      12,
+      54
+    ]
+  },
+  {
+    "kind": "read",
+    "program": "Ghostscript",
+    "version": "10.08.1",
+    "about": {
+      "ar": "مخرج النص txtwrite",
+      "en": "its txtwrite text output"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-order": "failed",
+      "copy-lam-alef": "failed",
+      "copy-words": "failed",
+      "copy-marks": "failed",
+      "copy-replacement": "failed",
+      "copy-numbers": "failed",
+      "copy-mixed": "failed",
+      "copy-brackets": "failed",
+      "copy-lines": "failed",
+      "copy-letters": "failed",
+      "copy-clean": "passed",
+      "copy-tatweel": "failed",
+      "copy-backwards": "failed"
+    },
+    "lines": [
+      0,
+      54
+    ]
+  },
+  {
+    "kind": "read",
+    "program": "pypdf",
+    "version": "7.4.2",
+    "about": {
+      "ar": "مكتبة بايثون، بإعدادها المعتاد",
+      "en": "a Python library, with its usual settings"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-order": "partly",
+      "copy-lam-alef": "passed",
+      "copy-words": "failed",
+      "copy-marks": "failed",
+      "copy-replacement": "failed",
+      "copy-numbers": "failed",
+      "copy-mixed": "failed",
+      "copy-brackets": "failed",
+      "copy-lines": "passed",
+      "copy-letters": "failed",
+      "copy-clean": "passed",
+      "copy-tatweel": "failed",
+      "copy-backwards": "failed"
+    },
+    "lines": [
+      12,
+      54
+    ]
+  },
+  {
+    "kind": "read",
+    "program": "pdfminer",
+    "version": "20260107",
+    "about": {
+      "ar": "مكتبة pdfminer.six لبايثون، بإعدادها المعتاد",
+      "en": "the pdfminer.six Python library, with its usual settings"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "copy-order": "partly",
+      "copy-lam-alef": "failed",
+      "copy-words": "partly",
+      "copy-marks": "failed",
+      "copy-replacement": "failed",
+      "copy-numbers": "failed",
+      "copy-mixed": "failed",
+      "copy-brackets": "failed",
+      "copy-lines": "failed",
+      "copy-letters": "failed",
+      "copy-clean": "passed",
+      "copy-tatweel": "failed",
+      "copy-backwards": "failed"
+    },
+    "lines": [
+      5,
+      54
+    ]
+  }
+]

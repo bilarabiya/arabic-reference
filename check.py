@@ -1,11 +1,14 @@
 import argparse
 import json
+import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 HERE = Path(__file__).parent
 PATIENCE = 60
+HIDDEN = re.compile("[\u061c\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]")
 LEVELS = ["basic", "forgiving", "choice"]
 
 
@@ -23,6 +26,10 @@ def partial(case):
     )
 
 
+def visible(text):
+    return HIDDEN.sub(lambda found: f"<{ord(found[0]):04X}>", text)
+
+
 def ask(command, questions):
     lines = "".join(json.dumps(question) + "\n" for question in questions)
     try:
@@ -35,9 +42,24 @@ def ask(command, questions):
     return answers
 
 
-def judge(case, answer):
+def plain(text, compare):
+    ignore = compare["ignore"]
+    text = unicodedata.normalize("NFC", text)
+    if "hidden" in ignore:
+        text = HIDDEN.sub("", text)
+    if "shapes" in ignore:
+        text = unicodedata.normalize("NFKC", text)
+    lines = [" ".join(("" if "spaces" in ignore else " ").join(line.split()).split()) for line in text.splitlines()]
+    return ("\n" if compare.get("lines") else "" if "spaces" in ignore else " ").join(line for line in lines if line)
+
+
+def judge(case, answer, compare=None):
     if answer is None:
         return "skipped"
+    if compare:
+        if compare.get("forbid"):
+            return "failed" if HIDDEN.search(answer) or not answer.strip() else "passed"
+        return "passed" if plain(answer, compare) == plain(case["text"], compare) else "failed"
     if isinstance(answer, bool):
         return "found" if answer == bool(case["matches"]) else "failed"
     return "passed" if answer == case["matches"] else "failed"
@@ -49,18 +71,23 @@ def run(topic, command, levels=LEVELS, whole=False):
         (case, mode)
         for case in cases
         for mode in case["modes"]
-        if rules[case["rule"]]["level"] in levels and not (whole and partial(case))
+        if rules[case["rule"]]["level"] in levels and not (whole and "matches" in case and partial(case))
     ]
-    questions = [{"mode": mode, "query": case["query"], "text": case["text"]} for case, mode in todo]
+    questions = [
+        {"file": str((HERE / topic / case["file"]).resolve())}
+        if "file" in case
+        else {"mode": mode, "query": case["query"], "text": case["text"]}
+        for case, mode in todo
+    ]
     return rules, [
-        {"case": case, "mode": mode, "answer": answer, "outcome": judge(case, answer)}
+        {"case": case, "mode": mode, "answer": answer, "outcome": judge(case, answer, rules[case["rule"]].get("compare"))}
         for (case, mode), answer in zip(todo, ask(command, questions))
     ]
 
 
 def main():
     parser = argparse.ArgumentParser(description="Run the tests of the Arabic reference against a program")
-    parser.add_argument("topic", help="search")
+    parser.add_argument("topic", help="search or copy")
     parser.add_argument("adapter", nargs=argparse.REMAINDER, help="the command that answers for your program")
     parser.add_argument("--level", choices=LEVELS, default="choice", help="the last level to run")
     parser.add_argument("--whole", action="store_true", help="the program only searches for whole words")
@@ -74,6 +101,11 @@ def main():
         if result["outcome"] == "failed":
             case = result["case"]
             print(f"{case['id']} ({result['mode']}): {case['about']}")
+            if "file" in case:
+                print(f"  file     {case['file']}")
+                print(f"  expected {case['text']}")
+                print(f"  answered {visible(result['answer'].strip())}")
+                continue
             print(f"  search   {case['query']}")
             print(f"  text     {case['text']}")
             print(f"  expected {case['matches']}")

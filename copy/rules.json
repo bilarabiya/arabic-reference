@@ -1,0 +1,660 @@
+{
+  "topic": "copy",
+  "version": "2026.12",
+  "title": {
+    "ar": "النسخ واستخراج النص",
+    "en": "Copying and extracting text"
+  },
+  "sources": {
+    "extract": {
+      "title": {
+        "ar": "استخراج النص في معيار PDF، البند 9.10",
+        "en": "Text extraction in the PDF standard, clause 9.10"
+      },
+      "url": "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=300"
+    },
+    "reversed": {
+      "title": {
+        "ar": "النص المخزن معكوسا في معيار PDF، البند 14.8.2.3.3",
+        "en": "Text stored in reverse in the PDF standard, clause 14.8.2.3.3"
+      },
+      "url": "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=586"
+    },
+    "breaks": {
+      "title": {
+        "ar": "المسافات بين الكلمات في معيار PDF، البند 14.8.2.5",
+        "en": "Word breaks in the PDF standard, clause 14.8.2.5"
+      },
+      "url": "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=587"
+    },
+    "actual": {
+      "title": {
+        "ar": "النص البديل في معيار PDF، البند 14.9.4",
+        "en": "Replacement text in the PDF standard, clause 14.9.4"
+      },
+      "url": "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf#page=623"
+    },
+    "logical": {
+      "title": {
+        "ar": "ترتيب التخزين في يونيكود، الفصل 2.2.6",
+        "en": "Logical order in Unicode, section 2.2.6"
+      },
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-2/"
+    },
+    "arabic": {
+      "title": {
+        "ar": "الحروف العربية في يونيكود، الفصل 9.2",
+        "en": "The Arabic script in Unicode, section 9.2"
+      },
+      "url": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-9/"
+    },
+    "norm": {
+      "title": {
+        "ar": "صور التطبيع في يونيكود، UAX 15",
+        "en": "Unicode Normalization Forms, UAX 15"
+      },
+      "url": "https://www.unicode.org/reports/tr15/"
+    },
+    "bidi": {
+      "title": {
+        "ar": "خوارزمية الاتجاه في يونيكود، UAX 9",
+        "en": "Unicode Bidirectional Algorithm, UAX 9"
+      },
+      "url": "https://www.unicode.org/reports/tr9/"
+    },
+    "weasy": {
+      "title": {
+        "ar": "نقاش WeasyPrint في تخزين «لا» معكوسة",
+        "en": "WeasyPrint's discussion of storing lam alef reversed"
+      },
+      "url": "https://github.com/Kozea/WeasyPrint/issues/3047"
+    }
+  },
+  "rules": [
+    {
+      "name": "copy-order",
+      "level": "basic",
+      "group": "read",
+      "title": {
+        "ar": "النص يخرج بترتيب قراءته",
+        "en": "Text comes out in reading order"
+      },
+      "rule": {
+        "ar": "يخرج النص مرتبا كما يقرأ، من أول كلمة إلى آخرها، سواء رسم الملف حروفه من اليمين أو من اليسار.",
+        "en": "Text comes out in the order it is read, from the first word to the last, whether the file draws its letters from the right or from the left."
+      },
+      "why": {
+        "ar": "يرسم ملف PDF أشكالا في أماكن، وكثير من صانعيه يرسمون العربية من اليسار. أما النص فله ترتيب واحد عند يونيكود، هو ترتيب القراءة.",
+        "en": "A PDF file draws shapes in places, and many programs draw Arabic from the left. Text has one order in Unicode, and that is reading order."
+      },
+      "examples": [
+        {
+          "shown": "ذهب محمد",
+          "copied": "ذهب محمد",
+          "right": true
+        },
+        {
+          "shown": "ذهب محمد",
+          "copied": "محمد ذهب",
+          "right": false
+        }
+      ],
+      "sources": [
+        "logical",
+        "reversed"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-lam-alef",
+      "level": "basic",
+      "group": "read",
+      "title": {
+        "ar": "«لا» تخرج لاما ثم ألفا",
+        "en": "Lam alef comes out as lam, then alef"
+      },
+      "short": "السلام ≠ السالم",
+      "rule": {
+        "ar": "يرسم الحرفان شكلا واحدا، ويخرجان حرفين مرتبين. وكذلك لأ و لإ و لآ.",
+        "en": "The two letters are drawn as one shape and come out as two letters in order. The same goes for لأ and لإ and لآ."
+      },
+      "why": {
+        "ar": "يحفظ الملف الحرفين مرتبين داخل الشكل. فإذا عكس القارئ السطر كله حرفا حرفا، عكسهما معه. وهذا خطأ شائع، وقعت فيه أشهر القارئات التي جربناها.",
+        "en": "The file keeps the two letters in order inside the shape. A reader that reverses the whole line letter by letter reverses them too. This is a common mistake, and the best known readers we tested make it."
+      },
+      "examples": [
+        {
+          "shown": "خلال السلام",
+          "copied": "خلال السلام",
+          "right": true
+        },
+        {
+          "shown": "خلال السلام",
+          "copied": "خالل السالم",
+          "right": false
+        }
+      ],
+      "sources": [
+        "extract",
+        "logical",
+        "arabic"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-words",
+      "level": "basic",
+      "group": "read",
+      "title": {
+        "ar": "الكلمة تبقى كلمة",
+        "en": "A word stays one word"
+      },
+      "short": "المكتبة ≠ المكت ب ة",
+      "rule": {
+        "ar": "لا تدخل مسافة وسط الكلمة، ولا تضيع المسافة بين كلمتين، ولا بين كلمة ورقم.",
+        "en": "No space appears inside a word, and no space is lost between two words, or between a word and a number."
+      },
+      "why": {
+        "ar": "ترسم بعض الخطوط الحرف قطعا: جسمه وحده ونقطه وحدها. فإذا قاس القارئ ما بين القطع ظنه مسافة. وفي الملف المعلم مسافات حقيقية، ويقول المعيار إن القارئ لا يحتاج معها إلى التخمين.",
+        "en": "Some fonts draw a letter in pieces: the body alone and the dots alone. A reader that measures the gap between pieces takes it for a space. A tagged file contains real spaces, and the standard says a reader does not need to guess when it has them."
+      },
+      "examples": [
+        {
+          "shown": "المكتبة",
+          "copied": "المكتبة",
+          "right": true
+        },
+        {
+          "shown": "المكتبة",
+          "copied": "المكت ب ة",
+          "right": false
+        }
+      ],
+      "sources": [
+        "breaks",
+        "actual"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes"
+        ]
+      }
+    },
+    {
+      "name": "copy-marks",
+      "level": "basic",
+      "group": "read",
+      "title": {
+        "ar": "التشكيل يتبع حرفه",
+        "en": "Marks stay with their letter"
+      },
+      "short": "بِ ≠ ِب",
+      "rule": {
+        "ar": "تخرج كل علامة بعد الحرف الذي هي عليه، ولا تسقط ولا تنتقل إلى حرف آخر.",
+        "en": "Each mark comes out after the letter it sits on. It is not dropped and does not move to another letter."
+      },
+      "why": {
+        "ar": "العلامة في يونيكود تلي حرفها. وفي الملف قد ترسم قبله أو بعده، فيلصقها القارئ بالجار الخطأ.",
+        "en": "In Unicode a mark follows its letter. In the file it may be drawn before or after it, so a reader can attach it to the wrong neighbour."
+      },
+      "examples": [
+        {
+          "shown": "بِناءً",
+          "copied": "بِناءً",
+          "right": true
+        },
+        {
+          "shown": "بِناءً",
+          "copied": "ِبناًء",
+          "right": false
+        }
+      ],
+      "sources": [
+        "logical",
+        "arabic"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-replacement",
+      "level": "basic",
+      "group": "read",
+      "title": {
+        "ar": "النص البديل هو الذي ينسخ",
+        "en": "Replacement text is what gets copied"
+      },
+      "rule": {
+        "ar": "إن كتب الملف لشكل نصا بديلا، خرج هذا النص مكان ما تقوله الحروف المرسومة.",
+        "en": "If the file gives a shape replacement text, that text comes out in place of what the drawn letters say."
+      },
+      "why": {
+        "ar": "وضع المعيار هذا النص لما لا تكفي حروفه وحدها، وقال إنه يستعمل بدلا منها، وإنه يكافئ ما يراه الناظر. وبه يصحح صانع الملف ما يرسم قطعا.",
+        "en": "The standard has this text for shapes whose letters are not enough on their own. It says the text is used as a replacement, and is equivalent to what a person would see. It is how a file can be right about letters drawn in pieces."
+      },
+      "examples": [
+        {
+          "shown": "كتاب جديد",
+          "copied": "كتاب جديد",
+          "right": true
+        }
+      ],
+      "sources": [
+        "actual",
+        "extract"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-numbers",
+      "level": "basic",
+      "group": "read",
+      "title": {
+        "ar": "الأرقام لا تنعكس ولا تتبادل",
+        "en": "Numbers are not reversed or swapped"
+      },
+      "short": "١٤٤٨ ≠ ٨٤٤١",
+      "rule": {
+        "ar": "يخرج الرقم كما هو، وفي مكانه من الجملة، سواء كتب 2026 أو ٢٠٢٦.",
+        "en": "A number comes out as it is, and in its place in the sentence, whether it is written 2026 or ٢٠٢٦."
+      },
+      "why": {
+        "ar": "يكتب الرقم من اليسار وسط سطر من اليمين. فإن عكس مع السطر صار رقما آخر، وإن أخرج السطر من اليسار تبادل الرقمان مكانيهما، فصار «من 2018 إلى 2019» عكس معناه.",
+        "en": "A number runs from left to right inside a line that runs from right to left. Reversed with the line, it becomes another number. If the line comes out from the left, two numbers trade places, and “from 2018 to 2019” says the opposite."
+      },
+      "examples": [
+        {
+          "shown": "من 2018 إلى 2019",
+          "copied": "من 2018 إلى 2019",
+          "right": true
+        },
+        {
+          "shown": "من 2018 إلى 2019",
+          "copied": "2019 إلى 2018 من",
+          "right": false
+        },
+        {
+          "shown": "١٤٤٨",
+          "copied": "٨٤٤١",
+          "right": false
+        }
+      ],
+      "sources": [
+        "bidi",
+        "logical"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-mixed",
+      "level": "basic",
+      "group": "read",
+      "title": {
+        "ar": "الإنجليزية وسط العربية تبقى في مكانها",
+        "en": "English inside Arabic stays in place"
+      },
+      "rule": {
+        "ar": "تخرج الكلمة الإنجليزية سليمة، وفي موضعها من الجملة العربية.",
+        "en": "An English word comes out intact, and in its place in the Arabic sentence."
+      },
+      "why": {
+        "ar": "يحفظ أكثر الصانعين قطع السطر من اليسار إلى اليمين. فعلى القارئ أن يعرف أن السطر عربي ثم يرتب قطعه.",
+        "en": "Most programs store the parts of a line from left to right. The reader has to know that the line is Arabic, then put its parts in order."
+      },
+      "examples": [
+        {
+          "shown": "يقرأ PDF بسرعة",
+          "copied": "يقرأ PDF بسرعة",
+          "right": true
+        },
+        {
+          "shown": "يقرأ PDF بسرعة",
+          "copied": "بسرعة PDF يقرأ",
+          "right": false
+        }
+      ],
+      "sources": [
+        "bidi"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-brackets",
+      "level": "basic",
+      "group": "read",
+      "title": {
+        "ar": "القوس المفتوح يخرج مفتوحا",
+        "en": "An opening bracket stays an opening bracket"
+      },
+      "short": "(نعم) ≠ )نعم(",
+      "rule": {
+        "ar": "يخرج القوس الذي يفتح قبل ما فيه، ويخرج الذي يغلق بعده، وتبقى النقطة في آخر الجملة.",
+        "en": "The bracket that opens comes out before what it holds, the one that closes comes out after it, and the full stop stays at the end of the sentence."
+      },
+      "why": {
+        "ar": "يقلب رسم القوس في السطر العربي، أما حرفه فلا يتغير. فمن نسخ الشكل بدل الحرف انقلبت أقواسه حيث يلصقها.",
+        "en": "A bracket is drawn mirrored in an Arabic line, but its character does not change. A reader that copies the shape instead of the character gives brackets that face the wrong way wherever they are pasted."
+      },
+      "examples": [
+        {
+          "shown": "(نعم) ثم",
+          "copied": "(نعم) ثم",
+          "right": true
+        },
+        {
+          "shown": "(نعم) ثم",
+          "copied": ")نعم( ثم",
+          "right": false
+        }
+      ],
+      "sources": [
+        "bidi"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-lines",
+      "level": "basic",
+      "group": "read",
+      "title": {
+        "ar": "السطور والأعمدة بترتيبها",
+        "en": "Lines and columns keep their order"
+      },
+      "rule": {
+        "ar": "تخرج السطور من الأعلى إلى الأسفل. وإن كانت الصفحة عمودين واضحين خرج الأيمن كاملا قبل الأيسر.",
+        "en": "Lines come out from top to bottom. If the page has two clear columns, the right one comes out whole before the left one."
+      },
+      "why": {
+        "ar": "يقرأ العربي العمود الأيمن أولا. فإن خلط القارئ سطور العمودين لم تبق جملة سليمة.",
+        "en": "Arabic readers start with the right column. If a reader mixes the lines of the two columns, no sentence survives."
+      },
+      "examples": [],
+      "sources": [
+        "extract",
+        "logical"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ],
+        "lines": true
+      }
+    },
+    {
+      "name": "copy-letters",
+      "level": "forgiving",
+      "group": "read",
+      "title": {
+        "ar": "أشكال الحروف القديمة تخرج حروفا",
+        "en": "Old letter shapes come out as letters"
+      },
+      "short": "ﻣﺤﻤﺪ = محمد",
+      "rule": {
+        "ar": "إن خزن الملف رمز الشكل، مثل ﻣ أو ﻼ، خرج الحرف المعتاد.",
+        "en": "If the file stores the code of a shape, such as ﻣ or ﻼ, the ordinary letter comes out."
+      },
+      "why": {
+        "ar": "في يونيكود رموز لأشكال الحروف بقيت من أنظمة قديمة، وقد تبدو الكلمة بها سليمة ولا يجدها بحث لا يوحدها. ويعرف يونيكود لكل شكل حرفه.",
+        "en": "Unicode has codes for letter shapes that remain from old systems. A word written with them can look right and still not be found by a search that does not fold them. Unicode knows which letter each shape belongs to."
+      },
+      "examples": [
+        {
+          "shown": "ﻣﺤﻤﺪ",
+          "copied": "محمد",
+          "right": true
+        }
+      ],
+      "sources": [
+        "norm",
+        "arabic"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-clean",
+      "level": "choice",
+      "group": "read",
+      "title": {
+        "ar": "لا حروف خفية زائدة",
+        "en": "No added invisible characters"
+      },
+      "rule": {
+        "ar": "لا يضيف القارئ علامات اتجاه لم تكن في الملف.",
+        "en": "The reader adds no direction marks that were not in the file."
+      },
+      "why": {
+        "ar": "تضيفها بعض الأدوات ليبدو السطر مرتبا أينما لصق، وهذا قصد حسن. لكنها تكسر البحث والمقارنة، ولا يراها من لصقها. نوصي بنص نظيف، ومن عرضه فعليه اتجاهه.",
+        "en": "Some tools add them so that the line looks right wherever it is pasted, which is a good intention. But they break searching and comparing, and the person pasting cannot see them. We recommend clean text, and whoever displays it takes care of its direction."
+      },
+      "examples": [],
+      "sources": [
+        "bidi"
+      ],
+      "check": "tests",
+      "compare": {
+        "forbid": "hidden"
+      }
+    },
+    {
+      "name": "copy-tatweel",
+      "level": "choice",
+      "group": "read",
+      "title": {
+        "ar": "التطويل لا ينسخ",
+        "en": "Stretching is not copied"
+      },
+      "short": "العـــلم = العلم",
+      "rule": {
+        "ar": "التطويل الذي يملأ السطر رسم، فلا يخرج مع النص.",
+        "en": "Tatweel that fills out a line is drawing, so it does not come out with the text."
+      },
+      "why": {
+        "ar": "يمد الصانع الكلمة ليستقيم السطر، والقارئ يريد الكلمة. وقد يريده من ينسخ نصا بحرفه، فهذه توصية لا أكثر.",
+        "en": "A program stretches a word to make the line even, and the reader wants the word. Someone copying a text exactly may want the tatweel, so this is only a recommendation."
+      },
+      "examples": [
+        {
+          "shown": "العـــلم",
+          "copied": "العلم",
+          "right": true
+        }
+      ],
+      "sources": [
+        "arabic"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-backwards",
+      "level": "choice",
+      "group": "read",
+      "title": {
+        "ar": "«لا» المخزنة معكوسة تفهم",
+        "en": "Lam alef stored backwards is understood"
+      },
+      "rule": {
+        "ar": "إن حفظ الملف «لا» في شكلها الواحد ألفا ثم لاما، عرف القارئ أنها معكوسة وأخرجها صحيحة.",
+        "en": "If the file stores lam alef, in its single shape, as alef then lam, the reader knows it is reversed and gives it correctly."
+      },
+      "why": {
+        "ar": "يخزنها بعض الصانعين معكوسة عمدا، لأن القارئات تعكسها فتعود صحيحة. فمن أصلح قارئه دون هذه القاعدة أفسد النسخ من ملفاتهم. ولا التباس هنا: لا تتصل الألف بما بعدها، فلا يكون الشكل الواحد ألفا ثم لاما.",
+        "en": "Some programs store it reversed on purpose, because readers reverse it and it ends up right. Fixing a reader without this rule would break copying from their files. There is no doubt here: alef does not join the letter after it, so a single shape cannot be alef then lam."
+      },
+      "examples": [
+        {
+          "shown": "السلام",
+          "copied": "السلام",
+          "right": true
+        }
+      ],
+      "sources": [
+        "weasy",
+        "arabic"
+      ],
+      "check": "tests",
+      "compare": {
+        "ignore": [
+          "hidden",
+          "shapes",
+          "spaces"
+        ]
+      }
+    },
+    {
+      "name": "copy-source-letters",
+      "level": "basic",
+      "group": "make",
+      "title": {
+        "ar": "لكل شكل في الملف حرفه",
+        "en": "Every shape in the file has its letter"
+      },
+      "rule": {
+        "ar": "يكتب صانع الملف لكل شكل يرسمه الحرف الذي يمثله، فتجتمع في الملف حروف الصفحة كلها.",
+        "en": "The program that makes the file writes, for each shape it draws, the letter it stands for, so the file holds every letter on the page."
+      },
+      "why": {
+        "ar": "الشكل وحده لا يقول أي حرف هو. ويقول المعيار إن القارئ إن لم يجد ذلك في الملف فلا سبيل إلى معرفته.",
+        "en": "A shape alone does not say which letter it is. The standard says that if the file does not tell the reader, there is no way to know."
+      },
+      "examples": [],
+      "sources": [
+        "extract"
+      ],
+      "check": "maker"
+    },
+    {
+      "name": "copy-source-order",
+      "level": "basic",
+      "group": "make",
+      "title": {
+        "ar": "الشكل الذي يضم حرفين يحفظهما مرتبين",
+        "en": "A shape with two letters keeps them in order"
+      },
+      "rule": {
+        "ar": "يحفظ شكل «لا» لاما ثم ألفا، لا العكس.",
+        "en": "The shape لا is stored as lam then alef, not the other way round."
+      },
+      "why": {
+        "ar": "النص في يونيكود بترتيب القراءة أينما كان. ومن عكسه ليوافق قارئا مخطئا أفسده في القارئ المصيب.",
+        "en": "Text in Unicode is in reading order everywhere. Reversing it to suit a reader that is wrong breaks it in a reader that is right."
+      },
+      "examples": [],
+      "sources": [
+        "logical",
+        "extract"
+      ],
+      "check": "maker"
+    },
+    {
+      "name": "copy-source-spaces",
+      "level": "basic",
+      "group": "make",
+      "title": {
+        "ar": "بين الكلمتين مسافة حقيقية",
+        "en": "A real space between words"
+      },
+      "rule": {
+        "ar": "يكتب الصانع حرف المسافة بين كل كلمتين، ولا يكتفي بإبعاد إحداهما عن الأخرى.",
+        "en": "The program writes a space character between every two words, and does not only move them apart."
+      },
+      "why": {
+        "ar": "يطلب المعيار من الملف المعلم أن تحضر فيه المسافات، ولو وقعت في آخر السلسلة. ومن دونها يقيس القارئ الفراغ ويخمن. أما الملف غير المعلم فلا يلزمه المعيار، ونوصي بها فيه أيضا.",
+        "en": "The standard asks that spaces be present in a tagged file, even at the end of a string. Without them the reader measures the gap and guesses. The standard does not require this of untagged files, but we recommend it there too."
+      },
+      "examples": [],
+      "sources": [
+        "breaks"
+      ],
+      "check": "maker"
+    },
+    {
+      "name": "copy-source-pieces",
+      "level": "basic",
+      "group": "make",
+      "title": {
+        "ar": "الحرف المرسوم قطعا له نص واحد",
+        "en": "A letter drawn in pieces has one text"
+      },
+      "rule": {
+        "ar": "إن رسم الحرف جسما ونقطا، جمعها الصانع تحت نص بديل واحد.",
+        "en": "If a letter is drawn as a body and dots, the program puts them together under one replacement text."
+      },
+      "why": {
+        "ar": "لا تعني النقطة وحدها حرفا. فإن تركت بلا نص خرج مكانها رمز مجهول، وإن أعطيت الحرف نفسه تكرر.",
+        "en": "A dot alone does not mean a letter. Left without text, it comes out as an unknown symbol. Given the same letter, it comes out twice."
+      },
+      "examples": [],
+      "sources": [
+        "actual",
+        "extract"
+      ],
+      "check": "maker"
+    }
+  ]
+}

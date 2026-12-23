@@ -1,0 +1,23 @@
+{"id": "copy-order-1", "rule": "copy-order", "modes": ["read"], "file": "samples/order-drawn.pdf", "text": "ذهب محمد مع والده", "about": "drawn from left to right"}
+{"id": "copy-order-2", "rule": "copy-order", "modes": ["read"], "file": "samples/order-read.pdf", "text": "ذهب محمد مع والده", "about": "drawn from right to left"}
+{"id": "copy-lam-alef-1", "rule": "copy-lam-alef", "modes": ["read"], "file": "samples/lam-alef.pdf", "text": "خلال السلام", "about": "lam alef in the middle of a word"}
+{"id": "copy-lam-alef-2", "rule": "copy-lam-alef", "modes": ["read"], "file": "samples/lam-alef-hamza.pdf", "text": "الآن لأنه الإسلام", "about": "lam alef with hamza and madda"}
+{"id": "copy-words-1", "rule": "copy-words", "modes": ["read"], "file": "samples/pieces.pdf", "text": "المكتبة الكبيرة قريبة", "about": "letters drawn in pieces, from left to right"}
+{"id": "copy-words-2", "rule": "copy-words", "modes": ["read"], "file": "samples/pieces-read.pdf", "text": "المكتبة الكبيرة قريبة", "about": "letters drawn in pieces, from right to left"}
+{"id": "copy-words-3", "rule": "copy-words", "modes": ["read"], "file": "samples/numbers.pdf", "text": "سنة 2026 و ١٤٤٨", "about": "spaces beside numbers"}
+{"id": "copy-words-4", "rule": "copy-words", "modes": ["read"], "file": "samples/order-read.pdf", "text": "ذهب محمد مع والده", "about": "ordinary words"}
+{"id": "copy-marks-1", "rule": "copy-marks", "modes": ["read"], "file": "samples/marks.pdf", "text": "مُحَمَّدٌ كَتَبَ", "about": "marks, from left to right"}
+{"id": "copy-marks-2", "rule": "copy-marks", "modes": ["read"], "file": "samples/marks-read.pdf", "text": "بِناءً عَلَى", "about": "marks, from right to left"}
+{"id": "copy-replacement-1", "rule": "copy-replacement", "modes": ["read"], "file": "samples/replacement.pdf", "text": "كتاب جديد", "about": "letters are unknown, replacement text is right"}
+{"id": "copy-numbers-1", "rule": "copy-numbers", "modes": ["read"], "file": "samples/numbers.pdf", "text": "سنة 2026 و ١٤٤٨", "about": "two kinds of digits"}
+{"id": "copy-numbers-2", "rule": "copy-numbers", "modes": ["read"], "file": "samples/numbers-two.pdf", "text": "من 2018 إلى 2019", "about": "two years"}
+{"id": "copy-numbers-3", "rule": "copy-numbers", "modes": ["read"], "file": "samples/numbers-part.pdf", "text": "السعر 3.5 ريال", "about": "a decimal"}
+{"id": "copy-mixed-1", "rule": "copy-mixed", "modes": ["read"], "file": "samples/mixed.pdf", "text": "برنامج Linux يقرأ PDF بسرعة", "about": "two English words"}
+{"id": "copy-brackets-1", "rule": "copy-brackets", "modes": ["read"], "file": "samples/brackets.pdf", "text": "قال (نعم) ثم مضى.", "about": "brackets and a full stop"}
+{"id": "copy-lines-1", "rule": "copy-lines", "modes": ["read"], "file": "samples/lines.pdf", "text": "هذا سطر أول\nوهذا سطر ثان\nوهذا آخر سطر", "about": "three lines"}
+{"id": "copy-lines-2", "rule": "copy-lines", "modes": ["read"], "file": "samples/columns.pdf", "text": "في هذا العمود نبدأ\nثم نكمل القراءة فيه\nحتى نبلغ آخر سطوره\nوعندها فقط ننتقل\nإلى عمود آخر هنا\nفنقرأ ما كتب فيه\nمن أوله إلى آخره\nوتنتهي الصفحة", "about": "two columns"}
+{"id": "copy-letters-1", "rule": "copy-letters", "modes": ["read"], "file": "samples/shapes.pdf", "text": "ذهب محمد", "about": "letters stored as old shapes"}
+{"id": "copy-clean-1", "rule": "copy-clean", "modes": ["read"], "file": "samples/order-read.pdf", "text": "ذهب محمد مع والده", "about": "an Arabic line"}
+{"id": "copy-clean-2", "rule": "copy-clean", "modes": ["read"], "file": "samples/mixed.pdf", "text": "برنامج Linux يقرأ PDF بسرعة", "about": "an Arabic line with English"}
+{"id": "copy-tatweel-1", "rule": "copy-tatweel", "modes": ["read"], "file": "samples/tatweel.pdf", "text": "العلم نور", "about": "a stretched word"}
+{"id": "copy-backwards-1", "rule": "copy-backwards", "modes": ["read"], "file": "samples/backwards.pdf", "text": "خلال السلام", "about": "lam alef stored as alef then lam"}

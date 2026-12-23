@@ -12,8 +12,10 @@ jobs:
         with:
           node-version: 24
       - run: sudo apt-get update && sudo apt-get install -y libicu-dev
+      - run: python3 -m pip install --break-system-packages pypdf==7.4.2
       - run: python3 verify.py
       - run: python3 -m unittest discover tests
-      - run: node --test tests/test_search.mjs
+      - run: node --test tests/*.mjs
       - run: python3 check.py search python3 adapters/python.py
       - run: python3 check.py search node adapters/javascript.mjs
+      - run: python3 check.py copy python3 adapters/example.py
