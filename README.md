@@ -57,7 +57,7 @@ python3 check.py search ./your-adapter
 
 ## In English
 
-Rules and tests for correct Arabic in software, starting with search. Each rule in `search/rules.json` has an English title, a level and its sources. `search/cases.jsonl` holds 91 cases with the exact places that should match. Basic and forgiving answers agree with Unicode's own search data through ICU. To test a program, write a small adapter that answers one JSON line per case, then run `python3 check.py search ./your-adapter`. Cases marked `choice` are recommendations and never fail a run.
+Rules and tests for correct Arabic in software, starting with search. Read them in English at [bilarabiya.github.io/en/reference/search](https://bilarabiya.github.io/en/reference/search/). Each rule in `search/rules.json` is written in Arabic and English, with its level and sources. `search/cases.jsonl` holds 91 cases with the exact places that should match. Basic and forgiving answers agree with Unicode's own search data through ICU. To test a program, write a small adapter that answers one JSON line per case, then run `python3 check.py search ./your-adapter`. Cases marked `choice` are recommendations and never fail a run.
 
 <div dir="rtl">
 

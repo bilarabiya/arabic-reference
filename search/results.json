@@ -4,7 +4,7 @@
     "version": "78.3",
     "about": {
       "ar": "مكتبة يونيكود، ببيانات البحث العربية",
-      "en": "Arabic search collation, primary strength"
+      "en": "Unicode's own library, with its Arabic search data at primary strength"
     },
     "whole": false,
     "date": "2026-12-23",
@@ -32,7 +32,7 @@
     "version": "159.0.8154.112",
     "about": {
       "ar": "البحث في الصفحة، window.find",
-      "en": "window.find"
+      "en": "find in page, through window.find"
     },
     "whole": false,
     "date": "2026-12-23",
@@ -60,7 +60,7 @@
     "version": "0.1.0",
     "about": {
       "ar": "أمر الطرفية",
-      "en": "the command"
+      "en": "the terminal command"
     },
     "whole": false,
     "date": "2026-12-23",
@@ -147,7 +147,7 @@
     "version": "16.0.0",
     "about": {
       "ar": "بلا تفريق بين الحروف اللاتينية الكبيرة والصغيرة",
-      "en": "ignoring case"
+      "en": "ignoring upper and lower case"
     },
     "whole": false,
     "date": "2026-12-23",

@@ -1,6 +1,6 @@
 # The Arabic reference (المرجع)
 
-Status: approved, built and published on 2026-12-23. The Arabic text is approved. The English translation comes next.
+Status: approved, built and published on 2026-12-23. Arabic and English.
 
 ## In one paragraph
 
@@ -208,7 +208,7 @@ The website shows a topic as three pages: the rules, how to apply them, and the 
 
 ## Language
 
-The Arabic text is the original. `rules.json` holds a short English title for each rule, and the README has a short English section. Reason: the people who maintain SQLite, browsers and editors mostly do not read Arabic, and they are the ones who can fix the problem for everyone. A full English translation of each topic is a decision for the owner, asked below.
+The Arabic text is the original. `rules.json` holds a short English title for each rule, and the README has a short English section. Reason: the people who maintain SQLite, browsers and editors mostly do not read Arabic, and they are the ones who can fix the problem for everyone. Each topic is also translated in full, after its Arabic text is approved. The translations sit beside the original: `ar` and `en` in `rules.json`, and files ending in `.en.md`.
 
 ## Versions and corrections
 

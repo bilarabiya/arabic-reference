@@ -20,14 +20,14 @@ def version(*command):
 
 
 def programs(extension):
-    yield "ICU", Icu().release, {"ar": "مكتبة يونيكود، ببيانات البحث العربية", "en": "Arabic search collation, primary strength"}, [PYTHON, "adapters/icu.py"], False
-    yield "Chromium", version(CHROMIUM, "--version"), {"ar": "البحث في الصفحة، window.find", "en": "window.find"}, ["node", "adapters/chromium.mjs"], False
-    yield "yusr", version("yusr", "--version"), {"ar": "أمر الطرفية", "en": "the command"}, [PYTHON, "adapters/yusr.py"], False
+    yield "ICU", Icu().release, {"ar": "مكتبة يونيكود، ببيانات البحث العربية", "en": "Unicode's own library, with its Arabic search data at primary strength"}, [PYTHON, "adapters/icu.py"], False
+    yield "Chromium", version(CHROMIUM, "--version"), {"ar": "البحث في الصفحة، window.find", "en": "find in page, through window.find"}, ["node", "adapters/chromium.mjs"], False
+    yield "yusr", version("yusr", "--version"), {"ar": "أمر الطرفية", "en": "the terminal command"}, [PYTHON, "adapters/yusr.py"], False
     sqlite = sqlite3.sqlite_version
     yield "SQLite", sqlite, {"ar": "بحث FTS5 وحده، unicode61 remove_diacritics 2", "en": "FTS5 alone, unicode61 remove_diacritics 2"}, [PYTHON, "adapters/sqlite.py"], True
     if extension:
         yield "SQLite + yusr", sqlite, {"ar": "بحث FTS5 مع إضافة يسر", "en": "FTS5 with the yusr extension"}, [PYTHON, "adapters/sqlite.py", extension], True
-    yield "ripgrep", version("rg", "--version"), {"ar": "بلا تفريق بين الحروف اللاتينية الكبيرة والصغيرة", "en": "ignoring case"}, [PYTHON, "adapters/ripgrep.py"], False
+    yield "ripgrep", version("rg", "--version"), {"ar": "بلا تفريق بين الحروف اللاتينية الكبيرة والصغيرة", "en": "ignoring upper and lower case"}, [PYTHON, "adapters/ripgrep.py"], False
 
 
 def summary(rules, results):
