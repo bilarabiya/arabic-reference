@@ -5,12 +5,14 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: sudo apt-get update && sudo apt-get install -y libicu-dev
+      - run: ls /usr/lib/x86_64-linux-gnu/libicui18n.so.*
       - run: python3 verify.py
       - run: python3 -m unittest discover tests
       - run: node --test tests/test_search.mjs

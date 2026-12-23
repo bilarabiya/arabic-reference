@@ -42,9 +42,13 @@ class Icu:
         if error.value > 0:
             return []
         found = []
+        last = -1
         start = self.call("usearch_first")(search, ctypes.byref(error))
         while start != DONE and error.value <= 0:
             end = start + self.call("usearch_getMatchedLength")(search)
+            if end <= start or start <= last:
+                break
+            last = start
             found.append([len(bytes(whole)[: n * 2].decode("utf-16-le")) for n in (start, end)])
             start = self.call("usearch_next")(search, ctypes.byref(error))
         self.call("usearch_close")(search)

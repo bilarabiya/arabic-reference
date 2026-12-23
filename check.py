@@ -5,6 +5,7 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
+PATIENCE = 60
 LEVELS = ["basic", "forgiving", "choice"]
 
 
@@ -24,7 +25,10 @@ def partial(case):
 
 def ask(command, questions):
     lines = "".join(json.dumps(question) + "\n" for question in questions)
-    done = subprocess.run(command, input=lines, capture_output=True, text=True)
+    try:
+        done = subprocess.run(command, input=lines, capture_output=True, text=True, timeout=PATIENCE)
+    except subprocess.TimeoutExpired:
+        raise SystemExit(f"The adapter did not finish in {PATIENCE} seconds") from None
     answers = [json.loads(line) for line in done.stdout.splitlines()]
     if done.returncode or len(answers) != len(questions):
         raise SystemExit(f"The adapter gave {len(answers)} answers to {len(questions)} questions\n{done.stderr}")

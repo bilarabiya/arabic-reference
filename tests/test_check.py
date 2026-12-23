@@ -3,11 +3,13 @@ import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "search/examples"))
 
+import check
 from check import load, partial, run
 from search import find
 
@@ -22,6 +24,10 @@ class Runner(unittest.TestCase):
 
     def failed(self, body):
         return {r["case"]["rule"] for r in run("search", adapter(body))[1] if r["outcome"] == "failed"}
+
+    def test_an_adapter_that_never_answers(self):
+        with mock.patch.object(check, "PATIENCE", 0.5), self.assertRaisesRegex(SystemExit, "did not finish"):
+            check.ask([sys.executable, "-c", "import time; time.sleep(30)"], [{}])
 
     def test_a_program_that_finds_nothing_fails_every_rule_with_matches(self):
         _, cases = load("search")
