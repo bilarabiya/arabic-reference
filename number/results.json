@@ -1,0 +1,307 @@
+[
+  {
+    "kind": "read",
+    "program": "Chromium",
+    "version": "159.0.8154.112",
+    "about": {
+      "ar": "الكتابة في حقل ⁦type=number⁩",
+      "en": "typing in a type=number field"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "partly",
+      "num-read": "partly",
+      "num-marks": "failed",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "read",
+    "program": "Firefox",
+    "version": "162.0.1",
+    "about": {
+      "ar": "الكتابة في حقل ⁦type=number⁩",
+      "en": "typing in a type=number field"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "passed",
+      "num-read": "passed",
+      "num-marks": "partly",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "read",
+    "program": "Number()",
+    "version": "26.15.1",
+    "about": {
+      "ar": "الدالة Number في جافا سكريبت، في Node",
+      "en": "JavaScript's Number function, in Node"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "passed",
+      "num-read": "partly",
+      "num-marks": "failed",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "read",
+    "program": "float()",
+    "version": "3.14.10",
+    "about": {
+      "ar": "الدالة float في بايثون",
+      "en": "Python's float function"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "passed",
+      "num-read": "passed",
+      "num-marks": "partly",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "read",
+    "program": "PHP",
+    "version": "8.5.14",
+    "about": {
+      "ar": "التحويل ⁦(float)⁩",
+      "en": "the (float) cast"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "failed",
+      "num-read": "partly",
+      "num-marks": "failed",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "read",
+    "program": "Perl",
+    "version": "5.44.0",
+    "about": {
+      "ar": "النص مع زيادة الصفر",
+      "en": "a string plus zero"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "failed",
+      "num-read": "partly",
+      "num-marks": "failed",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "read",
+    "program": "Ruby",
+    "version": "3.4.13",
+    "about": {
+      "ar": "الدالة to_f",
+      "en": "the to_f method"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "failed",
+      "num-read": "partly",
+      "num-marks": "failed",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "read",
+    "program": "awk",
+    "version": "5.4.2",
+    "about": {
+      "ar": "النص مع زيادة الصفر، في GNU awk",
+      "en": "a string plus zero, in GNU awk"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "failed",
+      "num-read": "partly",
+      "num-marks": "failed",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "base",
+    "program": "PostgreSQL",
+    "version": "18.7",
+    "about": {
+      "ar": "التحويل إلى numeric",
+      "en": "a cast to numeric"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "passed",
+      "num-read": "partly",
+      "num-marks": "failed",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "base",
+    "program": "MariaDB",
+    "version": "13.1.2",
+    "about": {
+      "ar": "التحويل بالأمر cast",
+      "en": "the cast function"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "failed",
+      "num-read": "partly",
+      "num-marks": "failed",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "base",
+    "program": "SQLite",
+    "version": "3.55.0",
+    "about": {
+      "ar": "التحويل بالأمر cast",
+      "en": "the cast function"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-silent": "failed",
+      "num-read": "partly",
+      "num-marks": "failed",
+      "num-doubt": "partly"
+    }
+  },
+  {
+    "kind": "show",
+    "program": "Chromium",
+    "version": "159.0.8154.112",
+    "about": {
+      "ar": "الواجهة Intl، وهي نفسها في Node",
+      "en": "the Intl interface, the same in Node"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-country": "passed",
+      "num-family": "passed",
+      "num-group": "passed",
+      "num-percent": "passed",
+      "num-money": "passed",
+      "num-months": "passed",
+      "num-order": "passed",
+      "num-hijri": "passed",
+      "num-week": "passed",
+      "num-plural": "passed",
+      "num-two": "passed"
+    }
+  },
+  {
+    "kind": "show",
+    "program": "Firefox",
+    "version": "162.0.1",
+    "about": {
+      "ar": "الواجهة Intl",
+      "en": "the Intl interface"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-country": "passed",
+      "num-family": "passed",
+      "num-group": "passed",
+      "num-percent": "passed",
+      "num-money": "passed",
+      "num-months": "passed",
+      "num-order": "passed",
+      "num-hijri": "passed",
+      "num-week": "passed",
+      "num-plural": "passed",
+      "num-two": "passed"
+    }
+  },
+  {
+    "kind": "show",
+    "program": "Babel",
+    "version": "2.19.0",
+    "about": {
+      "ar": "مكتبة بايثون، وطلبنا منها أرقام البلد",
+      "en": "a Python library, asked for the country's own digits"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-country": "partly",
+      "num-family": "failed",
+      "num-group": "partly",
+      "num-percent": "partly",
+      "num-money": "partly",
+      "num-months": "passed",
+      "num-order": "passed",
+      "num-plural": "passed",
+      "num-two": "passed"
+    }
+  },
+  {
+    "kind": "show",
+    "program": "Moment",
+    "version": "2.31.0",
+    "about": {
+      "ar": "مكتبة تواريخ لجافا سكريبت",
+      "en": "a JavaScript date library"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-months": "passed",
+      "num-order": "passed",
+      "num-plural": "passed",
+      "num-two": "passed"
+    }
+  },
+  {
+    "kind": "show",
+    "program": "Day.js",
+    "version": "1.11.23",
+    "about": {
+      "ar": "مكتبة تواريخ لجافا سكريبت",
+      "en": "a JavaScript date library"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-months": "passed",
+      "num-order": "passed"
+    }
+  },
+  {
+    "kind": "show",
+    "program": "MariaDB",
+    "version": "13.1.2",
+    "about": {
+      "ar": "الدالتان format و date_format بلغة كل بلد",
+      "en": "format and date_format with each country's locale"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-country": "partly",
+      "num-family": "failed",
+      "num-group": "partly",
+      "num-months": "passed"
+    }
+  },
+  {
+    "kind": "show",
+    "program": "Linux",
+    "version": "2.44",
+    "about": {
+      "ar": "الأمران printf و date بلغة النظام ar_EG، والإصدار لمكتبة glibc",
+      "en": "printf and date with the system locale ar_EG; the version is glibc's"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "num-country": "failed",
+      "num-family": "failed",
+      "num-group": "failed",
+      "num-months": "passed"
+    }
+  }
+]

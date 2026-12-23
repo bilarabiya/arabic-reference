@@ -148,6 +148,47 @@ def sorting(_):
             yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results)}
 
 
+def counters():
+    def about(ar, en):
+        return {"ar": ar, "en": en}
+
+    python, node = [PYTHON, "adapters/number.py"], ["node", "adapters/number.mjs"]
+    chromium, firefox = version(CHROMIUM, "--version"), version(os.environ.get("FIREFOX", "firefox"), "--version")
+    maria = version("mariadbd", "--version")
+    library = lambda name: json.loads((HERE / f"node_modules/{name}/package.json").read_text())["version"]
+    yield "read", "Chromium", chromium, about("الكتابة في حقل \u2066type=number\u2069", "typing in a type=number field"), [*node, "chromium-field"]
+    yield "read", "Firefox", firefox, about("الكتابة في حقل \u2066type=number\u2069", "typing in a type=number field"), [*node, "firefox-field"]
+    yield "read", "Number()", version("node", "--version"), about("الدالة Number في جافا سكريبت، في Node", "JavaScript's Number function, in Node"), [*node, "number"]
+    yield "read", "float()", sys.version.split()[0], about("الدالة float في بايثون", "Python's float function"), [*python, "python"]
+    yield "read", "PHP", version("php", "--version"), about("التحويل \u2066(float)\u2069", "the (float) cast"), [*python, "php"]
+    yield "read", "Perl", version("perl", "-e", "print substr($^V, 1)"), about("النص مع زيادة الصفر", "a string plus zero"), [*python, "perl"]
+    yield "read", "Ruby", version("ruby", "--version"), about("الدالة to_f", "the to_f method"), [*python, "ruby"]
+    yield "read", "awk", version("awk", "--version"), about("النص مع زيادة الصفر، في GNU awk", "a string plus zero, in GNU awk"), [*python, "awk"]
+    yield "base", "PostgreSQL", version("postgres", "--version"), about("التحويل إلى numeric", "a cast to numeric"), [*python, "postgres"]
+    yield "base", "MariaDB", maria, about("التحويل بالأمر cast", "the cast function"), [*python, "mariadb"]
+    yield "base", "SQLite", sqlite3.sqlite_version, about("التحويل بالأمر cast", "the cast function"), [*python, "sqlite"]
+    yield "show", "Chromium", chromium, about("الواجهة Intl، وهي نفسها في Node", "the Intl interface, the same in Node"), [*node, "chromium"]
+    yield "show", "Firefox", firefox, about("الواجهة Intl", "the Intl interface"), [*node, "firefox"]
+    yield "show", "Babel", package("babel"), about("مكتبة بايثون، وطلبنا منها أرقام البلد", "a Python library, asked for the country's own digits"), [*python, "babel"]
+    yield "show", "Moment", library("moment"), about("مكتبة تواريخ لجافا سكريبت", "a JavaScript date library"), [*node, "moment"]
+    yield "show", "Day.js", library("dayjs"), about("مكتبة تواريخ لجافا سكريبت", "a JavaScript date library"), [*node, "dayjs"]
+    yield "show", "MariaDB", maria, about("الدالتان format و date_format بلغة كل بلد", "format and date_format with each country's locale"), [*python, "mariadb"]
+    yield "show", "Linux", version("ldd", "--version"), about("الأمران printf و date بلغة النظام ar_EG، والإصدار لمكتبة glibc", "printf and date with the system locale ar_EG; the version is glibc's"), [*python, "system"]
+
+
+READING = {"num-silent", "num-read", "num-marks", "num-doubt", "num-phone"}
+
+
+def counting(_):
+    from concurrent.futures import ThreadPoolExecutor
+
+    listed = list(counters())
+    with ThreadPoolExecutor(4) as pool:
+        for (kind, name, number, about, _), (rules, results) in zip(listed, pool.map(lambda p: run("number", p[4]), listed)):
+            found = {rule: outcome for rule, outcome in summary(rules, results).items() if (rule in READING) == (kind != "show")}
+            yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": found}
+
+
 def moving(browser):
     done = subprocess.run(["node", "direction/cursor.mjs", browser], capture_output=True, text=True, timeout=60, cwd=HERE)
     if done.returncode:
@@ -188,7 +229,7 @@ def searching(extension):
 if __name__ == "__main__":
     topic, extra = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
     found = []
-    for result in {"search": searching, "copy": copying, "join": joining, "direction": directing, "sort": sorting}[topic](extra):
+    for result in {"search": searching, "copy": copying, "join": joining, "direction": directing, "sort": sorting, "number": counting}[topic](extra):
         found.append(result)
         print(result["program"], result["version"], result.get("lines", ""), result["rules"])
     (HERE / topic / "results.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n")

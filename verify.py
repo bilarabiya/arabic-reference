@@ -75,6 +75,14 @@ def sort():
     return bool(bad or wrong)
 
 
+def number():
+    results = run("number", ["node", str(HERE / "adapters/number.mjs"), "intl"])[1]
+    checked = [r for r in results if r["outcome"] != "skipped"]
+    wrong = [r["case"]["id"] for r in checked if r["outcome"] != "passed"]
+    print(f"number: {len(checked)} cases compared with Unicode's data, {len(wrong)} differ", *wrong)
+    return bool(wrong)
+
+
 def harfbuzz(font, text):
     import uharfbuzz
 
@@ -138,4 +146,4 @@ def direction():
 if __name__ == "__main__":
     for path in sorted(HERE.glob("*/cases.tsv")):
         built(path.parent.name)
-    sys.exit(any([search(), copy(), join(), direction(), sort()]))
+    sys.exit(any([search(), copy(), join(), direction(), sort(), number()]))

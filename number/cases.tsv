@@ -1,0 +1,68 @@
+rule	kind	country	given	match	expected	about
+num-silent	read	EG	١٢٣	value	123 | no	Arabic digits: the right number or a refusal
+num-silent	read	EG	۱۲۳	value	123 | no	Persian digits: the right number or a refusal
+num-silent	read	EG	١٬٢٣٤٫٥	value	1234.5 | no	Arabic separators: the right number or a refusal
+num-silent	read	EG	12,5	value	12.5 | no	a comma that cannot be a thousands mark
+num-silent	read	EG	١٢أ٣	value	no	a letter among the digits
+num-silent	read	EG	12-3	value	no	a sign among the digits
+num-read	read	EG	123	value	123	European digits
+num-read	read	EG	١٢٣	value	123	Arabic digits
+num-read	read	EG	۴۵۶	value	456	Persian digits
+num-read	read	EG	٠٠٧	value	7	leading zeros
+num-read	read	EG	-١٢	value	-12	a negative number
+num-read	read	EG	٩٨٧٦٥٤٣٢١٠	value	9876543210	every digit
+num-marks	read	EG	١٢٫٥	value	12.5	the Arabic decimal mark
+num-marks	read	EG	٠٫٢٥	value	0.25	less than one
+num-marks	read	EG	١٬٢٣٤٬٥٦٧	value	1234567	the Arabic thousands mark
+num-marks	read	EG	١٬٢٣٤٫٥	value	1234.5	both marks
+num-marks	read	EG	\u200f١٢٣	value	123	a right to left mark before the number
+num-marks	read	EG	\u061c-١٢	value	-12	the mark that formatted negative numbers begin with
+num-marks	read	EG	 ١٢٣ 	value	123	spaces around the number
+num-doubt	read	EG	1.234	value	1.234	a full stop in Egypt
+num-doubt	read	MA	1.234	value	1234	a full stop in Morocco
+num-doubt	read	EG	1,234	value	1234	a comma in Egypt
+num-doubt	read	MA	1,234	value	1.234	a comma in Morocco
+num-phone	code	EG	٠١٠١٢٣٤٥٦٧٨	whole	01012345678	a phone number with a leading zero
+num-phone	code	SA	+٩٦٦ ٥٠ ١٢٣ ٤٥٦٧	whole	+966501234567	an international number with spaces
+num-phone	code	EG	٠٠٤٢	whole	0042	a code that begins with zeros
+num-country	number	EG	1234567.89	family	٠	Egypt
+num-country	number	SA	1234567.89	family	٠	Saudi Arabia
+num-country	number	IQ	1234567.89	family	٠	Iraq
+num-country	number	AE	1234567.89	family	0	the Emirates
+num-country	number	MA	1234567.89	family	0	Morocco
+num-country	number	TN	1234567.89	family	0	Tunisia
+num-family	number	IR	456	whole	۴۵۶	Persian in Iran
+num-family	number	EG	456	whole	٤٥٦	Arabic in Egypt
+num-group	number	EG	1234567.89	whole	١٬٢٣٤٬٥٦٧٫٨٩	Egypt
+num-group	number	AE	1234567.89	whole	1,234,567.89	the Emirates
+num-group	number	TN	1234567.89	whole	1.234.567,89	Tunisia
+num-percent	percent	EG	0.25	whole	٢٥٪	Egypt
+num-percent	percent	AE	0.25	whole	25%	the Emirates
+num-money	money	EG	1234.5	starts	١٬٢٣٤٫٥٠	the Egyptian pound has two decimal places
+num-money	money	KW	1234.5	starts	١٬٢٣٤٫٥٠٠	the Kuwaiti dinar has three
+num-money	money	TN	1234.5	starts	1.234,500	the Tunisian dinar has three
+num-money	money	MA	1234.5	starts	1.234,50	the Moroccan dirham has two
+num-months	date	EG	2026-01-05	has	يناير	January in Egypt
+num-months	date	SY	2026-01-05	has	كانون الثاني	January in Syria
+num-months	date	IQ	2026-10-05	has	تشرين الأول	October in Iraq
+num-months	date	TN	2026-01-05	has	جانفي	January in Tunisia
+num-months	date	DZ	2026-07-05	has	جويلية	July in Algeria
+num-months	date	MA	2026-07-05	has	يوليوز	July in Morocco
+num-order	short	EG	2026-01-05	parts	5 1 2026	Egypt
+num-order	short	SA	2026-01-05	parts	5 1 2026	Saudi Arabia
+num-order	short	MA	2026-01-05	parts	5 1 2026	Morocco
+num-hijri	hijri	SA	2026-02-18	parts	1 9 1447	the first of Ramadan
+num-hijri	hijri	SA	2026-06-16	parts	1 1 1448	the first day of the year
+num-hijri	hijri	SA	2026-12-23	parts	14 7 1448	a day the civil calendar puts one day earlier
+num-week	week	SA	0	whole	7 5 6	Sunday, with Friday and Saturday off
+num-week	week	EG	0	whole	6 5 6	Saturday, with Friday and Saturday off
+num-week	week	AE	0	whole	1 6 7	Monday, with Saturday and Sunday off
+num-week	week	MA	0	whole	1 6 7	Monday, with Saturday and Sunday off
+num-plural	days	EG	3	word	أيام	from three to ten
+num-plural	days	EG	10	word	أيام	ten
+num-plural	days	EG	11	word	يوما	from eleven to ninety nine
+num-plural	days	EG	99	word	يوما	ninety nine
+num-plural	days	EG	100	word	يوم	a hundred
+num-plural	days	EG	103	word	أيام	a hundred and three
+num-two	days	EG	1	whole	يوم | يوم واحد	one, without a digit
+num-two	days	EG	2	whole	يومان | يومين	two, without a digit

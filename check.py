@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unicodedata
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from build import ranked
@@ -104,6 +105,36 @@ def judge_lines(case, seen):
     return "passed" if drawn == case["lines"] and not seen["unknown"] else "failed"
 
 
+def matches(match, expected, answer):
+    if expected is None or answer is False:
+        return expected is None and answer is False
+    if match == "value":
+        try:
+            return Decimal(answer) == Decimal(expected)
+        except InvalidOperation:
+            return False
+    answer = " ".join(re.sub("[\u00a0\u202f]", " ", HIDDEN.sub("", answer)).split())
+    if match == "family":
+        zeros = {ord(c) - unicodedata.decimal(c) for c in answer if c.isdecimal()}
+        return zeros == {ord(expected)}
+    if match == "parts":
+        return " ".join(str(int(n)) for n in re.findall(r"\d+", answer)) == expected
+    if match == "word":
+        bare = "".join(c for c in answer if not c.isdecimal() and unicodedata.category(c) != "Mn")
+        return bare.strip() == expected
+    if match == "starts":
+        return answer.startswith(expected) and not re.match(r"[\d.,٫٬]", answer[len(expected) :] or "0")
+    if match == "has":
+        return re.search(rf"(?<!\w){expected}(?!\w)", answer) is not None
+    return answer == expected
+
+
+def judge_number(case, answer):
+    if answer is None:
+        return "skipped"
+    return "passed" if any(matches(case["match"], expected, answer) for expected in case["expected"]) else "failed"
+
+
 def judge_order(case, answers):
     if answers[0] is None:
         return "skipped"
@@ -174,6 +205,12 @@ def run(topic, command, levels=LEVELS, whole=False):
             {"case": case, "mode": mode, "answer": seen, "outcome": judge_lines(case, seen)}
             for (case, mode), seen in zip(todo, draw_lines(command, todo))
         ]
+    if topic == "number":
+        questions = [{key: case[key] for key in ("country", "given")} | {"mode": mode} for case, mode in todo]
+        return rules, [
+            {"case": case, "mode": mode, "answer": answer, "outcome": judge_number(case, answer)}
+            for (case, mode), answer in zip(todo, ask(command, questions))
+        ]
     if topic == "sort":
         return rules, [
             {"case": case, "mode": mode, "answer": seen, "outcome": judge_order(case, seen)}
@@ -193,7 +230,7 @@ def run(topic, command, levels=LEVELS, whole=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Run the tests of the Arabic reference against a program")
-    parser.add_argument("topic", help="search, copy, join, direction or sort")
+    parser.add_argument("topic", help="search, copy, join, direction, sort or number")
     parser.add_argument("adapter", nargs=argparse.REMAINDER, help="the command that answers for your program")
     parser.add_argument("--level", choices=LEVELS, default="choice", help="the last level to run")
     parser.add_argument("--whole", action="store_true", help="the program only searches for whole words")
@@ -216,6 +253,12 @@ def main():
                 print(f"  text     {visible(case['text'])}")
                 print(f"  expected {words(case)}")
                 print(f"  drawn    {words(result['answer'])}")
+                continue
+            if "given" in case:
+                said = lambda answer: "a refusal" if answer in (None, False) else visible(answer) or "nothing"
+                print(f"  given    {visible(case['given'])} in {case['country']}")
+                print(f"  expected {' or '.join(said(answer) for answer in case['expected'])}")
+                print(f"  answered {said(result['answer'])}")
                 continue
             if "order" in case:
                 print("  expected " + visible(" | ".join(" = ".join(group) for group in case["order"])))

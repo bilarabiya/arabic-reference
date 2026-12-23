@@ -1,0 +1,67 @@
+{"id": "num-silent-1", "rule": "num-silent", "modes": ["read"], "country": "EG", "given": "١٢٣", "match": "value", "expected": ["123", null], "about": "Arabic digits: the right number or a refusal"}
+{"id": "num-silent-2", "rule": "num-silent", "modes": ["read"], "country": "EG", "given": "۱۲۳", "match": "value", "expected": ["123", null], "about": "Persian digits: the right number or a refusal"}
+{"id": "num-silent-3", "rule": "num-silent", "modes": ["read"], "country": "EG", "given": "١٬٢٣٤٫٥", "match": "value", "expected": ["1234.5", null], "about": "Arabic separators: the right number or a refusal"}
+{"id": "num-silent-4", "rule": "num-silent", "modes": ["read"], "country": "EG", "given": "12,5", "match": "value", "expected": ["12.5", null], "about": "a comma that cannot be a thousands mark"}
+{"id": "num-silent-5", "rule": "num-silent", "modes": ["read"], "country": "EG", "given": "١٢أ٣", "match": "value", "expected": [null], "about": "a letter among the digits"}
+{"id": "num-silent-6", "rule": "num-silent", "modes": ["read"], "country": "EG", "given": "12-3", "match": "value", "expected": [null], "about": "a sign among the digits"}
+{"id": "num-read-1", "rule": "num-read", "modes": ["read"], "country": "EG", "given": "123", "match": "value", "expected": ["123"], "about": "European digits"}
+{"id": "num-read-2", "rule": "num-read", "modes": ["read"], "country": "EG", "given": "١٢٣", "match": "value", "expected": ["123"], "about": "Arabic digits"}
+{"id": "num-read-3", "rule": "num-read", "modes": ["read"], "country": "EG", "given": "۴۵۶", "match": "value", "expected": ["456"], "about": "Persian digits"}
+{"id": "num-read-4", "rule": "num-read", "modes": ["read"], "country": "EG", "given": "٠٠٧", "match": "value", "expected": ["7"], "about": "leading zeros"}
+{"id": "num-read-5", "rule": "num-read", "modes": ["read"], "country": "EG", "given": "-١٢", "match": "value", "expected": ["-12"], "about": "a negative number"}
+{"id": "num-read-6", "rule": "num-read", "modes": ["read"], "country": "EG", "given": "٩٨٧٦٥٤٣٢١٠", "match": "value", "expected": ["9876543210"], "about": "every digit"}
+{"id": "num-marks-1", "rule": "num-marks", "modes": ["read"], "country": "EG", "given": "١٢٫٥", "match": "value", "expected": ["12.5"], "about": "the Arabic decimal mark"}
+{"id": "num-marks-2", "rule": "num-marks", "modes": ["read"], "country": "EG", "given": "٠٫٢٥", "match": "value", "expected": ["0.25"], "about": "less than one"}
+{"id": "num-marks-3", "rule": "num-marks", "modes": ["read"], "country": "EG", "given": "١٬٢٣٤٬٥٦٧", "match": "value", "expected": ["1234567"], "about": "the Arabic thousands mark"}
+{"id": "num-marks-4", "rule": "num-marks", "modes": ["read"], "country": "EG", "given": "١٬٢٣٤٫٥", "match": "value", "expected": ["1234.5"], "about": "both marks"}
+{"id": "num-marks-5", "rule": "num-marks", "modes": ["read"], "country": "EG", "given": "\u200f١٢٣", "match": "value", "expected": ["123"], "about": "a right to left mark before the number"}
+{"id": "num-marks-6", "rule": "num-marks", "modes": ["read"], "country": "EG", "given": "؜-١٢", "match": "value", "expected": ["-12"], "about": "the mark that formatted negative numbers begin with"}
+{"id": "num-marks-7", "rule": "num-marks", "modes": ["read"], "country": "EG", "given": " ١٢٣ ", "match": "value", "expected": ["123"], "about": "spaces around the number"}
+{"id": "num-doubt-1", "rule": "num-doubt", "modes": ["read"], "country": "EG", "given": "1.234", "match": "value", "expected": ["1.234"], "about": "a full stop in Egypt"}
+{"id": "num-doubt-2", "rule": "num-doubt", "modes": ["read"], "country": "MA", "given": "1.234", "match": "value", "expected": ["1234"], "about": "a full stop in Morocco"}
+{"id": "num-doubt-3", "rule": "num-doubt", "modes": ["read"], "country": "EG", "given": "1,234", "match": "value", "expected": ["1234"], "about": "a comma in Egypt"}
+{"id": "num-doubt-4", "rule": "num-doubt", "modes": ["read"], "country": "MA", "given": "1,234", "match": "value", "expected": ["1.234"], "about": "a comma in Morocco"}
+{"id": "num-phone-1", "rule": "num-phone", "modes": ["code"], "country": "EG", "given": "٠١٠١٢٣٤٥٦٧٨", "match": "whole", "expected": ["01012345678"], "about": "a phone number with a leading zero"}
+{"id": "num-phone-2", "rule": "num-phone", "modes": ["code"], "country": "SA", "given": "+٩٦٦ ٥٠ ١٢٣ ٤٥٦٧", "match": "whole", "expected": ["+966501234567"], "about": "an international number with spaces"}
+{"id": "num-phone-3", "rule": "num-phone", "modes": ["code"], "country": "EG", "given": "٠٠٤٢", "match": "whole", "expected": ["0042"], "about": "a code that begins with zeros"}
+{"id": "num-country-1", "rule": "num-country", "modes": ["number"], "country": "EG", "given": "1234567.89", "match": "family", "expected": ["٠"], "about": "Egypt"}
+{"id": "num-country-2", "rule": "num-country", "modes": ["number"], "country": "SA", "given": "1234567.89", "match": "family", "expected": ["٠"], "about": "Saudi Arabia"}
+{"id": "num-country-3", "rule": "num-country", "modes": ["number"], "country": "IQ", "given": "1234567.89", "match": "family", "expected": ["٠"], "about": "Iraq"}
+{"id": "num-country-4", "rule": "num-country", "modes": ["number"], "country": "AE", "given": "1234567.89", "match": "family", "expected": ["0"], "about": "the Emirates"}
+{"id": "num-country-5", "rule": "num-country", "modes": ["number"], "country": "MA", "given": "1234567.89", "match": "family", "expected": ["0"], "about": "Morocco"}
+{"id": "num-country-6", "rule": "num-country", "modes": ["number"], "country": "TN", "given": "1234567.89", "match": "family", "expected": ["0"], "about": "Tunisia"}
+{"id": "num-family-1", "rule": "num-family", "modes": ["number"], "country": "IR", "given": "456", "match": "whole", "expected": ["۴۵۶"], "about": "Persian in Iran"}
+{"id": "num-family-2", "rule": "num-family", "modes": ["number"], "country": "EG", "given": "456", "match": "whole", "expected": ["٤٥٦"], "about": "Arabic in Egypt"}
+{"id": "num-group-1", "rule": "num-group", "modes": ["number"], "country": "EG", "given": "1234567.89", "match": "whole", "expected": ["١٬٢٣٤٬٥٦٧٫٨٩"], "about": "Egypt"}
+{"id": "num-group-2", "rule": "num-group", "modes": ["number"], "country": "AE", "given": "1234567.89", "match": "whole", "expected": ["1,234,567.89"], "about": "the Emirates"}
+{"id": "num-group-3", "rule": "num-group", "modes": ["number"], "country": "TN", "given": "1234567.89", "match": "whole", "expected": ["1.234.567,89"], "about": "Tunisia"}
+{"id": "num-percent-1", "rule": "num-percent", "modes": ["percent"], "country": "EG", "given": "0.25", "match": "whole", "expected": ["٢٥٪"], "about": "Egypt"}
+{"id": "num-percent-2", "rule": "num-percent", "modes": ["percent"], "country": "AE", "given": "0.25", "match": "whole", "expected": ["25%"], "about": "the Emirates"}
+{"id": "num-money-1", "rule": "num-money", "modes": ["money"], "country": "EG", "given": "1234.5", "match": "starts", "expected": ["١٬٢٣٤٫٥٠"], "about": "the Egyptian pound has two decimal places"}
+{"id": "num-money-2", "rule": "num-money", "modes": ["money"], "country": "KW", "given": "1234.5", "match": "starts", "expected": ["١٬٢٣٤٫٥٠٠"], "about": "the Kuwaiti dinar has three"}
+{"id": "num-money-3", "rule": "num-money", "modes": ["money"], "country": "TN", "given": "1234.5", "match": "starts", "expected": ["1.234,500"], "about": "the Tunisian dinar has three"}
+{"id": "num-money-4", "rule": "num-money", "modes": ["money"], "country": "MA", "given": "1234.5", "match": "starts", "expected": ["1.234,50"], "about": "the Moroccan dirham has two"}
+{"id": "num-months-1", "rule": "num-months", "modes": ["date"], "country": "EG", "given": "2026-01-05", "match": "has", "expected": ["يناير"], "about": "January in Egypt"}
+{"id": "num-months-2", "rule": "num-months", "modes": ["date"], "country": "SY", "given": "2026-01-05", "match": "has", "expected": ["كانون الثاني"], "about": "January in Syria"}
+{"id": "num-months-3", "rule": "num-months", "modes": ["date"], "country": "IQ", "given": "2026-10-05", "match": "has", "expected": ["تشرين الأول"], "about": "October in Iraq"}
+{"id": "num-months-4", "rule": "num-months", "modes": ["date"], "country": "TN", "given": "2026-01-05", "match": "has", "expected": ["جانفي"], "about": "January in Tunisia"}
+{"id": "num-months-5", "rule": "num-months", "modes": ["date"], "country": "DZ", "given": "2026-07-05", "match": "has", "expected": ["جويلية"], "about": "July in Algeria"}
+{"id": "num-months-6", "rule": "num-months", "modes": ["date"], "country": "MA", "given": "2026-07-05", "match": "has", "expected": ["يوليوز"], "about": "July in Morocco"}
+{"id": "num-order-1", "rule": "num-order", "modes": ["short"], "country": "EG", "given": "2026-01-05", "match": "parts", "expected": ["5 1 2026"], "about": "Egypt"}
+{"id": "num-order-2", "rule": "num-order", "modes": ["short"], "country": "SA", "given": "2026-01-05", "match": "parts", "expected": ["5 1 2026"], "about": "Saudi Arabia"}
+{"id": "num-order-3", "rule": "num-order", "modes": ["short"], "country": "MA", "given": "2026-01-05", "match": "parts", "expected": ["5 1 2026"], "about": "Morocco"}
+{"id": "num-hijri-1", "rule": "num-hijri", "modes": ["hijri"], "country": "SA", "given": "2026-02-18", "match": "parts", "expected": ["1 9 1447"], "about": "the first of Ramadan"}
+{"id": "num-hijri-2", "rule": "num-hijri", "modes": ["hijri"], "country": "SA", "given": "2026-06-16", "match": "parts", "expected": ["1 1 1448"], "about": "the first day of the year"}
+{"id": "num-hijri-3", "rule": "num-hijri", "modes": ["hijri"], "country": "SA", "given": "2026-12-23", "match": "parts", "expected": ["14 7 1448"], "about": "a day the civil calendar puts one day earlier"}
+{"id": "num-week-1", "rule": "num-week", "modes": ["week"], "country": "SA", "given": "0", "match": "whole", "expected": ["7 5 6"], "about": "Sunday, with Friday and Saturday off"}
+{"id": "num-week-2", "rule": "num-week", "modes": ["week"], "country": "EG", "given": "0", "match": "whole", "expected": ["6 5 6"], "about": "Saturday, with Friday and Saturday off"}
+{"id": "num-week-3", "rule": "num-week", "modes": ["week"], "country": "AE", "given": "0", "match": "whole", "expected": ["1 6 7"], "about": "Monday, with Saturday and Sunday off"}
+{"id": "num-week-4", "rule": "num-week", "modes": ["week"], "country": "MA", "given": "0", "match": "whole", "expected": ["1 6 7"], "about": "Monday, with Saturday and Sunday off"}
+{"id": "num-plural-1", "rule": "num-plural", "modes": ["days"], "country": "EG", "given": "3", "match": "word", "expected": ["أيام"], "about": "from three to ten"}
+{"id": "num-plural-2", "rule": "num-plural", "modes": ["days"], "country": "EG", "given": "10", "match": "word", "expected": ["أيام"], "about": "ten"}
+{"id": "num-plural-3", "rule": "num-plural", "modes": ["days"], "country": "EG", "given": "11", "match": "word", "expected": ["يوما"], "about": "from eleven to ninety nine"}
+{"id": "num-plural-4", "rule": "num-plural", "modes": ["days"], "country": "EG", "given": "99", "match": "word", "expected": ["يوما"], "about": "ninety nine"}
+{"id": "num-plural-5", "rule": "num-plural", "modes": ["days"], "country": "EG", "given": "100", "match": "word", "expected": ["يوم"], "about": "a hundred"}
+{"id": "num-plural-6", "rule": "num-plural", "modes": ["days"], "country": "EG", "given": "103", "match": "word", "expected": ["أيام"], "about": "a hundred and three"}
+{"id": "num-two-1", "rule": "num-two", "modes": ["days"], "country": "EG", "given": "1", "match": "whole", "expected": ["يوم", "يوم واحد"], "about": "one, without a digit"}
+{"id": "num-two-2", "rule": "num-two", "modes": ["days"], "country": "EG", "given": "2", "match": "whole", "expected": ["يومان", "يومين"], "about": "two, without a digit"}

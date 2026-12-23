@@ -5,6 +5,8 @@
     "test": "node --test tests/*.mjs"
   },
   "optionalDependencies": {
+    "dayjs": "1.11.23",
+    "moment": "2.31.0",
     "pdfjs-dist": "6.5.438",
     "playwright-core": "1.66.1"
   }

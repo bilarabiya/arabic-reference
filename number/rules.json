@@ -1,0 +1,579 @@
+{
+ "topic": "number",
+ "version": "2026.12",
+ "title": {
+  "ar": "الأرقام والتواريخ",
+  "en": "Numbers and dates"
+ },
+ "sources": {
+  "parse": {
+   "title": {
+    "ar": "قراءة الأرقام، UTS 35",
+    "en": "Parsing numbers, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-numbers.html#Parsing_Numbers"
+  },
+  "digits": {
+   "title": {
+    "ar": "أرقام كل لغة وبلد، UTS 35",
+    "en": "Default numbering systems, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-numbers.html#Default_Numbering_System"
+  },
+  "marks": {
+   "title": {
+    "ar": "علامات الأعداد، UTS 35",
+    "en": "Number symbols, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-numbers.html#Number_Symbols"
+  },
+  "money": {
+   "title": {
+    "ar": "العملات، UTS 35",
+    "en": "Currencies, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-numbers.html#Currencies"
+  },
+  "plural": {
+   "title": {
+    "ar": "صيغ العدد لكل لغة، UTS 35",
+    "en": "Plural rules of each language, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-numbers.html#Language_Plural_Rules"
+  },
+  "months": {
+   "title": {
+    "ar": "أسماء الشهور والأيام، UTS 35",
+    "en": "Names of months and days, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-dates.html#months_days_quarters_eras"
+  },
+  "week": {
+   "title": {
+    "ar": "أول الأسبوع وعطلته، UTS 35",
+    "en": "First day and weekend, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-dates.html#Week_Data"
+  },
+  "calendar": {
+   "title": {
+    "ar": "تقويم كل بلد، UTS 35",
+    "en": "Calendars of each country, UTS 35"
+   },
+   "url": "https://www.unicode.org/reports/tr35/tr35-dates.html#Calendar_Preference_Data"
+  },
+  "hijri": {
+   "title": {
+    "ar": "أنواع التقويم الهجري في CLDR",
+    "en": "Hijri calendar types in CLDR"
+   },
+   "url": "https://cldr.unicode.org/development/development-process/design-proposals/islamic-calendar-types"
+  },
+  "arabic": {
+   "title": {
+    "ar": "بيانات العربية في CLDR",
+    "en": "Arabic data in CLDR"
+   },
+   "url": "https://github.com/unicode-org/cldr/blob/main/common/main/ar.xml"
+  },
+  "field": {
+   "title": {
+    "ar": "حقل العدد في معيار HTML",
+    "en": "The number field in the HTML standard"
+   },
+   "url": "https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)"
+  },
+  "local": {
+   "title": {
+    "ar": "لغة الحقول في معيار HTML",
+    "en": "Localization of form controls in the HTML standard"
+   },
+   "url": "https://html.spec.whatwg.org/multipage/input.html#input-impl-notes"
+  },
+  "valid": {
+   "title": {
+    "ar": "صورة العدد المخزن في معيار HTML",
+    "en": "Valid numbers in the HTML standard"
+   },
+   "url": "https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-floating-point-number"
+  },
+  "date": {
+   "title": {
+    "ar": "صورة التاريخ المخزن في معيار HTML",
+    "en": "Valid dates in the HTML standard"
+   },
+   "url": "https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#valid-date-string"
+  },
+  "families": {
+   "title": {
+    "ar": "أسر الأرقام في متطلبات W3C للعربية، 6.1.2",
+    "en": "Families of numerals in W3C's Arabic requirements, 6.1.2"
+   },
+   "url": "https://www.w3.org/TR/alreq/#h_families_of_numerals"
+  },
+  "mode": {
+   "title": {
+    "ar": "لوحة الأرقام inputmode في معيار HTML",
+    "en": "The inputmode attribute in the HTML standard"
+   },
+   "url": "https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute"
+  }
+ },
+ "rules": [
+  {
+   "name": "num-silent",
+   "level": "basic",
+   "group": "read",
+   "title": {
+    "ar": "ما لم يقرأ لا يصير صفرا",
+    "en": "An unread number is not a zero"
+   },
+   "rule": {
+    "ar": "إذا لم يفهم البرنامج العدد، فليقل ذلك. ولا يضع مكانه صفرا، ولا يترك الحقل خاليا كأن أحدا لم يكتب فيه.",
+    "en": "If a program cannot read a number, it should say so. It should not put 0 in its place, or leave the field empty as if nobody had typed."
+   },
+   "why": {
+    "ar": "يكتب الناس ١٢٣ فتحفظ بعض البرامج 0 بلا خطأ. ولا يكتشف ذلك إلا بعد أن يضيع الأصل.",
+    "en": "People type ١٢٣ and some programs store 0 with no error. It is noticed only after the original is gone."
+   },
+   "examples": [],
+   "sources": [
+    "field",
+    "parse"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-read",
+   "level": "forgiving",
+   "group": "read",
+   "title": {
+    "ar": "١٢٣ هي 123",
+    "en": "١٢٣ is 123"
+   },
+   "rule": {
+    "ar": "اقرأ ١٢٣ و ۱۲۳ و 123 عددا واحدا.",
+    "en": "Read ١٢٣, ۱۲۳ and 123 as the same number."
+   },
+   "why": {
+    "ar": "لوحة المفاتيح هي التي تختار صورة الرقم، لا الكاتب. وليونيكود قيمة واحدة لكل رقم مهما كانت صورته.",
+    "en": "The keyboard picks the form of the digit, not the writer. Unicode gives each digit one value, whatever its form."
+   },
+   "examples": [],
+   "sources": [
+    "parse",
+    "local"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-marks",
+   "level": "forgiving",
+   "group": "read",
+   "title": {
+    "ar": "الفاصلة العربية تقرأ",
+    "en": "Arabic separators are read"
+   },
+   "rule": {
+    "ar": "اقبل ٫ للكسر و ٬ للآلاف، واترك المسافات وعلامات الاتجاه التي حول العدد.",
+    "en": "Accept ٫ for decimals and ٬ for thousands, and skip spaces and direction marks around the number."
+   },
+   "why": {
+    "ar": "البرامج نفسها تكتب هذه العلامات حين تعرض العدد، وتأتي معه إذا نسخ.",
+    "en": "Programs write these marks themselves when they show a number, and they come along when it is copied."
+   },
+   "examples": [],
+   "sources": [
+    "parse",
+    "marks"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-doubt",
+   "level": "choice",
+   "group": "read",
+   "title": {
+    "ar": "«1.234» عددان",
+    "en": "1.234 is two numbers"
+   },
+   "rule": {
+    "ar": "النقطة للآلاف في المغرب وللكسر في مصر. فاقرأ بحسب البلد، وأظهر للكاتب ما فهمته.",
+    "en": "A full stop marks thousands in Morocco and decimals in Egypt. Read by country, and show the writer what you understood."
+   },
+   "why": {
+    "ar": "الخطأ هنا بألف ضعف، ولا يظهر في شكل العدد.",
+    "en": "A mistake here is a thousandfold, and nothing about the number looks wrong."
+   },
+   "examples": [],
+   "sources": [
+    "marks",
+    "parse"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-phone",
+   "level": "forgiving",
+   "group": "read",
+   "title": {
+    "ar": "رقم الهاتف نص",
+    "en": "A phone number is text"
+   },
+   "rule": {
+    "ar": "حول أرقام الهاتف والرمز إلى 0123، وأبق الصفر الذي في أولها، ولا تحسبها عددا.",
+    "en": "Convert the digits of phone numbers and codes to 0123, keep the leading zero, and do not treat them as a number."
+   },
+   "why": {
+    "ar": "العدد ٠١٠ هو 10، أما الرمز ٠١٠ فثلاثة أرقام. ومن لا يحولها يرفض هاتفا صحيحا.",
+    "en": "As a number ٠١٠ is 10, but as a code it is three digits. Without converting, a correct phone number is refused."
+   },
+   "examples": [],
+   "sources": [
+    "local"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-store",
+   "level": "basic",
+   "group": "read",
+   "title": {
+    "ar": "احفظ بصورة واحدة",
+    "en": "Store in one form"
+   },
+   "rule": {
+    "ar": "احفظ العدد وأرسله بالأرقام 0 إلى 9 وبنقطة للكسر، والتاريخ هكذا: 2026-01-05. ولا تقرأ نصا صنع للعرض.",
+    "en": "Store and send numbers with 0 to 9 and a full stop, and dates as 2026-01-05. Never read back text made for display."
+   },
+   "why": {
+    "ar": "لا تستطيع جافا سكريبت أن تقرأ عددا كتبته هي نفسها لمصر. فصورة العرض للعين وحدها.",
+    "en": "JavaScript cannot read back a number it wrote for Egypt itself. The displayed form is only for the eye."
+   },
+   "examples": [],
+   "sources": [
+    "valid",
+    "date"
+   ],
+   "check": "look"
+  },
+  {
+   "name": "num-field",
+   "level": "choice",
+   "group": "read",
+   "title": {
+    "ar": "حقل نص للأرقام العربية",
+    "en": "A text field for Arabic digits"
+   },
+   "rule": {
+    "ar": "إذا كان الناس يكتبون بالأرقام العربية، فاستعمل حقل نص مع ⁦inputmode⁩، واقرأ العدد بنفسك. واترك ⁦type=\"number\"⁩.",
+    "en": "Where people type Arabic digits, use a text field with inputmode and read the number yourself. Leave type=\"number\"."
+   },
+   "why": {
+    "ar": "جربنا حقل العدد في متصفحين: قرأها Firefox، وأسقطها Chromium ساعة الكتابة بلا تنبيه.",
+    "en": "We tried the number field in two browsers. Firefox read the digits, and Chromium dropped them as they were typed, with no warning."
+   },
+   "examples": [],
+   "sources": [
+    "field",
+    "mode"
+   ],
+   "check": "look"
+  },
+  {
+   "name": "num-country",
+   "level": "forgiving",
+   "group": "show",
+   "title": {
+    "ar": "الأرقام بحسب البلد",
+    "en": "Digits follow the country"
+   },
+   "rule": {
+    "ar": "خذ صورة الأرقام من بلد القارئ، لا من اللغة وحدها، ودعه يغيرها.",
+    "en": "Take the form of the digits from the reader's country, not from the language alone, and let the reader change it."
+   },
+   "why": {
+    "ar": "في بيانات يونيكود تكتب الإمارات والمغرب وتونس والجزائر وليبيا 123، وتكتب بقية البلاد العربية ١٢٣. و«ar» بلا بلد تعطي 123.",
+    "en": "In Unicode's data the Emirates, Morocco, Tunisia, Algeria and Libya write 123, and the other Arab countries write ١٢٣. The language ar with no country gives 123."
+   },
+   "examples": [],
+   "sources": [
+    "digits",
+    "families"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-family",
+   "level": "basic",
+   "group": "show",
+   "title": {
+    "ar": "لا تخلط العربية بالفارسية",
+    "en": "Do not mix Arabic and Persian digits"
+   },
+   "rule": {
+    "ar": "للعربية ٤٥٦ وللفارسية ۴۵۶. وهي في يونيكود رموز مختلفة، وإن تشابه سائرها.",
+    "en": "Arabic has ٤٥٦ and Persian has ۴۵۶. Unicode gives them different codes, even where they look the same."
+   },
+   "why": {
+    "ar": "من أخذ الأرقام الفارسية للعربية ظهرت الأربعة والخمسة والستة غريبة، وقد لا يجد البحث العدد.",
+    "en": "With Persian digits in Arabic text, four, five and six look foreign, and searching for the number can fail."
+   },
+   "examples": [],
+   "sources": [
+    "families",
+    "digits"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-group",
+   "level": "forgiving",
+   "group": "show",
+   "title": {
+    "ar": "الفواصل مع أرقامها",
+    "en": "Separators go with their digits"
+   },
+   "rule": {
+    "ar": "مع ١٢٣ تكتب ١٬٢٣٤٫٥. ومع 123 تكتب 1,234.5 في الإمارات، و 1.234,5 في بلاد المغرب.",
+    "en": "With ١٢٣, write ١٬٢٣٤٫٥. With 123, write 1,234.5 in the Emirates and 1.234,5 in the Maghreb."
+   },
+   "why": {
+    "ar": "الفاصلة المعتادة وسط الأرقام العربية تشبه الكسر، فيقرأ الألف واحدا وكسرا.",
+    "en": "An ordinary comma among Arabic digits looks like a decimal mark, so a thousand reads as one and a bit."
+   },
+   "examples": [],
+   "sources": [
+    "marks",
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-percent",
+   "level": "forgiving",
+   "group": "show",
+   "title": {
+    "ar": "علامة المئة من جنس الأرقام",
+    "en": "The percent sign matches the digits"
+   },
+   "rule": {
+    "ar": "اكتب ٢٥٪ أو 25%، والعلامة بعد العدد.",
+    "en": "Write ٢٥٪ or 25%, with the sign after the number."
+   },
+   "why": {
+    "ar": "لكل صورة من الأرقام علامتها في بيانات يونيكود.",
+    "en": "Each form of digits has its own sign in Unicode's data."
+   },
+   "examples": [],
+   "sources": [
+    "marks",
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-money",
+   "level": "forgiving",
+   "group": "show",
+   "title": {
+    "ar": "العملة بعد العدد وبكسورها",
+    "en": "Currency after the number, with its own decimals"
+   },
+   "rule": {
+    "ar": "اكتب المبلغ ثم العملة: ١٢٫٥٠٠ د.ك. للدينار الكويتي والبحريني والأردني والليبي والتونسي والريال العماني ثلاث منازل، ولأكثر العملات منزلتان.",
+    "en": "Write the amount, then the currency: ١٢٫٥٠٠ د.ك. The dinars of Kuwait, Bahrain, Jordan, Libya and Tunisia and the rial of Oman have three decimal places. Most currencies have two."
+   },
+   "why": {
+    "ar": "من ثبت المنزلتين أضاع من الدينار كسره الثالث.",
+    "en": "A program fixed at two places loses the third decimal of a dinar."
+   },
+   "examples": [],
+   "sources": [
+    "money",
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-one",
+   "level": "choice",
+   "group": "show",
+   "title": {
+    "ar": "صورة واحدة في الصفحة",
+    "en": "One form across a page"
+   },
+   "rule": {
+    "ar": "لا تجمع ١٢٣ و 123 في صفحة واحدة، إلا في رابط أو شفرة.",
+    "en": "Do not use both ١٢٣ and 123 on one page, except in an address or in code."
+   },
+   "why": {
+    "ar": "اختلافها يوهم بفرق في المعنى، ويصعب مقارنة الأعداد في جدول.",
+    "en": "A mixture suggests a difference in meaning, and makes figures in a table hard to compare."
+   },
+   "examples": [],
+   "sources": [
+    "families"
+   ],
+   "check": "look"
+  },
+  {
+   "name": "num-months",
+   "level": "forgiving",
+   "group": "dates",
+   "title": {
+    "ar": "اسم الشهر بحسب البلد",
+    "en": "Month names follow the country"
+   },
+   "rule": {
+    "ar": "الشهر الأول يناير في مصر والخليج، وكانون الثاني في العراق والشام، وجانفي في تونس والجزائر.",
+    "en": "The first month is يناير in Egypt and the Gulf, كانون الثاني in Iraq and the Levant, and جانفي in Tunisia and Algeria."
+   },
+   "why": {
+    "ar": "هي أسماء يومية عند أهلها، وغيرها يفهم ولا يؤلف. وللمغرب وموريتانيا أسماء لبعض الشهور.",
+    "en": "People use these names every day. Others are understood but feel foreign. Morocco and Mauritania have their own names for some months."
+   },
+   "examples": [],
+   "sources": [
+    "months",
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-order",
+   "level": "forgiving",
+   "group": "dates",
+   "title": {
+    "ar": "اليوم ثم الشهر ثم السنة",
+    "en": "Day, month, year"
+   },
+   "rule": {
+    "ar": "اكتب التاريخ القصير يوما فشهرا فسنة: ⁧٥‏/١‏/٢٠٢٦⁩. وإن خيف اللبس فاكتب اسم الشهر.",
+    "en": "Write a short date as day, month, year: ⁧٥‏/١‏/٢٠٢٦⁩. If it could be misread, write the name of the month."
+   },
+   "why": {
+    "ar": "التاريخ الأمريكي يبدأ بالشهر، فيقرأ العربي الخامس من يناير أول مايو.",
+    "en": "American dates begin with the month, so an Arab reader takes the fifth of January for the first of May."
+   },
+   "examples": [],
+   "sources": [
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-hijri",
+   "level": "forgiving",
+   "group": "dates",
+   "title": {
+    "ar": "سم التقويم الهجري الذي تستعمله",
+    "en": "Name the Hijri calendar you use"
+   },
+   "rule": {
+    "ar": "التقاويم الهجرية في البرامج عدة. للسعودية تقويم أم القرى، واسمه ⁦islamic-umalqura⁩. فاذكره ولا تترك البرنامج يختار.",
+    "en": "Programs have several Hijri calendars. For Saudi Arabia use Umm al-Qura, called islamic-umalqura. Name it, and do not let the program choose."
+   },
+   "why": {
+    "ar": "يختلف أم القرى والتقويم الحسابي في نحو نصف الأيام بين سنتي 2000 و 2049. وبداية رمضان والعيد تعلن بالرؤية في بلاد كثيرة، فلا تجزم بها من الحساب.",
+    "en": "Umm al-Qura and the arithmetic calendar disagree on about half of the days from 2000 to 2049. Many countries announce Ramadan and Eid by sighting the moon, so do not state them as certain from a calculation."
+   },
+   "examples": [],
+   "sources": [
+    "hijri",
+    "calendar"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-era",
+   "level": "choice",
+   "group": "dates",
+   "title": {
+    "ar": "هـ و م عند اللبس",
+    "en": "Mark the calendar when in doubt"
+   },
+   "rule": {
+    "ar": "اكتب هـ بعد السنة الهجرية و م بعد الميلادية، إذا اجتمعا أو أمكن أن يظن أحدهما الآخر.",
+    "en": "Write هـ after a Hijri year and م after a Gregorian one, when both appear or one could be taken for the other."
+   },
+   "why": {
+    "ar": "في الوثائق القديمة والرسمية تاريخان، والسنة وحدها لا تكفي.",
+    "en": "Old and official documents carry both dates, and the year alone is not enough."
+   },
+   "examples": [],
+   "sources": [
+    "calendar"
+   ],
+   "check": "look"
+  },
+  {
+   "name": "num-week",
+   "level": "forgiving",
+   "group": "dates",
+   "title": {
+    "ar": "الأسبوع بحسب البلد",
+    "en": "The week follows the country"
+   },
+   "rule": {
+    "ar": "أول الأسبوع الأحد في السعودية، والسبت في مصر، والاثنين في الإمارات والمغرب. والعطلة الجمعة والسبت في الأوليين، والسبت والأحد في الأخيرتين.",
+    "en": "The week starts on Sunday in Saudi Arabia, Saturday in Egypt, and Monday in the Emirates and Morocco. The weekend is Friday and Saturday in the first two, and Saturday and Sunday in the others."
+   },
+   "why": {
+    "ar": "من يحجز موعدا من جدول يبدأ بيوم آخر يخطئ اليوم.",
+    "en": "People who book from a calendar that starts on another day pick the wrong one."
+   },
+   "examples": [],
+   "sources": [
+    "week"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-plural",
+   "level": "forgiving",
+   "group": "words",
+   "title": {
+    "ar": "ست صيغ للمعدود",
+    "en": "Six forms for counted words"
+   },
+   "rule": {
+    "ar": "لا كتب، كتاب، كتابان، ٣ كتب، ١١ كتابا، ١٠٠ كتاب. والعبرة بآخر رقمين: ١٠٣ كتب، ١١١ كتابا.",
+    "en": "لا كتب، كتاب، كتابان، ٣ كتب، ١١ كتابا، ١٠٠ كتاب. The last two digits decide: ١٠٣ كتب، ١١١ كتابا."
+   },
+   "why": {
+    "ar": "أكثر البرامج صنعت للإنجليزية بصيغتين، فتكتب «٣ كتاب» أو «١١ كتب».",
+    "en": "Most programs were made for English with two forms, and write ٣ كتاب or ١١ كتب."
+   },
+   "examples": [],
+   "sources": [
+    "plural",
+    "arabic"
+   ],
+   "check": "tests"
+  },
+  {
+   "name": "num-two",
+   "level": "choice",
+   "group": "words",
+   "title": {
+    "ar": "الواحد والاثنان بلا رقم",
+    "en": "One and two without a digit"
+   },
+   "rule": {
+    "ar": "اكتب «كتاب واحد» و«كتابان»، لا «1 كتاب» ولا «2 كتابان».",
+    "en": "Write كتاب واحد and كتابان, not 1 كتاب or 2 كتابان."
+   },
+   "why": {
+    "ar": "الكلمة نفسها تدل على العدد، فالرقم معها تكرار.",
+    "en": "The word already says the number, so the digit repeats it."
+   },
+   "examples": [],
+   "sources": [
+    "plural",
+    "arabic"
+   ],
+   "check": "tests"
+  }
+ ]
+}
