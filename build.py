@@ -81,6 +81,20 @@ def cases(topic):
                 "about": about,
             }
             continue
+        if header.split("\t")[2] == "word":
+            kind, word, answer, about = rest
+            count[rule] = count.get(rule, 0) + 1
+            added, _, text = real(word).rpartition(" > ")
+            yield {
+                "id": f"{rule}-{count[rule]}",
+                "rule": rule,
+                "modes": [kind],
+                **({"add": added} if added else {}),
+                "word": text,
+                "answer": [part for part in real(answer).split(" / ") if part],
+                "about": about,
+            }
+            continue
         if header.split("\t")[2] == "before":
             kind, before, keys, after, about = rest
             count[rule] = count.get(rule, 0) + 1

@@ -1,0 +1,198 @@
+[
+  {
+    "kind": "dictionary",
+    "program": "Ayaspell",
+    "version": "3.5",
+    "about": {
+      "ar": "القاموس العربي في أكثر البرامج الحرة، سألناه بأمر hunspell",
+      "en": "the Arabic dictionary in most free programs, asked through the hunspell command"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "spell-marks": "passed",
+      "spell-hidden": "partly",
+      "spell-comma": "passed",
+      "spell-attached": "partly",
+      "spell-mixed": "passed",
+      "spell-rare": "passed",
+      "spell-countries": "passed",
+      "spell-tanween": "passed",
+      "spell-borrowed": "failed",
+      "spell-hamza": "partly",
+      "spell-slips": "partly",
+      "spell-known": "failed",
+      "spell-keep": "partly",
+      "spell-space": "partly",
+      "spell-repeat": "partly",
+      "spell-learn": "partly"
+    }
+  },
+  {
+    "kind": "dictionary",
+    "program": "Imla",
+    "version": "0.1.1",
+    "about": {
+      "ar": "قاموسنا إملاء، سألناه بأمر hunspell",
+      "en": "our dictionary, asked through the hunspell command"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "spell-marks": "passed",
+      "spell-hidden": "passed",
+      "spell-comma": "passed",
+      "spell-attached": "passed",
+      "spell-mixed": "passed",
+      "spell-rare": "passed",
+      "spell-countries": "passed",
+      "spell-tanween": "passed",
+      "spell-borrowed": "passed",
+      "spell-hamza": "passed",
+      "spell-slips": "passed",
+      "spell-known": "passed",
+      "spell-keep": "passed",
+      "spell-space": "passed",
+      "spell-repeat": "passed",
+      "spell-learn": "partly"
+    }
+  },
+  {
+    "kind": "dictionary",
+    "program": "Example",
+    "version": "1",
+    "about": {
+      "ar": "شفرة هذا المرجع، تسأل قاموس آية سبل",
+      "en": "the code of this reference, asking the Ayaspell dictionary"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "spell-marks": "passed",
+      "spell-hidden": "passed",
+      "spell-comma": "passed",
+      "spell-attached": "partly",
+      "spell-mixed": "passed",
+      "spell-rare": "passed",
+      "spell-countries": "passed",
+      "spell-tanween": "passed",
+      "spell-borrowed": "passed",
+      "spell-hamza": "partly",
+      "spell-slips": "passed",
+      "spell-known": "passed",
+      "spell-keep": "passed",
+      "spell-space": "passed",
+      "spell-repeat": "passed",
+      "spell-learn": "passed"
+    }
+  },
+  {
+    "kind": "program",
+    "program": "LibreOffice",
+    "version": "26.8.3.1",
+    "about": {
+      "ar": "بقاموسه المعتاد، من بايثون",
+      "en": "with its usual dictionary, from Python"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "spell-marks": "passed",
+      "spell-hidden": "partly",
+      "spell-comma": "passed",
+      "spell-attached": "partly",
+      "spell-mixed": "passed",
+      "spell-rare": "passed",
+      "spell-countries": "passed",
+      "spell-tanween": "passed",
+      "spell-borrowed": "failed",
+      "spell-hamza": "partly",
+      "spell-slips": "partly",
+      "spell-known": "failed",
+      "spell-keep": "partly",
+      "spell-space": "partly",
+      "spell-repeat": "partly",
+      "spell-learn": "partly"
+    }
+  },
+  {
+    "kind": "program",
+    "program": "LibreOffice + Imla",
+    "version": "26.8.3.1",
+    "about": {
+      "ar": "بعد تثبيت إملاء، من بايثون",
+      "en": "after installing Imla, from Python"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "spell-marks": "passed",
+      "spell-hidden": "passed",
+      "spell-comma": "passed",
+      "spell-attached": "passed",
+      "spell-mixed": "passed",
+      "spell-rare": "passed",
+      "spell-countries": "passed",
+      "spell-tanween": "passed",
+      "spell-borrowed": "passed",
+      "spell-hamza": "passed",
+      "spell-slips": "passed",
+      "spell-known": "passed",
+      "spell-keep": "passed",
+      "spell-space": "passed",
+      "spell-repeat": "passed",
+      "spell-learn": "partly"
+    }
+  },
+  {
+    "kind": "program",
+    "program": "Vim + Imla",
+    "version": "9.2",
+    "about": {
+      "ar": "بملف إملاء، مع noarabicshape",
+      "en": "with the file made from Imla, and noarabicshape set"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "spell-marks": "partly",
+      "spell-hidden": "partly",
+      "spell-comma": "partly",
+      "spell-attached": "passed",
+      "spell-mixed": "passed",
+      "spell-rare": "passed",
+      "spell-countries": "passed",
+      "spell-tanween": "failed",
+      "spell-borrowed": "failed",
+      "spell-hamza": "passed",
+      "spell-slips": "passed",
+      "spell-known": "passed",
+      "spell-keep": "passed",
+      "spell-space": "passed",
+      "spell-repeat": "partly",
+      "spell-learn": "partly"
+    }
+  },
+  {
+    "kind": "program",
+    "program": "Neovim + Imla",
+    "version": "0.13.0",
+    "about": {
+      "ar": "بملف إملاء، مع noarabicshape",
+      "en": "with the file made from Imla, and noarabicshape set"
+    },
+    "date": "2026-12-23",
+    "rules": {
+      "spell-marks": "partly",
+      "spell-hidden": "partly",
+      "spell-comma": "partly",
+      "spell-attached": "passed",
+      "spell-mixed": "passed",
+      "spell-rare": "passed",
+      "spell-countries": "passed",
+      "spell-tanween": "failed",
+      "spell-borrowed": "failed",
+      "spell-hamza": "passed",
+      "spell-slips": "passed",
+      "spell-known": "passed",
+      "spell-keep": "passed",
+      "spell-space": "passed",
+      "spell-repeat": "partly",
+      "spell-learn": "partly"
+    }
+  }
+]

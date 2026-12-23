@@ -144,6 +144,16 @@ def judge_order(case, answers):
     return "passed" if ranked(answers[0], case["order"]) else "failed"
 
 
+def judge_spelling(case, answer):
+    if answer is None:
+        return "skipped"
+    clean = lambda word: unicodedata.normalize("NFC", HIDDEN.sub("", word))
+    if case["modes"] == ["suggest"]:
+        return "passed" if answer and clean(answer[0]) in case["answer"] else "failed"
+    arabic = [clean(word) for word in answer if re.search("[\u0620-\u06ff\ufb50-\ufdff\ufe70-\ufefc]", word)]
+    return "passed" if arabic == [clean(word) for word in case["answer"]] else "failed"
+
+
 def sort_lists(command, todo):
     questions, sizes = [], []
     for case, mode in todo:
@@ -217,6 +227,12 @@ def run(topic, command, levels=LEVELS, whole=False):
             {"case": case, "mode": mode, "answer": answer, "outcome": "skipped" if answer is None else "passed" if answer == case["after"] else "failed"}
             for (case, mode), answer in zip(todo, ask(command, questions))
         ]
+    if topic == "spell":
+        questions = [{key: case[key] for key in ("add", "word") if key in case} | {"mode": mode} for case, mode in todo]
+        return rules, [
+            {"case": case, "mode": mode, "answer": answer, "outcome": judge_spelling(case, answer)}
+            for (case, mode), answer in zip(todo, ask(command, questions))
+        ]
     if topic == "sort":
         return rules, [
             {"case": case, "mode": mode, "answer": seen, "outcome": judge_order(case, seen)}
@@ -236,7 +252,7 @@ def run(topic, command, levels=LEVELS, whole=False):
 
 def main():
     parser = argparse.ArgumentParser(description="Run the tests of the Arabic reference against a program")
-    parser.add_argument("topic", help="search, copy, join, direction, sort, number or type")
+    parser.add_argument("topic", help="search, copy, join, direction, sort, number, type or spell")
     parser.add_argument("adapter", nargs=argparse.REMAINDER, help="the command that answers for your program")
     parser.add_argument("--level", choices=LEVELS, default="choice", help="the last level to run")
     parser.add_argument("--whole", action="store_true", help="the program only searches for whole words")
@@ -259,6 +275,12 @@ def main():
                 print(f"  text     {visible(case['text'])}")
                 print(f"  expected {words(case)}")
                 print(f"  drawn    {words(result['answer'])}")
+                continue
+            if "word" in case:
+                listed = lambda words: ", ".join(visible(word) for word in words) or "nothing"
+                print(f"  given    {visible(case['word'])}" + (f" after adding {case['add']}" if "add" in case else ""))
+                print(f"  expected {' or '.join(case['answer']) if result['mode'] == 'suggest' else listed(case['answer'])}")
+                print(f"  answered {listed(result['answer'][:5])}")
                 continue
             if "keys" in case:
                 print(f"  given    {visible(case['before'])} {' '.join(case['keys'])}")

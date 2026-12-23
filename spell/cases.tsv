@@ -1,0 +1,60 @@
+rule	kind	word	answer	about
+spell-marks	check	كِتَابٌ		one word with marks
+spell-marks	check	السَّلَامُ عَلَيْكُمْ		shadda with a vowel
+spell-marks	check	مُحَمَّدٌ		tanween at the end
+spell-marks	check	المَدْرَسَه	المَدْرَسَه	a mistake is still found under its marks
+spell-hidden	check	كتـــاب		tatweel
+spell-hidden	check	كتاب\u200f وقلم		a right to left mark after the word
+spell-hidden	check	\ufedb\ufe98\ufe8e\ufe8f		old letter shapes
+spell-hidden	check	الس\ufefcم		the old lam alef inside a word
+spell-hidden	check	الا\u0655سلام		a hamza below stored apart
+spell-hidden	check	مسو\u0654ول		a hamza above stored apart
+spell-comma	check	كتاب، وقلم؛ ماذا؟		Arabic punctuation
+spell-comma	check	(كتاب) «قلم»		brackets and quotes
+spell-comma	check	في ١٢٫٥ و 2026		numbers
+spell-comma	check	الان، ثم	الان	a mistake before a comma, without the comma
+spell-attached	check	وبالمكتبة		and, in, the
+spell-attached	check	للكتاب		to the
+spell-attached	check	وكتابهم		and, their
+spell-attached	check	كتبوه		a plural verb with its object
+spell-attached	check	فسيكتبونها		so, will, they, it
+spell-mixed	check	افتح Firefox الان	الان	English in the middle
+spell-mixed	check	اقرأ README.md ثم اكتب		a file name
+spell-rare	check	علية		an attic
+spell-rare	check	كأن		as if
+spell-rare	check	واهم		mistaken, not a slip for and more important
+spell-countries	check	مسؤول		hamza on waw
+spell-countries	check	مسئول		hamza on yeh
+spell-countries	check	شؤون شئون		both in one line
+spell-countries	check	مئة مائة		both in one line
+spell-tanween	check	شكرًا		before the alef
+spell-tanween	check	شكراً		on the alef
+spell-borrowed	check	ڤيديو		video
+spell-borrowed	check	پاريس		Paris
+spell-hamza	check	الانسان	الانسان	missing below
+spell-hamza	check	الى	الى	missing in a short word
+spell-hamza	check	اخبار	اخبار	missing above
+spell-hamza	check	أستخدام	أستخدام	added where there is none
+spell-slips	suggest	الانسان	الإنسان	hamza below
+spell-slips	suggest	الاخبار	الأخبار	hamza above
+spell-slips	suggest	إقتصاد	اقتصاد	a hamza that should not be there
+spell-slips	suggest	الذى	الذي	final yeh without dots
+spell-slips	suggest	المدرسه	المدرسة	final teh marbuta without dots
+spell-slips	suggest	افريقيه	أفريقية / إفريقية	two slips in one word
+spell-known	suggest	لاكن	لكن	but
+spell-known	suggest	هاذا	هذا	this
+spell-known	suggest	ذالك	ذلك	that
+spell-known	suggest	شيئ	شيء	thing
+spell-keep	suggest	والانسان	والإنسان	and
+spell-keep	suggest	بالمدرسه	بالمدرسة	in the
+spell-keep	suggest	وهاذا	وهذا	and, with a known mistake
+spell-space	suggest	عبدالله	عبد الله	a name of two words
+spell-space	suggest	لايزال	لا يزال	a word after not
+spell-space	suggest	انشاءالله	إن شاء الله	three words
+spell-repeat	suggest	جدااا	جدا	at the end
+spell-repeat	suggest	مرحباااا	مرحبا	four times
+spell-repeat	suggest	جميييل	جميل	in the middle
+spell-learn	learn	نيوفيم > نيوفيم		as it was added
+spell-learn	learn	نيوفيم > نِيوفيم		with a mark
+spell-learn	learn	نيوفيم > ونيوفيم		with and
+spell-learn	learn	نيوفيم > بنيوفيم		with in

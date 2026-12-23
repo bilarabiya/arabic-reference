@@ -1,0 +1,59 @@
+{"id": "spell-marks-1", "rule": "spell-marks", "modes": ["check"], "word": "كِتَابٌ", "answer": [], "about": "one word with marks"}
+{"id": "spell-marks-2", "rule": "spell-marks", "modes": ["check"], "word": "السَّلَامُ عَلَيْكُمْ", "answer": [], "about": "shadda with a vowel"}
+{"id": "spell-marks-3", "rule": "spell-marks", "modes": ["check"], "word": "مُحَمَّدٌ", "answer": [], "about": "tanween at the end"}
+{"id": "spell-marks-4", "rule": "spell-marks", "modes": ["check"], "word": "المَدْرَسَه", "answer": ["المَدْرَسَه"], "about": "a mistake is still found under its marks"}
+{"id": "spell-hidden-1", "rule": "spell-hidden", "modes": ["check"], "word": "كتـــاب", "answer": [], "about": "tatweel"}
+{"id": "spell-hidden-2", "rule": "spell-hidden", "modes": ["check"], "word": "كتاب\u200f وقلم", "answer": [], "about": "a right to left mark after the word"}
+{"id": "spell-hidden-3", "rule": "spell-hidden", "modes": ["check"], "word": "\ufedb\ufe98\ufe8e\ufe8f", "answer": [], "about": "old letter shapes"}
+{"id": "spell-hidden-4", "rule": "spell-hidden", "modes": ["check"], "word": "الس\ufefcم", "answer": [], "about": "the old lam alef inside a word"}
+{"id": "spell-hidden-5", "rule": "spell-hidden", "modes": ["check"], "word": "الإسلام", "answer": [], "about": "a hamza below stored apart"}
+{"id": "spell-hidden-6", "rule": "spell-hidden", "modes": ["check"], "word": "مسؤول", "answer": [], "about": "a hamza above stored apart"}
+{"id": "spell-comma-1", "rule": "spell-comma", "modes": ["check"], "word": "كتاب، وقلم؛ ماذا؟", "answer": [], "about": "Arabic punctuation"}
+{"id": "spell-comma-2", "rule": "spell-comma", "modes": ["check"], "word": "(كتاب) «قلم»", "answer": [], "about": "brackets and quotes"}
+{"id": "spell-comma-3", "rule": "spell-comma", "modes": ["check"], "word": "في ١٢٫٥ و 2026", "answer": [], "about": "numbers"}
+{"id": "spell-comma-4", "rule": "spell-comma", "modes": ["check"], "word": "الان، ثم", "answer": ["الان"], "about": "a mistake before a comma, without the comma"}
+{"id": "spell-attached-1", "rule": "spell-attached", "modes": ["check"], "word": "وبالمكتبة", "answer": [], "about": "and, in, the"}
+{"id": "spell-attached-2", "rule": "spell-attached", "modes": ["check"], "word": "للكتاب", "answer": [], "about": "to the"}
+{"id": "spell-attached-3", "rule": "spell-attached", "modes": ["check"], "word": "وكتابهم", "answer": [], "about": "and, their"}
+{"id": "spell-attached-4", "rule": "spell-attached", "modes": ["check"], "word": "كتبوه", "answer": [], "about": "a plural verb with its object"}
+{"id": "spell-attached-5", "rule": "spell-attached", "modes": ["check"], "word": "فسيكتبونها", "answer": [], "about": "so, will, they, it"}
+{"id": "spell-mixed-1", "rule": "spell-mixed", "modes": ["check"], "word": "افتح Firefox الان", "answer": ["الان"], "about": "English in the middle"}
+{"id": "spell-mixed-2", "rule": "spell-mixed", "modes": ["check"], "word": "اقرأ README.md ثم اكتب", "answer": [], "about": "a file name"}
+{"id": "spell-rare-1", "rule": "spell-rare", "modes": ["check"], "word": "علية", "answer": [], "about": "an attic"}
+{"id": "spell-rare-2", "rule": "spell-rare", "modes": ["check"], "word": "كأن", "answer": [], "about": "as if"}
+{"id": "spell-rare-3", "rule": "spell-rare", "modes": ["check"], "word": "واهم", "answer": [], "about": "mistaken, not a slip for and more important"}
+{"id": "spell-countries-1", "rule": "spell-countries", "modes": ["check"], "word": "مسؤول", "answer": [], "about": "hamza on waw"}
+{"id": "spell-countries-2", "rule": "spell-countries", "modes": ["check"], "word": "مسئول", "answer": [], "about": "hamza on yeh"}
+{"id": "spell-countries-3", "rule": "spell-countries", "modes": ["check"], "word": "شؤون شئون", "answer": [], "about": "both in one line"}
+{"id": "spell-countries-4", "rule": "spell-countries", "modes": ["check"], "word": "مئة مائة", "answer": [], "about": "both in one line"}
+{"id": "spell-tanween-1", "rule": "spell-tanween", "modes": ["check"], "word": "شكرًا", "answer": [], "about": "before the alef"}
+{"id": "spell-tanween-2", "rule": "spell-tanween", "modes": ["check"], "word": "شكراً", "answer": [], "about": "on the alef"}
+{"id": "spell-borrowed-1", "rule": "spell-borrowed", "modes": ["check"], "word": "ڤيديو", "answer": [], "about": "video"}
+{"id": "spell-borrowed-2", "rule": "spell-borrowed", "modes": ["check"], "word": "پاريس", "answer": [], "about": "Paris"}
+{"id": "spell-hamza-1", "rule": "spell-hamza", "modes": ["check"], "word": "الانسان", "answer": ["الانسان"], "about": "missing below"}
+{"id": "spell-hamza-2", "rule": "spell-hamza", "modes": ["check"], "word": "الى", "answer": ["الى"], "about": "missing in a short word"}
+{"id": "spell-hamza-3", "rule": "spell-hamza", "modes": ["check"], "word": "اخبار", "answer": ["اخبار"], "about": "missing above"}
+{"id": "spell-hamza-4", "rule": "spell-hamza", "modes": ["check"], "word": "أستخدام", "answer": ["أستخدام"], "about": "added where there is none"}
+{"id": "spell-slips-1", "rule": "spell-slips", "modes": ["suggest"], "word": "الانسان", "answer": ["الإنسان"], "about": "hamza below"}
+{"id": "spell-slips-2", "rule": "spell-slips", "modes": ["suggest"], "word": "الاخبار", "answer": ["الأخبار"], "about": "hamza above"}
+{"id": "spell-slips-3", "rule": "spell-slips", "modes": ["suggest"], "word": "إقتصاد", "answer": ["اقتصاد"], "about": "a hamza that should not be there"}
+{"id": "spell-slips-4", "rule": "spell-slips", "modes": ["suggest"], "word": "الذى", "answer": ["الذي"], "about": "final yeh without dots"}
+{"id": "spell-slips-5", "rule": "spell-slips", "modes": ["suggest"], "word": "المدرسه", "answer": ["المدرسة"], "about": "final teh marbuta without dots"}
+{"id": "spell-slips-6", "rule": "spell-slips", "modes": ["suggest"], "word": "افريقيه", "answer": ["أفريقية", "إفريقية"], "about": "two slips in one word"}
+{"id": "spell-known-1", "rule": "spell-known", "modes": ["suggest"], "word": "لاكن", "answer": ["لكن"], "about": "but"}
+{"id": "spell-known-2", "rule": "spell-known", "modes": ["suggest"], "word": "هاذا", "answer": ["هذا"], "about": "this"}
+{"id": "spell-known-3", "rule": "spell-known", "modes": ["suggest"], "word": "ذالك", "answer": ["ذلك"], "about": "that"}
+{"id": "spell-known-4", "rule": "spell-known", "modes": ["suggest"], "word": "شيئ", "answer": ["شيء"], "about": "thing"}
+{"id": "spell-keep-1", "rule": "spell-keep", "modes": ["suggest"], "word": "والانسان", "answer": ["والإنسان"], "about": "and"}
+{"id": "spell-keep-2", "rule": "spell-keep", "modes": ["suggest"], "word": "بالمدرسه", "answer": ["بالمدرسة"], "about": "in the"}
+{"id": "spell-keep-3", "rule": "spell-keep", "modes": ["suggest"], "word": "وهاذا", "answer": ["وهذا"], "about": "and, with a known mistake"}
+{"id": "spell-space-1", "rule": "spell-space", "modes": ["suggest"], "word": "عبدالله", "answer": ["عبد الله"], "about": "a name of two words"}
+{"id": "spell-space-2", "rule": "spell-space", "modes": ["suggest"], "word": "لايزال", "answer": ["لا يزال"], "about": "a word after not"}
+{"id": "spell-space-3", "rule": "spell-space", "modes": ["suggest"], "word": "انشاءالله", "answer": ["إن شاء الله"], "about": "three words"}
+{"id": "spell-repeat-1", "rule": "spell-repeat", "modes": ["suggest"], "word": "جدااا", "answer": ["جدا"], "about": "at the end"}
+{"id": "spell-repeat-2", "rule": "spell-repeat", "modes": ["suggest"], "word": "مرحباااا", "answer": ["مرحبا"], "about": "four times"}
+{"id": "spell-repeat-3", "rule": "spell-repeat", "modes": ["suggest"], "word": "جميييل", "answer": ["جميل"], "about": "in the middle"}
+{"id": "spell-learn-1", "rule": "spell-learn", "modes": ["learn"], "add": "نيوفيم", "word": "نيوفيم", "answer": [], "about": "as it was added"}
+{"id": "spell-learn-2", "rule": "spell-learn", "modes": ["learn"], "add": "نيوفيم", "word": "نِيوفيم", "answer": [], "about": "with a mark"}
+{"id": "spell-learn-3", "rule": "spell-learn", "modes": ["learn"], "add": "نيوفيم", "word": "ونيوفيم", "answer": [], "about": "with and"}
+{"id": "spell-learn-4", "rule": "spell-learn", "modes": ["learn"], "add": "نيوفيم", "word": "بنيوفيم", "answer": [], "about": "with in"}

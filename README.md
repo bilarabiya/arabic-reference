@@ -4,7 +4,7 @@
 
 ما الصواب في العربية على الحاسوب، قاعدة قاعدة. لكل قاعدة شرح بلغة واضحة، وسبب، ومصدر، وأمثلة، وحالات يختبر بها أي برنامج نفسه.
 
-فيه الآن سبعة مواضيع:
+فيه الآن ثمانية مواضيع:
 
 1. **البحث** `search`: متى تكون الكلمتان كلمة واحدة، ومتى لا تكونان. تسع عشرة قاعدة وإحدى وتسعون حالة.
 2. **النسخ واستخراج النص** `copy`: أن يخرج النص من ملف PDF كما كتب. سبع عشرة قاعدة، وثلاث وعشرون حالة، وملفات صنعتها خمسة برامج.
@@ -13,6 +13,7 @@
 5. **الترتيب** `sort`: أي كلمة تأتي قبل الأخرى في القائمة. تسع عشرة قاعدة، وست وأربعون حالة.
 6. **الأرقام والتواريخ** `number`: أن يقرأ البرنامج ١٢٣، وأن يكتب لكل بلد كما يكتب أهله. عشرون قاعدة، وسبع وستون حالة.
 7. **الكتابة والتحرير** `type`: ما يحدث تحت أصابع الكاتب، من مفتاح «لا» إلى الحذف والتحديد والاختصارات. ثماني عشرة قاعدة، وخمس وخمسون حالة.
+8. **الإملاء** `spell`: متى يوضع الخط الأحمر، وأي تصحيح يعرض أولا. عشرون قاعدة، وتسع وخمسون حالة.
 
 ## ثلاثة مستويات
 
@@ -100,6 +101,17 @@ true
 
 <div dir="rtl">
 
+وفي الإملاء يكون السؤال نصا، والجواب الكلمات التي يوضع الخط تحتها، أو الاقتراحات بترتيبها مع الوضع `suggest`:
+
+</div>
+
+```json
+{"mode": "check", "word": "ذهبت الى المدرسة"}
+["الى"]
+```
+
+<div dir="rtl">
+
 المواضع في البحث تعد بحروف يونيكود من الصفر، ولا يدخل فيها الموضع الأخير. ويصح أن تجيب بـ `true` أو `false` إن لم تعرف المواضع، و `null` إن لم يكن في برنامجك هذا الوضع. ومع `--level basic` تختبر الأساسي وحده، ومع `--whole` تترك الحالات التي تقع داخل كلمة.
 
 ## الملفات
@@ -118,6 +130,7 @@ true
 12. `sort/letters.json` موضع كل حرف في الترتيب العربي، يأخذه `sort/make_letters.py` من ICU.
 13. `number/countries.json` أرقام كل بلد عربي وفواصله وشهوره وأسبوعه وعملته، يأخذها `number/make_countries.mjs` من بيانات يونيكود.
 14. `adapters/desk.sh` سطح مكتب خفي تضغط فيه مفاتيح الكتابة. يحتاج إلى Xvfb و sway و xdotool.
+15. `spell/known.json` أخطاء معروفة وصوابها، و`spell/words.txt` عشرون ألف كلمة شائعة لأداة الموقع، يأخذها `spell/make_words.py` من قاموس [إملاء](https://github.com/bilarabiya/imla).
 
 ## من أين الأجوبة؟
 
@@ -131,7 +144,7 @@ true
 
 ## In English
 
-Rules and tests for correct Arabic in software. Seven topics are ready, each written in Arabic and English with levels, reasons and sources.
+Rules and tests for correct Arabic in software. Eight topics are ready, each written in Arabic and English with levels, reasons and sources.
 
 1. [Searching](https://bilarabiya.github.io/en/reference/search/): when two words are the same word. 19 rules and 91 cases with the exact places that should match. Basic and forgiving answers agree with Unicode's own search data through ICU.
 2. [Copying and extracting text](https://bilarabiya.github.io/en/reference/copy/): text should come out of a PDF as it was written. 17 rules and 23 cases, each a small PDF file with its correct text, and files made by five programs.
@@ -140,8 +153,9 @@ Rules and tests for correct Arabic in software. Seven topics are ready, each wri
 5. [Sorting](https://bilarabiya.github.io/en/reference/sort/): which word comes first in a list. 19 rules and 46 cases, with a sort key for programs that have no Arabic data. The answers agree with Unicode's Arabic order through ICU.
 6. [Numbers and dates](https://bilarabiya.github.io/en/reference/number/): reading ١٢٣, and writing the way each country writes. 20 rules and 67 cases, with a short reader in Python and JavaScript and a table of 22 countries.
 7. [Typing and editing](https://bilarabiya.github.io/en/reference/type/): the لا key, deleting, selecting and shortcuts. 18 rules and 55 cases, with short code in Python and JavaScript, and adapters that press real keys.
+8. [Checking spelling](https://bilarabiya.github.io/en/reference/spell/): when to draw the red line, and which correction to offer first. 20 rules and 59 cases, with short code in Python and JavaScript that works with any dictionary, and adapters for hunspell, LibreOffice, Vim and Neovim.
 
-To test a program, write a small adapter that answers one JSON line per case, then run `python3 check.py search ./your-adapter`, `python3 check.py copy ./your-adapter`, `python3 check.py join ./your-adapter`, `python3 check.py direction ./your-adapter`, `python3 check.py sort ./your-adapter`, `python3 check.py number ./your-adapter` or `python3 check.py type ./your-adapter`. Cases marked `choice` are recommendations and never fail a run.
+To test a program, write a small adapter that answers one JSON line per case, then run `python3 check.py search ./your-adapter`, `python3 check.py copy ./your-adapter`, `python3 check.py join ./your-adapter`, `python3 check.py direction ./your-adapter`, `python3 check.py sort ./your-adapter`, `python3 check.py number ./your-adapter`, `python3 check.py type ./your-adapter` or `python3 check.py spell ./your-adapter`. Cases marked `choice` are recommendations and never fail a run.
 
 <div dir="rtl">
 

@@ -220,6 +220,31 @@ def writing(_):
             yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results)}
 
 
+def checkers(folder):
+    upstream, mine, words = f"{folder}/upstream/ar", f"{folder}/dictionary/ar", f"{folder}/packages/ar.utf-8.spl"
+    speller = [PYTHON, "adapters/spell.py"]
+    about = lambda ar, en: {"ar": ar, "en": en}
+    code = about("شفرة هذا المرجع، تسأل قاموس آية سبل", "the code of this reference, asking the Ayaspell dictionary")
+    yield "dictionary", "Ayaspell", "3.5", about("القاموس العربي في أكثر البرامج الحرة، سألناه بأمر hunspell", "the Arabic dictionary in most free programs, asked through the hunspell command"), [*speller, "hunspell", upstream]
+    yield "dictionary", "Imla", version("cat", f"{folder}/../VERSION"), about("قاموسنا إملاء، سألناه بأمر hunspell", "our dictionary, asked through the hunspell command"), [*speller, "hunspell", mine]
+    yield "dictionary", "Example", "1", code, [*speller, "example", upstream]
+    office = [["sh", f"{folder}/system/{name}.sh", "python3", "/tmp/share/spell.py", "libreoffice"] for name in ("run-before", "run")]
+    number = version("sh", f"{folder}/system/run.sh", "soffice", "--version")
+    yield "program", "LibreOffice", number, about("بقاموسه المعتاد، من بايثون", "with its usual dictionary, from Python"), office[0]
+    yield "program", "LibreOffice + Imla", number, about("بعد تثبيت إملاء، من بايثون", "after installing Imla, from Python"), office[1]
+    for name, command in (("Vim", "vim"), ("Neovim", "nvim")):
+        yield "program", f"{name} + Imla", version(command, "--version"), about("بملف إملاء، مع noarabicshape", "with the file made from Imla, and noarabicshape set"), [*speller, command, words]
+
+
+def spelling(folder):
+    from concurrent.futures import ThreadPoolExecutor
+
+    listed = list(checkers(folder))
+    with ThreadPoolExecutor(3) as pool:
+        for (kind, name, number, about, _), (rules, results) in zip(listed, pool.map(lambda p: run("spell", p[4]), listed)):
+            yield {"kind": kind, "program": name, "version": number, "about": about, "date": date.today().isoformat(), "rules": summary(rules, results)}
+
+
 def moving(browser):
     done = subprocess.run(["node", "direction/cursor.mjs", browser], capture_output=True, text=True, timeout=60, cwd=HERE)
     if done.returncode:
@@ -260,7 +285,7 @@ def searching(extension):
 if __name__ == "__main__":
     topic, extra = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
     found = []
-    for result in {"search": searching, "copy": copying, "join": joining, "direction": directing, "sort": sorting, "number": counting, "type": writing}[topic](extra):
+    for result in {"search": searching, "copy": copying, "join": joining, "direction": directing, "sort": sorting, "number": counting, "type": writing, "spell": spelling}[topic](extra):
         found.append(result)
         print(result["program"], result["version"], result.get("lines", ""), result["rules"])
     (HERE / topic / "results.json").write_text(json.dumps(found, ensure_ascii=False, indent=2) + "\n")
